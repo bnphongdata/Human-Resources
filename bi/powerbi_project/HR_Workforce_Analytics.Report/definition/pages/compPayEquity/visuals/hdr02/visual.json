@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Role Family Drives Pay Variance \u2014 Zero Adjusted Gender/Race Gap",
+                    "value": "Nhóm Vai Trò Quyết Định Mức Lương — Không Có Chênh Lệch Giới Tính",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "15pt",
+                      "fontSize": "14pt",
                       "color": "#FFFFFF"
                     }
                   }
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mincer log(Salary) HC3 OLS (Adj. R\u00b2 = 0.535, Max VIF = 1.12): Female +0.04% (p = 0.99), Race +3.6% (p = 0.13)",
+                    "value": "Hồi quy Mincer HC3 (Adj. R² = 0.535, Max VIF = 1.12): Nữ +0.04% (p = 0.99), Chủng tộc +3.6% (p = 0.13)",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#CBD5E1"
@@ -93,7 +93,93 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             }

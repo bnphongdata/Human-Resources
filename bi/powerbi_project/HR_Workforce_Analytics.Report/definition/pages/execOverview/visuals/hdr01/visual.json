@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Workforce Attrition Concentrates in Production & Specific Channels",
+                    "value": "Khối Sản Xuất & 2 Kênh Tuyển Dụng Chiếm 80% Rủi Ro Nghỉ Việc",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "15pt",
+                      "fontSize": "14pt",
                       "color": "#FFFFFF"
                     }
                   }
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "BLUF: 33.4% overall attrition (104/311) = $6.83M payroll exposure | Snapshot 2019-02-28 | B\u00f9i Nh\u1ea5t Phong",
+                    "value": "BLUF: 33.4% nghỉ việc (104/311) = $6.83M quỹ lương rời đi | Dữ liệu chốt 28/02/2019 | Bùi Nhất Phong",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#CBD5E1"
@@ -93,7 +93,93 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             }

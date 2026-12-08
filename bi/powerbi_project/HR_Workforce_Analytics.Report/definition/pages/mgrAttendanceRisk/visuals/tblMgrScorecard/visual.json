@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_manager.manager_name",
-              "nativeQueryRef": "manager_name"
+              "nativeQueryRef": "manager_name",
+              "displayName": "Quản Lý"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "dim_manager.span_tier",
-              "nativeQueryRef": "span_tier"
+              "nativeQueryRef": "span_tier",
+              "displayName": "Quy Mô Đội"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "fact_employee_snapshot.Total Historical Headcount",
-              "nativeQueryRef": "Total Historical Headcount"
+              "nativeQueryRef": "Total Historical Headcount",
+              "displayName": "Tổng Nhân Sự"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "fact_employee_snapshot.Terminated Headcount",
-              "nativeQueryRef": "Terminated Headcount"
+              "nativeQueryRef": "Terminated Headcount",
+              "displayName": "Đã Nghỉ"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "fact_employee_snapshot.Overall Attrition Rate %",
-              "nativeQueryRef": "Overall Attrition Rate %"
+              "nativeQueryRef": "Overall Attrition Rate %",
+              "displayName": "Tỷ Lệ Nghỉ Việc"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "fact_employee_snapshot.Median Engagement Score",
-              "nativeQueryRef": "Median Engagement Score"
+              "nativeQueryRef": "Median Engagement Score",
+              "displayName": "Trung Vị Gắn Kết"
             },
             {
               "field": {
@@ -111,7 +117,8 @@
                 }
               },
               "queryRef": "fact_employee_snapshot.Median Absences",
-              "nativeQueryRef": "Median Absences"
+              "nativeQueryRef": "Median Absences",
+              "displayName": "Trung Vị Vắng Mặt"
             },
             {
               "field": {
@@ -125,7 +132,8 @@
                 }
               },
               "queryRef": "fact_employee_snapshot.Small Sample Warning",
-              "nativeQueryRef": "Small Sample Warning"
+              "nativeQueryRef": "Small Sample Warning",
+              "displayName": "Cảnh Báo Cỡ Mẫu"
             }
           ]
         }
@@ -145,7 +153,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Manager Retention & Attendance Scorecard (RLS-Ready with n >= 30 Guardrail)'"
+                  "Value": "'Bảng Điểm Giữ Chân & Chuyên Cần Theo Quản Lý (Sẵn Sàng Phân Quyền RLS)'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -168,6 +183,13 @@
               }
             },
             "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -225,7 +247,131 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -245,7 +391,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Use for targeted stay-interview prioritization in Production (15% holdout / stepped-wedge rollout)'"
+                  "Value": "'Ưu tiên phỏng vấn giữ chân (Stay-Interview) tại Production theo thiết kế 15% Holdout / Stepped-Wedge'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -254,7 +407,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#475569'"
+                      "Value": "'#64748B'"
                     }
                   }
                 }
@@ -264,6 +417,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8.5D"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

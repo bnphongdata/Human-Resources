@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_employee.employment_status",
               "nativeQueryRef": "employment_status",
+              "displayName": "Trạng Thái",
               "active": true
             }
           ]
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "fact_employee_snapshot.Total Historical Headcount",
-              "nativeQueryRef": "Total Historical Headcount"
+              "nativeQueryRef": "Total Historical Headcount",
+              "displayName": "Số Nhân Sự"
             }
           ]
         }
@@ -148,7 +150,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'84.6% of Terminations Are Voluntary (88 of 104)'"
+                  "Value": "'84.6% Ca Nghỉ Việc Là Tự Nguyện (88 / 104 Nhân Sự)'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -171,6 +180,13 @@
               }
             },
             "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -228,7 +244,131 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -248,7 +388,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sorted bar length outperforms donut angles for fast comparison'"
+                  "Value": "'Thanh ngang sắp xếp giúp so sánh độ dài chính xác hơn biểu đồ tròn'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -257,7 +404,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#475569'"
+                      "Value": "'#64748B'"
                     }
                   }
                 }
@@ -267,6 +414,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8.5D"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_employee.term_reason",
               "nativeQueryRef": "term_reason",
+              "displayName": "Lý Do Nghỉ Việc",
               "active": true
             }
           ]
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "fact_employee_snapshot.Terminated Salary Exposure (USD)",
-              "nativeQueryRef": "Terminated Salary Exposure (USD)"
+              "nativeQueryRef": "Terminated Salary Exposure (USD)",
+              "displayName": "Quỹ Lương Đã Nghỉ (USD)"
             }
           ]
         }
@@ -148,7 +150,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'33 Controllable Voluntary Exits Drive $2.09M Payroll Loss'"
+                  "Value": "'33 Ca Nghỉ Tự Nguyện Kiểm Soát Được Làm Mất $2.09M Quỹ Lương'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -171,6 +180,13 @@
               }
             },
             "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -228,7 +244,131 @@
             "radius": {
               "expr": {
                 "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -248,7 +388,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "''unhappy' (14) + 'more money' (11) + 'hours' (8) = 37.5% of voluntary exits'"
+                  "Value": "''unhappy' (14) + 'more money' (11) + 'hours' (8) = 37.5% ca tự nguyện nghỉ'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -257,7 +404,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#475569'"
+                      "Value": "'#64748B'"
                     }
                   }
                 }
@@ -267,6 +414,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8.5D"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

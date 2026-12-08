@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiActiveHC",
   "position": {
-    "x": 267.82982065715407,
-    "y": 88.070166252127237,
+    "x": 399.64444444444445,
+    "y": 281.6,
     "z": 600,
-    "height": 100.13457258803508,
-    "width": 240.08168608456603,
+    "height": 99.555555555555557,
+    "width": 240.35555555555555,
     "tabOrder": 600
   },
   "visual": {
@@ -139,5 +139,23 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "95b7532d0730ef2efb72",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_employee_snapshot"
+              }
+            },
+            "Property": "Active Headcount"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

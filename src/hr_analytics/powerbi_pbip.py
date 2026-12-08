@@ -1,7 +1,8 @@
-"""Power BI Project (.pbip) generator redesigned with dashboard-design-mastery.
+"""Power BI Project (.pbip) generator — Vietnamese Executive UI (dashboard-design-mastery).
 
 Applies: 60-30-10 color theory, Okabe-Ito colorblind-safe palette, 12-col / 8px grid,
-BANs with context subtitles, Action Titles, and Microsoft PBIR schema validation.
+subtle card elevation (dropShadow + divider + padding + 10px radius), BANs with context
+subtitles, Action Titles, Vietnamese display names, and Microsoft PBIR schema validation.
 
 Author: Bùi Nhất Phong (bnphongdata)
 """
@@ -67,17 +68,24 @@ def _lit(val: str) -> dict:
     return {"expr": {"Literal": {"Value": val}}}
 
 
-def _card_chrome(title: str, subtitle: str | None = None, accent_border: str = "#E2E8F0") -> dict:
-    """Enforce 30% container structure: crisp white card, hairline border, action title."""
+def _card_chrome(
+    title: str,
+    subtitle: str | None = None,
+    accent_border: str = "#E2E8F0",
+    show_divider: bool = True,
+) -> dict:
+    """Enforce 30% container structure: crisp white card, 10px radius, subtle shadow & padding."""
     objs: dict = {
         "title": [
             {
                 "properties": {
                     "show": _lit("true"),
                     "text": _lit(f"'{title}'"),
+                    "fontFamily": _lit("'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"),
                     "fontColor": {"solid": {"color": _lit("'#0F172A'")}},
                     "fontSize": _lit("10.5D"),
                     "bold": _lit("true"),
+                    "titleWrap": _lit("true"),
                 }
             }
         ],
@@ -94,19 +102,54 @@ def _card_chrome(title: str, subtitle: str | None = None, accent_border: str = "
                 "properties": {
                     "show": _lit("true"),
                     "color": {"solid": {"color": _lit(f"'{accent_border}'")}},
-                    "radius": _lit("8D"),
+                    "radius": _lit("10D"),
+                    "width": _lit("1D"),
+                }
+            }
+        ],
+        "dropShadow": [
+            {
+                "properties": {
+                    "show": _lit("true"),
+                    "color": {"solid": {"color": _lit("'#0F172A'")}},
+                    "transparency": _lit("92D"),
+                    "shadowBlur": _lit("8D"),
+                    "shadowDistance": _lit("2D"),
+                    "angle": _lit("90D"),
+                }
+            }
+        ],
+        "padding": [
+            {
+                "properties": {
+                    "top": _lit("8D"),
+                    "bottom": _lit("8D"),
+                    "left": _lit("12D"),
+                    "right": _lit("12D"),
                 }
             }
         ],
     }
+    if show_divider:
+        objs["divider"] = [
+            {
+                "properties": {
+                    "show": _lit("true"),
+                    "color": {"solid": {"color": _lit("'#F1F5F9'")}},
+                    "width": _lit("1D"),
+                }
+            }
+        ]
     if subtitle:
         objs["subTitle"] = [
             {
                 "properties": {
                     "show": _lit("true"),
                     "text": _lit(f"'{subtitle}'"),
-                    "fontColor": {"solid": {"color": _lit("'#475569'")}},
+                    "fontFamily": _lit("'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"),
+                    "fontColor": {"solid": {"color": _lit("'#64748B'")}},
                     "fontSize": _lit("8.5D"),
+                    "titleWrap": _lit("true"),
                 }
             }
         ]
@@ -122,12 +165,13 @@ def _make_ban_card(
     z: int,
     entity: str,
     measure: str,
+    display_name: str,
     title: str,
     context_subtitle: str,
     value_color: str = "#0F172A",
     accent_border: str = "#E2E8F0",
 ) -> dict:
-    """BAN (Big Attention-Getting Number) card always paired with context subtitle."""
+    """BAN (Big Attention-Getting Number) card always paired with Vietnamese context subtitle."""
     return {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
         "name": name,
@@ -142,6 +186,7 @@ def _make_ban_card(
                                 "field": _msr_field(entity, measure),
                                 "queryRef": f"{entity}.{measure}",
                                 "nativeQueryRef": measure,
+                                "displayName": display_name,
                             }
                         ]
                     }
@@ -152,14 +197,17 @@ def _make_ban_card(
                     {
                         "properties": {
                             "color": {"solid": {"color": _lit(f"'{value_color}'")}},
-                            "fontSize": _lit("24D"),
+                            "fontSize": _lit("23D"),
                             "bold": _lit("true"),
+                            "fontFamily": _lit("'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"),
                         }
                     }
                 ],
                 "categoryLabels": [{"properties": {"show": _lit("false")}}],
             },
-            "visualContainerObjects": _card_chrome(title, context_subtitle, accent_border),
+            "visualContainerObjects": _card_chrome(
+                title, context_subtitle, accent_border, show_divider=False
+            ),
         },
     }
 
@@ -173,6 +221,7 @@ def _make_slicer(
     z: int,
     entity: str,
     column: str,
+    display_name: str,
     title: str,
 ) -> dict:
     return {
@@ -189,6 +238,7 @@ def _make_slicer(
                                 "field": _col_field(entity, column),
                                 "queryRef": f"{entity}.{column}",
                                 "nativeQueryRef": column,
+                                "displayName": display_name,
                                 "active": True,
                             }
                         ]
@@ -199,7 +249,9 @@ def _make_slicer(
                 "data": [{"properties": {"mode": _lit("'Dropdown'")}}],
                 "header": [{"properties": {"show": _lit("false")}}],
             },
-            "visualContainerObjects": _card_chrome(title),
+            "visualContainerObjects": _card_chrome(
+                title, accent_border="#CBD5E1", show_divider=False
+            ),
         },
     }
 
@@ -214,10 +266,11 @@ def _make_cartesian(
     z: int,
     cat_entity: str,
     cat_col: str,
-    y_measures: list[tuple[str, str]],
+    cat_display: str,
+    y_measures: list[tuple[str, str, str]],
     title: str,
     subtitle: str,
-    series: tuple[str, str] | None = None,
+    series: tuple[str, str, str] | None = None,
     sort_desc_by_first_y: bool = True,
     bar_color: str | None = None,
 ) -> dict:
@@ -228,6 +281,7 @@ def _make_cartesian(
                     "field": _col_field(cat_entity, cat_col),
                     "queryRef": f"{cat_entity}.{cat_col}",
                     "nativeQueryRef": cat_col,
+                    "displayName": cat_display,
                     "active": True,
                 }
             ]
@@ -238,19 +292,21 @@ def _make_cartesian(
                     "field": _msr_field(ent, msr),
                     "queryRef": f"{ent}.{msr}",
                     "nativeQueryRef": msr,
+                    "displayName": disp,
                 }
-                for ent, msr in y_measures
+                for ent, msr, disp in y_measures
             ]
         },
     }
     if series is not None:
-        s_ent, s_col = series
+        s_ent, s_col, s_disp = series
         query_state["Series"] = {
             "projections": [
                 {
                     "field": _col_field(s_ent, s_col),
                     "queryRef": f"{s_ent}.{s_col}",
                     "nativeQueryRef": s_col,
+                    "displayName": s_disp,
                     "active": True,
                 }
             ]
@@ -265,9 +321,7 @@ def _make_cartesian(
 
     objects: dict = {
         "labels": [{"properties": {"show": _lit("true")}}],
-        "categoryAxis": [
-            {"properties": {"showAxisTitle": _lit("false")}}
-        ],
+        "categoryAxis": [{"properties": {"showAxisTitle": _lit("false")}}],
         "valueAxis": [
             {"properties": {"showAxisTitle": _lit("false"), "gridlineStyle": _lit("'dashed'")}}
         ],
@@ -302,17 +356,18 @@ def _make_table(
     w: float,
     h: float,
     z: int,
-    fields: list[tuple[str, str, bool]],
+    fields: list[tuple[str, str, bool, str]],
     title: str,
     subtitle: str,
 ) -> dict:
     projections = []
-    for ent, prop, is_measure in fields:
+    for ent, prop, is_measure, disp in fields:
         projections.append(
             {
                 "field": _msr_field(ent, prop) if is_measure else _col_field(ent, prop),
                 "queryRef": f"{ent}.{prop}",
                 "nativeQueryRef": prop,
+                "displayName": disp,
             }
         )
     return {
@@ -356,7 +411,7 @@ def _make_textbox(
                                             "value": heading,
                                             "textStyle": {
                                                 "fontWeight": "bold",
-                                                "fontSize": "15pt",
+                                                "fontSize": "14pt",
                                                 "color": "#FFFFFF",
                                             },
                                         }
@@ -392,7 +447,29 @@ def _make_textbox(
                         "properties": {
                             "show": _lit("true"),
                             "color": {"solid": {"color": _lit("'#1B365D'")}},
-                            "radius": _lit("8D"),
+                            "radius": _lit("10D"),
+                        }
+                    }
+                ],
+                "dropShadow": [
+                    {
+                        "properties": {
+                            "show": _lit("true"),
+                            "color": {"solid": {"color": _lit("'#0F172A'")}},
+                            "transparency": _lit("86D"),
+                            "shadowBlur": _lit("10D"),
+                            "shadowDistance": _lit("3D"),
+                            "angle": _lit("90D"),
+                        }
+                    }
+                ],
+                "padding": [
+                    {
+                        "properties": {
+                            "top": _lit("8D"),
+                            "bottom": _lit("8D"),
+                            "left": _lit("14D"),
+                            "right": _lit("14D"),
                         }
                     }
                 ],
@@ -403,11 +480,11 @@ def _make_textbox(
 
 def _write_json(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def build_pbir_report() -> list[Path]:
-    """Generate PBIP entry file, 60-30-10 Executive Theme, and 3 redesigned PBIR pages."""
+    """Generate PBIP entry file, 60-30-10 Executive Theme, and 3 Vietnamese PBIR pages."""
     PBIP_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     created_files: list[Path] = []
@@ -470,13 +547,41 @@ def build_pbir_report() -> list[Path]:
             "good": "#009E73",
             "neutral": "#E69F00",
             "bad": "#D55E00",
+            "textClasses": {
+                "title": {
+                    "fontFace": "Segoe UI",
+                    "fontSize": 11,
+                    "color": "#0F172A",
+                },
+                "header": {
+                    "fontFace": "Segoe UI Semibold",
+                    "fontSize": 10,
+                    "color": "#0F172A",
+                },
+                "label": {
+                    "fontFace": "Segoe UI",
+                    "fontSize": 9,
+                    "color": "#475569",
+                },
+                "callout": {
+                    "fontFace": "Segoe UI Semibold",
+                    "fontSize": 22,
+                    "color": "#0F172A",
+                },
+            },
             "visualStyles": {
                 "*": {
                     "*": {
                         "background": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
-                        "border": [{"show": True, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 8}],
+                        "border": [{"show": True, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 10}],
                     }
-                }
+                },
+                "page": {
+                    "*": {
+                        "background": [{"color": {"solid": {"color": "#F1F5F9"}}, "transparency": 0}],
+                        "outspace": [{"color": {"solid": {"color": "#E2E8F0"}}, "transparency": 0}],
+                    }
+                },
             },
         },
     )
@@ -518,13 +623,12 @@ def build_pbir_report() -> list[Path]:
     )
     created_files.append(rep_path)
 
-    # 6. Build 3 Redesigned 8px-Aligned Dashboard Pages (1280x720)
-    # Grid rhythm: margin=16, gutter=16 -> header y=16 h=64; BANs y=96 h=104; Zone2 y=216 h=232; Zone3 y=464 h=240
+    # 6. Build 3 Vietnamese 8px-Aligned Dashboard Pages (1280x720)
     f_tbl = "fact_employee_snapshot"
     pages_spec = [
         (
             "execOverview",
-            "Executive Overview",
+            "1. Tổng Quan Điều Hành",
             [
                 _make_textbox(
                     "hdr01",
@@ -533,32 +637,32 @@ def build_pbir_report() -> list[Path]:
                     696,
                     64,
                     100,
-                    "Workforce Attrition Concentrates in Production & Specific Channels",
-                    "BLUF: 33.4% overall attrition (104/311) = $6.83M payroll exposure | Snapshot 2019-02-28 | Bùi Nhất Phong",
+                    "Khối Sản Xuất & 2 Kênh Tuyển Dụng Chiếm 80% Rủi Ro Nghỉ Việc",
+                    "BLUF: 33.4% nghỉ việc (104/311) = $6.83M quỹ lương rời đi | Dữ liệu chốt 28/02/2019 | Bùi Nhất Phong",
                 ),
-                _make_slicer("slcDept1", 728, 16, 172, 64, 200, "dim_department", "department_name", "Department"),
-                _make_slicer("slcSrc1", 912, 16, 176, 64, 300, "dim_recruitment_source", "recruitment_source", "Hiring Channel"),
-                _make_slicer("slcStat1", 1100, 16, 164, 64, 400, "dim_employee", "employment_status", "Status"),
-                # 5 BAN KPI Cards with Context Subtitles (y=96, h=104)
+                _make_slicer("slcDept1", 728, 16, 172, 64, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_slicer("slcSrc1", 912, 16, 176, 64, 300, "dim_recruitment_source", "recruitment_source", "Kênh Tuyển Dụng", "Kênh Tuyển Dụng"),
+                _make_slicer("slcStat1", 1100, 16, 164, 64, 400, "dim_employee", "employment_status", "Trạng Thái", "Trạng Thái"),
+                # 5 BAN KPI Cards with Vietnamese context subtitles (y=96, h=104)
                 _make_ban_card(
                     "kpiTotalHC", 16, 96, 236, 104, 500, f_tbl, "Total Historical Headcount",
-                    "Total Workforce (n)", "207 Active · 104 Terminated", "#1B365D",
+                    "Tổng Nhân Sự", "Tổng Nhân Sự (n)", "207 Đang làm · 104 Đã nghỉ", "#1B365D",
                 ),
                 _make_ban_card(
                     "kpiAttrRate", 268, 96, 236, 104, 600, f_tbl, "Overall Attrition Rate %",
-                    "Overall Attrition Rate", "Wilson 95% CI [28.4%–38.9%]", "#D55E00", "#FDBA74",
+                    "Tỷ Lệ Nghỉ Việc", "Tỷ Lệ Nghỉ Việc", "KTC Wilson 95%: [28.4%–38.9%]", "#D55E00", "#FDBA74",
                 ),
                 _make_ban_card(
                     "kpiAttrDelta", 520, 96, 236, 104, 700, f_tbl, "Attrition vs 25% Benchmark (pp)",
-                    "vs. 25% Target Benchmark", "▲ Above target (88 Vol / 16 Cause)", "#D55E00", "#FDBA74",
+                    "Lệch Mục Tiêu 25%", "So Với Mục Tiêu 25%", "▲ Vượt ngưỡng (88 Tự nguyện / 16 Sa thải)", "#D55E00", "#FDBA74",
                 ),
                 _make_ban_card(
                     "kpiActivePay", 772, 96, 240, 104, 800, f_tbl, "Active Annual Payroll (USD)",
-                    "Active Annual Payroll", "68.2% of $21.47M total payroll", "#1B365D",
+                    "Quỹ Lương Đang Làm", "Quỹ Lương Đang Làm", "68.2% trên tổng $21.47M quỹ lương", "#1B365D",
                 ),
                 _make_ban_card(
                     "kpiMedSal", 1028, 96, 236, 104, 900, f_tbl, "Median Base Salary (USD)",
-                    "Median Base Salary", "IQR $16.5k · Skew 3.31 (Right-tail)", "#0072B2",
+                    "Trung Vị Lương Năm", "Trung Vị Lương Năm", "IQR $16.5k · Lệch phải (Skew 3.31)", "#0072B2",
                 ),
                 # Zone 2: Meso Analytical Charts (6+6 cols, y=216, h=232)
                 _make_cartesian(
@@ -571,9 +675,10 @@ def build_pbir_report() -> list[Path]:
                     1000,
                     "dim_department",
                     "department_name",
-                    [(f_tbl, "Overall Attrition Rate %")],
-                    "Production Accounts for 79.8% of All Exits (39.7% Rate)",
-                    "Chi² p = 0.024 | Caution: Software Eng (n=11), Admin (n=9), Exec (n=1) are n < 30",
+                    "Phòng Ban",
+                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ Việc (%)")],
+                    "Production Chiếm 79.8% Tổng Ca Nghỉ (Tỷ Lệ 39.7%)",
+                    "Chi² p = 0.024 | Lưu ý: Software Eng (n=11), Admin (n=9), Exec (n=1) có cỡ mẫu nhỏ n < 30",
                     bar_color="#D55E00",
                 ),
                 _make_cartesian(
@@ -586,9 +691,10 @@ def build_pbir_report() -> list[Path]:
                     1100,
                     "dim_recruitment_source",
                     "recruitment_source",
-                    [(f_tbl, "Overall Attrition Rate %")],
-                    "Google Search (61.2%) & Diversity Fair (55.2%) Triple Referral Risk",
-                    "Chi² p < 0.001, Cramér's V = 0.33 | Diversity Fair 5-yr KM survival: 52.5% vs 74.7%",
+                    "Kênh Tuyển Dụng",
+                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ Việc (%)")],
+                    "Google Search (61.2%) & Diversity Fair (55.2%) Gấp 3 Lần Referral",
+                    "Chi² p < 0.001, Cramér's V = 0.33 | Giữ chân 5 năm Diversity Fair: 52.5% vs 74.7%",
                     bar_color="#1B365D",
                 ),
                 # Zone 3: Micro Breakdown & Length Comparison (8+4 cols, y=464, h=240)
@@ -602,9 +708,10 @@ def build_pbir_report() -> list[Path]:
                     1200,
                     "dim_date",
                     "year",
-                    [(f_tbl, "Active Headcount"), (f_tbl, "Terminated Headcount")],
-                    "Early Cohorts (2006–2012) Hold 55.3% Attrition vs. 13.0% Recent",
-                    "Active hire_date_sk relationship | Recent cohort reflects shorter tenure window (right-censoring)",
+                    "Năm Tuyển Dụng",
+                    [(f_tbl, "Active Headcount", "Đang Làm"), (f_tbl, "Terminated Headcount", "Đã Nghỉ")],
+                    "Nhóm Tuyển Sớm (2006–2012) Nghỉ 55.3% So Với 13.0% Gần Đây",
+                    "Theo ngày tuyển (hire_date_sk) | Nhóm gần đây phản ánh thời gian quan sát ngắn hơn",
                     sort_desc_by_first_y=False,
                 ),
                 _make_cartesian(
@@ -617,16 +724,17 @@ def build_pbir_report() -> list[Path]:
                     1300,
                     "dim_employee",
                     "employment_status",
-                    [(f_tbl, "Total Historical Headcount")],
-                    "84.6% of Terminations Are Voluntary (88 of 104)",
-                    "Sorted bar length outperforms donut angles for fast comparison",
+                    "Trạng Thái",
+                    [(f_tbl, "Total Historical Headcount", "Số Nhân Sự")],
+                    "84.6% Ca Nghỉ Việc Là Tự Nguyện (88 / 104 Nhân Sự)",
+                    "Thanh ngang sắp xếp giúp so sánh độ dài chính xác hơn biểu đồ tròn",
                     bar_color="#64748B",
                 ),
             ],
         ),
         (
             "compPayEquity",
-            "Compensation & Pay Equity",
+            "2. Lương & Công Bằng Thu Nhập",
             [
                 _make_textbox(
                     "hdr02",
@@ -635,28 +743,28 @@ def build_pbir_report() -> list[Path]:
                     696,
                     64,
                     100,
-                    "Role Family Drives Pay Variance — Zero Adjusted Gender/Race Gap",
-                    "Mincer log(Salary) HC3 OLS (Adj. R² = 0.535, Max VIF = 1.12): Female +0.04% (p = 0.99), Race +3.6% (p = 0.13)",
+                    "Nhóm Vai Trò Quyết Định Mức Lương — Không Có Chênh Lệch Giới Tính",
+                    "Hồi quy Mincer HC3 (Adj. R² = 0.535, Max VIF = 1.12): Nữ +0.04% (p = 0.99), Chủng tộc +3.6% (p = 0.13)",
                 ),
-                _make_slicer("slcRole2", 728, 16, 184, 64, 200, "dim_position", "role_family", "Role Family"),
-                _make_slicer("slcSex2", 924, 16, 152, 64, 300, "dim_employee", "sex", "Sex"),
-                _make_slicer("slcDept2", 1088, 16, 176, 64, 400, "dim_department", "department_name", "Department"),
+                _make_slicer("slcRole2", 728, 16, 184, 64, 200, "dim_position", "role_family", "Nhóm Vai Trò", "Nhóm Vai Trò"),
+                _make_slicer("slcSex2", 924, 16, 152, 64, 300, "dim_employee", "sex", "Giới Tính", "Giới Tính"),
+                _make_slicer("slcDept2", 1088, 16, 176, 64, 400, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
                 # 4 BAN Cards (4 x 300px, y=96, h=104)
                 _make_ban_card(
                     "kpiHistPay", 16, 96, 300, 104, 500, f_tbl, "Historical Total Payroll (USD)",
-                    "Historical Payroll Base", "Gini = 0.159 · Top 20% earn 30.9%", "#1B365D",
+                    "Tổng Quỹ Lương Lịch Sử", "Tổng Quỹ Lương Lịch Sử", "Hệ số Gini = 0.159 · Top 20% hưởng 30.9%", "#1B365D",
                 ),
                 _make_ban_card(
                     "kpiMedSal2", 332, 96, 300, 104, 600, f_tbl, "Median Base Salary (USD)",
-                    "Median Base Salary", "Mean $69,021 skewed by Exec tail", "#0072B2",
+                    "Trung Vị Lương Năm", "Trung Vị Lương Năm", "Trung bình $69,021 bị kéo cao bởi lãnh đạo", "#0072B2",
                 ),
                 _make_ban_card(
                     "kpiTermPay", 648, 96, 300, 104, 700, f_tbl, "Terminated Salary Exposure (USD)",
-                    "Departed Annual Payroll", "31.8% of total historical payroll", "#D55E00", "#FDBA74",
+                    "Quỹ Lương Đã Nghỉ", "Quỹ Lương Nhóm Đã Nghỉ", "Chiếm 31.8% tổng quỹ lương lịch sử", "#D55E00", "#FDBA74",
                 ),
                 _make_ban_card(
                     "kpiReplCost", 964, 96, 300, 104, 800, f_tbl, "Replacement Cost Mid (100% Salary USD)",
-                    "Est. Replacement Cost (100%)", "Sensitivity range: $3.42M–$10.25M", "#E69F00", "#FDE68A",
+                    "Chi Phí Thay Thế (100%)", "Chi Phí Thay Thế (100%)", "Biên độ ước tính (50%–150%): $3.42M–$10.25M", "#E69F00", "#FDE68A",
                 ),
                 # Zone 2 (6+6 cols)
                 _make_cartesian(
@@ -669,9 +777,10 @@ def build_pbir_report() -> list[Path]:
                     900,
                     "dim_position",
                     "role_family",
-                    [(f_tbl, "Median Base Salary (USD)")],
-                    "Software Eng (+61.8%) & IT/Data (+58.0%) Lead Production Pay",
-                    "Median salary avoids executive outlier distortion (21 MAD outliers)",
+                    "Nhóm Vai Trò",
+                    [(f_tbl, "Median Base Salary (USD)", "Trung Vị Lương (USD)")],
+                    "Software Eng (+61.8%) & IT/Data (+58.0%) Dẫn Đầu Khung Lương",
+                    "Dùng Trung vị để tránh nhiễu từ 21 ngoại lai lương cao (MAD)",
                     bar_color="#1B365D",
                 ),
                 _make_cartesian(
@@ -684,10 +793,11 @@ def build_pbir_report() -> list[Path]:
                     1000,
                     "dim_department",
                     "department_name",
-                    [(f_tbl, "Median Base Salary (USD)")],
-                    "Raw Gender Gap (-$1,287, p = 0.20) Vanishes Within Role Tiers",
-                    "Okabe-Ito Blue vs Navy | Female n=176 vs Male n=135",
-                    series=("dim_employee", "sex"),
+                    "Phòng Ban",
+                    [(f_tbl, "Median Base Salary (USD)", "Trung Vị Lương (USD)")],
+                    "Chênh Lệch Giới Tính Thô (-$1,287, p = 0.20) Mất Hết Trong Từng Vai Trò",
+                    "Okabe-Ito Xanh vs Navy | Nữ n=176 so với Nam n=135",
+                    series=("dim_employee", "sex", "Giới Tính"),
                 ),
                 # Zone 3 (6+6 cols)
                 _make_cartesian(
@@ -700,9 +810,10 @@ def build_pbir_report() -> list[Path]:
                     1100,
                     "dim_employee",
                     "term_reason",
-                    [(f_tbl, "Terminated Salary Exposure (USD)")],
-                    "33 Controllable Voluntary Exits Drive $2.09M Payroll Loss",
-                    "'unhappy' (14) + 'more money' (11) + 'hours' (8) = 37.5% of voluntary exits",
+                    "Lý Do Nghỉ Việc",
+                    [(f_tbl, "Terminated Salary Exposure (USD)", "Quỹ Lương Đã Nghỉ (USD)")],
+                    "33 Ca Nghỉ Tự Nguyện Kiểm Soát Được Làm Mất $2.09M Quỹ Lương",
+                    "'unhappy' (14) + 'more money' (11) + 'hours' (8) = 37.5% ca tự nguyện nghỉ",
                     bar_color="#D55E00",
                 ),
                 _make_table(
@@ -713,20 +824,20 @@ def build_pbir_report() -> list[Path]:
                     240,
                     1200,
                     [
-                        ("dim_position", "role_family", False),
-                        ("dim_employee", "sex", False),
-                        (f_tbl, "Total Historical Headcount", True),
-                        (f_tbl, "Median Base Salary (USD)", True),
-                        (f_tbl, "Active Annual Payroll (USD)", True),
+                        ("dim_position", "role_family", False, "Nhóm Vai Trò"),
+                        ("dim_employee", "sex", False, "Giới Tính"),
+                        (f_tbl, "Total Historical Headcount", True, "Nhân Sự"),
+                        (f_tbl, "Median Base Salary (USD)", True, "Trung Vị Lương"),
+                        (f_tbl, "Active Annual Payroll (USD)", True, "Quỹ Lương Đang Làm"),
                     ],
-                    "Role-Family & Sex Compensation Audit Table",
-                    "Granular pay parity check across active and historical cohorts",
+                    "Bảng Kiểm Toán Lương Theo Nhóm Vai Trò & Giới Tính",
+                    "Đối soát công bằng thu nhập trên nhân sự hiện tại và lịch sử",
                 ),
             ],
         ),
         (
             "mgrAttendanceRisk",
-            "Manager & Attendance Risk",
+            "3. Quản Lý & Rủi Ro Chuyên Cần",
             [
                 _make_textbox(
                     "hdr03",
@@ -735,28 +846,28 @@ def build_pbir_report() -> list[Path]:
                     696,
                     64,
                     100,
-                    "3 Production Managers Exceed 95% Funnel; Engagement Masks Voluntary Exits",
-                    "Guardrail: Every manager team is n < 30 — pair rates with Small Sample Warning & Wilson CI",
+                    "3 Quản Lý Sản Xuất Vượt Ngưỡng Phễu 95%; Gắn Kết Ẩn Rủi Ro",
+                    "Lưu ý thống kê: Mọi đội nhóm quản lý đều có n < 30 — luôn đối chiếu cột Cảnh Báo Cỡ Mẫu",
                 ),
-                _make_slicer("slcDept3", 728, 16, 176, 64, 200, "dim_department", "department_name", "Department"),
-                _make_slicer("slcSpan3", 916, 16, 172, 64, 300, "dim_manager", "span_tier", "Manager Span"),
-                _make_slicer("slcPerf3", 1100, 16, 164, 64, 400, "dim_employee", "performance_score", "Perf Score"),
+                _make_slicer("slcDept3", 728, 16, 176, 64, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_slicer("slcSpan3", 916, 16, 172, 64, 300, "dim_manager", "span_tier", "Quy Mô Quản Lý", "Quy Mô Đội"),
+                _make_slicer("slcPerf3", 1100, 16, 164, 64, 400, "dim_employee", "performance_score", "Hiệu Suất", "Hiệu Suất"),
                 # 4 BAN Cards
                 _make_ban_card(
                     "kpiMedEng", 16, 96, 300, 104, 500, f_tbl, "Median Engagement Score",
-                    "Median Engagement (1–5)", "Voluntary exits Med 4.27 vs Cause 3.79", "#1B365D",
+                    "Trung Vị Gắn Kết", "Trung Vị Gắn Kết (1–5)", "Tự nguyện nghỉ 4.27 vs Sa thải 3.79", "#1B365D",
                 ),
                 _make_ban_card(
                     "kpiMedSat", 332, 96, 300, 104, 600, f_tbl, "Median Satisfaction Score",
-                    "Median Satisfaction (1–5)", "Active & Exit medians tie at 4.00 (q=0.89)", "#0072B2",
+                    "Trung Vị Hài Lòng", "Trung Vị Hài Lòng (1–5)", "Nhóm Active và Đã nghỉ bằng nhau (4.00)", "#0072B2",
                 ),
                 _make_ban_card(
                     "kpiMedAbs", 648, 96, 300, 104, 700, f_tbl, "Median Absences",
-                    "Median Cumulative Absences", "IQR 10 days (Terminated Med 11 vs Active 10)", "#E69F00", "#FDE68A",
+                    "Trung Vị Ngày Vắng", "Trung Vị Ngày Vắng Mặt", "IQR 10 ngày (Nhóm nghỉ 11 vs Active 10)", "#E69F00", "#FDE68A",
                 ),
                 _make_ban_card(
                     "kpiTardy", 964, 96, 300, 104, 800, f_tbl, "Tardiness Rate %",
-                    "Late in Last 30 Days (%)", "Share of staff with days_late_last_30 > 0", "#D55E00", "#FDBA74",
+                    "Tỷ Lệ Đi Muộn 30N", "Tỷ Lệ Đi Muộn 30 Ngày (%)", "Nhân sự có days_late_last_30 > 0", "#D55E00", "#FDBA74",
                 ),
                 # Zone 2 (6+6 cols)
                 _make_cartesian(
@@ -769,9 +880,10 @@ def build_pbir_report() -> list[Path]:
                     900,
                     "dim_manager",
                     "manager_name",
-                    [(f_tbl, "Overall Attrition Rate %")],
-                    "Amy Dunn, Webster Butler (61.9%) & Kissy Sullivan (54.5%) Lead Exits",
-                    "All 3 exceed 95% binomial funnel upper bound (still n < 30)",
+                    "Quản Lý",
+                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ Việc (%)")],
+                    "Amy Dunn, Webster Butler (61.9%) & Kissy Sullivan (54.5%) Cao Nhất",
+                    "Cả 3 quản lý đều vượt biên trên phễu nhị thức 95% (vẫn cần lưu ý n < 30)",
                     bar_color="#D55E00",
                 ),
                 _make_cartesian(
@@ -784,9 +896,10 @@ def build_pbir_report() -> list[Path]:
                     1000,
                     "dim_employee",
                     "performance_score",
-                    [(f_tbl, "Active Headcount"), (f_tbl, "Terminated Headcount")],
-                    "Attrition Occurs Primarily Among 'Fully Meets' Core Staff (81/104)",
-                    "Only 15 exits were PIP / Needs Improvement (KM Log-Rank p = 0.114)",
+                    "Điểm Hiệu Suất",
+                    [(f_tbl, "Active Headcount", "Đang Làm"), (f_tbl, "Terminated Headcount", "Đã Nghỉ")],
+                    "81/104 Ca Nghỉ Việc Thuộc Nhóm Đạt Chuẩn ('Fully Meets')",
+                    "Chỉ 15 ca nghỉ nằm ở nhóm PIP / Cần cải thiện (Log-Rank p = 0.114)",
                 ),
                 # Zone 3: Full-width Scorecard (12 cols)
                 _make_table(
@@ -797,17 +910,17 @@ def build_pbir_report() -> list[Path]:
                     240,
                     1100,
                     [
-                        ("dim_manager", "manager_name", False),
-                        ("dim_manager", "span_tier", False),
-                        (f_tbl, "Total Historical Headcount", True),
-                        (f_tbl, "Terminated Headcount", True),
-                        (f_tbl, "Overall Attrition Rate %", True),
-                        (f_tbl, "Median Engagement Score", True),
-                        (f_tbl, "Median Absences", True),
-                        (f_tbl, "Small Sample Warning", True),
+                        ("dim_manager", "manager_name", False, "Quản Lý"),
+                        ("dim_manager", "span_tier", False, "Quy Mô Đội"),
+                        (f_tbl, "Total Historical Headcount", True, "Tổng Nhân Sự"),
+                        (f_tbl, "Terminated Headcount", True, "Đã Nghỉ"),
+                        (f_tbl, "Overall Attrition Rate %", True, "Tỷ Lệ Nghỉ Việc"),
+                        (f_tbl, "Median Engagement Score", True, "Trung Vị Gắn Kết"),
+                        (f_tbl, "Median Absences", True, "Trung Vị Vắng Mặt"),
+                        (f_tbl, "Small Sample Warning", True, "Cảnh Báo Cỡ Mẫu"),
                     ],
-                    "Manager Retention & Attendance Scorecard (RLS-Ready with n >= 30 Guardrail)",
-                    "Use for targeted stay-interview prioritization in Production (15% holdout / stepped-wedge rollout)",
+                    "Bảng Điểm Giữ Chân & Chuyên Cần Theo Quản Lý (Sẵn Sàng Phân Quyền RLS)",
+                    "Ưu tiên phỏng vấn giữ chân (Stay-Interview) tại Production theo thiết kế 15% Holdout / Stepped-Wedge",
                 ),
             ],
         ),
@@ -827,6 +940,24 @@ def build_pbir_report() -> list[Path]:
                 "displayOption": "FitToPage",
                 "width": 1280,
                 "height": 720,
+                "objects": {
+                    "background": [
+                        {
+                            "properties": {
+                                "color": {"solid": {"color": _lit("'#F1F5F9'")}},
+                                "transparency": _lit("0D"),
+                            }
+                        }
+                    ],
+                    "outspace": [
+                        {
+                            "properties": {
+                                "color": {"solid": {"color": _lit("'#E2E8F0'")}},
+                                "transparency": _lit("0D"),
+                            }
+                        }
+                    ],
+                },
             },
         )
         created_files.append(page_path)

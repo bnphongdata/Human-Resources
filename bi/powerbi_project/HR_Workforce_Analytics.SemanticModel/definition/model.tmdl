@@ -7,7 +7,9 @@ model HR_Workforce_Analytics
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_ProTooling = ["MCP-PBIModeling"]
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["dim_date","dim_department","dim_position","dim_manager","dim_recruitment_source","dim_employee","fact_employee_snapshot","GoldDataFolder"]
 
 ref table dim_date
 ref table dim_department
