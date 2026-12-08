@@ -1,0 +1,125 @@
+-- ============================================================================
+-- Power BI Semantic Layer — HR Workforce Analytics (Kimball Star Schema)
+-- Author: Bùi Nhất Phong (bnphongdata)
+--
+-- Four Semantic Model Laws Enforced:
+--   1. Disable Auto Date/Time; mark dim_date as Date Table (date_sk -> hire_date_sk active;
+--      termination_date_sk inactive, activated via USERELATIONSHIP).
+--   2. Use DIVIDE(Numerator, Denominator, 0) everywhere — never '/'.
+--   3. Strict 1-to-Many single-direction filtering (dim_* [1] -> [*] fact_employee_snapshot).
+--   4. RLS-ready conformed keys on dim_department[department_name] & dim_manager[manager_name].
+-- ============================================================================
+
+-- 1. Headcount & Attrition Core
+Total Historical Headcount =
+CALCULATE(
+    DISTINCTCOUNT(fact_employee_snapshot[emp_id]),
+    fact_employee_snapshot[employee_sk] <> -1
+)
+
+Active Headcount =
+CALCULATE(
+    [Total Historical Headcount],
+    fact_employee_snapshot[is_terminated] = FALSE()
+)
+
+Terminated Headcount =
+CALCULATE(
+    [Total Historical Headcount],
+    fact_employee_snapshot[is_terminated] = TRUE()
+)
+
+Voluntary Terminations =
+CALCULATE(
+    [Total Historical Headcount],
+    fact_employee_snapshot[is_voluntary_term] = TRUE()
+)
+
+For-Cause Terminations =
+CALCULATE(
+    [Total Historical Headcount],
+    fact_employee_snapshot[is_cause_term] = TRUE()
+)
+
+Overall Attrition Rate % =
+DIVIDE([Terminated Headcount], [Total Historical Headcount], 0)
+
+Voluntary Attrition Rate % =
+DIVIDE([Voluntary Terminations], [Total Historical Headcount], 0)
+
+For-Cause Termination Rate % =
+DIVIDE([For-Cause Terminations], [Total Historical Headcount], 0)
+
+Retention Rate % =
+1 - [Overall Attrition Rate %]
+
+-- Role-Playing Date Intelligence (Terminations by Termination Date)
+Terminations by Term Date =
+CALCULATE(
+    [Terminated Headcount],
+    USERELATIONSHIP(dim_date[date_sk], fact_employee_snapshot[termination_date_sk]),
+    dim_date[date_sk] <> -1
+)
+
+-- 2. Compensation & Replacement Cost Exposure (USD)
+Active Annual Payroll (USD) =
+CALCULATE(
+    SUM(fact_employee_snapshot[salary_usd]),
+    fact_employee_snapshot[is_terminated] = FALSE()
+)
+
+Historical Total Payroll (USD) =
+SUM(fact_employee_snapshot[salary_usd])
+
+Terminated Salary Exposure (USD) =
+CALCULATE(
+    SUM(fact_employee_snapshot[salary_usd]),
+    fact_employee_snapshot[is_terminated] = TRUE()
+)
+
+Median Base Salary (USD) =
+MEDIAN(fact_employee_snapshot[salary_usd])
+
+Active Median Salary (USD) =
+CALCULATE(
+    MEDIAN(fact_employee_snapshot[salary_usd]),
+    fact_employee_snapshot[is_terminated] = FALSE()
+)
+
+Replacement Cost Mid (100% Salary USD) =
+[Terminated Salary Exposure (USD)] * 1.0
+
+Replacement Cost Low (50% Salary USD) =
+[Terminated Salary Exposure (USD)] * 0.5
+
+-- 3. Engagement, Attendance & Performance
+Median Engagement Score =
+MEDIAN(fact_employee_snapshot[engagement_survey])
+
+Median Satisfaction Score =
+MEDIAN(fact_employee_snapshot[emp_satisfaction])
+
+Median Absences =
+MEDIAN(fact_employee_snapshot[absences])
+
+Late-30d Employee Count =
+CALCULATE(
+    [Total Historical Headcount],
+    fact_employee_snapshot[days_late_last_30] > 0
+)
+
+Tardiness Rate % =
+DIVIDE([Late-30d Employee Count], [Total Historical Headcount], 0)
+
+PIP / Needs Improvement Count =
+CALCULATE(
+    [Total Historical Headcount],
+    fact_employee_snapshot[perf_score_num] <= 2
+)
+
+Low Performance Share % =
+DIVIDE([PIP / Needs Improvement Count], [Total Historical Headcount], 0)
+
+-- 4. Small-Sample Guardrail Flag (n >= 30)
+Small Sample Warning =
+IF([Total Historical Headcount] < 30, "Caution: n < 30 (Wide Wilson CI)", "Sufficient (n >= 30)")

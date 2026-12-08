@@ -1,0 +1,26 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated analytical storage (reproducible via uv run python -m hr_analytics.run_all)
+data/bronze/
+data/silver/
+data/gold/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# OS & Office locks
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+
+# Secrets & env
+.env
+.env.*

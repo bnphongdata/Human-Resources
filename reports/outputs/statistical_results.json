@@ -1,0 +1,1124 @@
+{
+  "kpis": {
+    "total_employees": 311,
+    "active_employees": 207,
+    "terminated_employees": 104,
+    "voluntary_terminations": 88,
+    "cause_terminations": 16,
+    "attrition_rate": 0.33440514469453375,
+    "attrition_wilson_95ci": [
+      0.2842728795276508,
+      0.38857848445982734
+    ],
+    "voluntary_attrition_rate": 0.2829581993569132,
+    "voluntary_wilson_95ci": [
+      0.23578028480169602,
+      0.3354326679974259
+    ],
+    "total_payroll_usd": 21465433.0,
+    "active_payroll_usd": 14633665.0,
+    "terminated_salary_exposure_usd": 6831768.0,
+    "voluntary_salary_exposure_usd": 5627530.0,
+    "replacement_cost_low_50pct_usd": 3415884.0,
+    "replacement_cost_mid_100pct_usd": 6831768.0,
+    "replacement_cost_high_150pct_usd": 10247652.0
+  },
+  "distributions": {
+    "salary_usd": {
+      "n": 311.0,
+      "mean": 69020.6848874598,
+      "std": 25156.636929646644,
+      "median": 62810.0,
+      "p25": 55501.5,
+      "p75": 72036.0,
+      "iqr": 16534.5,
+      "p90": 95660.0,
+      "p99": 177249.99999999983,
+      "skewness": 3.3061808092400615,
+      "winsorized_mean_5pct": 66911.16398713826
+    },
+    "tenure_years": {
+      "n": 311.0,
+      "mean": 4.824363344051447,
+      "std": 2.1933570189817533,
+      "median": 4.646,
+      "p25": 3.7110000000000003,
+      "p75": 6.2435,
+      "iqr": 2.5324999999999998,
+      "p90": 7.578,
+      "p99": 10.318799999999994,
+      "skewness": 0.30312721647688273,
+      "winsorized_mean_5pct": 4.764942122186495
+    },
+    "absences": {
+      "n": 311.0,
+      "mean": 10.237942122186496,
+      "std": 5.852595862702569,
+      "median": 10.0,
+      "p25": 5.0,
+      "p75": 15.0,
+      "iqr": 10.0,
+      "p90": 18.0,
+      "p99": 20.0,
+      "skewness": 0.029283456542675813,
+      "winsorized_mean_5pct": 10.237942122186496
+    },
+    "engagement_survey": {
+      "n": 311.0,
+      "mean": 4.11,
+      "std": 0.7899375230501338,
+      "median": 4.28,
+      "p25": 3.69,
+      "p75": 4.7,
+      "iqr": 1.0100000000000002,
+      "p90": 5.0,
+      "p99": 5.0,
+      "skewness": -1.1169793340599037,
+      "winsorized_mean_5pct": 4.13
+    },
+    "emp_satisfaction": {
+      "n": 311.0,
+      "mean": 3.8906752411575565,
+      "std": 0.9092410131521376,
+      "median": 4.0,
+      "p25": 3.0,
+      "p75": 5.0,
+      "iqr": 2.0,
+      "p90": 5.0,
+      "p99": 5.0,
+      "skewness": -0.22260897498976318,
+      "winsorized_mean_5pct": 3.932475884244373
+    },
+    "days_late_last_30": {
+      "n": 311.0,
+      "mean": 0.41479099678456594,
+      "std": 1.2945194168852292,
+      "median": 0.0,
+      "p25": 0.0,
+      "p75": 0.0,
+      "iqr": 0.0,
+      "p90": 2.0,
+      "p99": 6.0,
+      "skewness": 3.1434676002206023,
+      "winsorized_mean_5pct": 0.35691318327974275
+    },
+    "salary_concentration": {
+      "gini": 0.15883544223908097,
+      "top_10pct_share": 0.18340319526747959,
+      "top_20pct_share": 0.30878016763044097,
+      "mad_outlier_count": 21,
+      "total_payroll_usd": 21465433.0
+    }
+  },
+  "department_attrition": [
+    {
+      "department": "Production",
+      "n": 209,
+      "small_sample_flag": false,
+      "terminated": 83,
+      "voluntary": 75,
+      "cause": 8,
+      "attrition_rate": 0.39712918660287083,
+      "wilson_low": 0.33322330673557876,
+      "wilson_high": 0.46474851832117714,
+      "median_salary": 59472.0,
+      "iqr_salary": 11048.0,
+      "median_engagement": 4.24,
+      "median_absences": 11.0
+    },
+    {
+      "department": "Software Engineering",
+      "n": 11,
+      "small_sample_flag": true,
+      "terminated": 4,
+      "voluntary": 3,
+      "cause": 1,
+      "attrition_rate": 0.36363636363636365,
+      "wilson_low": 0.15166223614131383,
+      "wilson_high": 0.6462032231083628,
+      "median_salary": 95660.0,
+      "iqr_salary": 11206.0,
+      "median_engagement": 4.2,
+      "median_absences": 8.0
+    },
+    {
+      "department": "Admin Offices",
+      "n": 9,
+      "small_sample_flag": true,
+      "terminated": 2,
+      "voluntary": 1,
+      "cause": 1,
+      "attrition_rate": 0.2222222222222222,
+      "wilson_low": 0.06322376231222723,
+      "wilson_high": 0.5474166563271946,
+      "median_salary": 63003.0,
+      "iqr_salary": 38046.0,
+      "median_engagement": 4.5,
+      "median_absences": 6.0
+    },
+    {
+      "department": "IT/IS",
+      "n": 50,
+      "small_sample_flag": false,
+      "terminated": 10,
+      "voluntary": 6,
+      "cause": 4,
+      "attrition_rate": 0.2,
+      "wilson_low": 0.11243629945973886,
+      "wilson_high": 0.3303737210448524,
+      "median_salary": 92328.5,
+      "iqr_salary": 29426.75,
+      "median_engagement": 4.3,
+      "median_absences": 10.5
+    },
+    {
+      "department": "Sales",
+      "n": 31,
+      "small_sample_flag": false,
+      "terminated": 5,
+      "voluntary": 3,
+      "cause": 2,
+      "attrition_rate": 0.16129032258064516,
+      "wilson_low": 0.07092519905439934,
+      "wilson_high": 0.3263470272497887,
+      "median_salary": 65310.0,
+      "iqr_salary": 8945.0,
+      "median_engagement": 4.1,
+      "median_absences": 11.0
+    },
+    {
+      "department": "Executive Office",
+      "n": 1,
+      "small_sample_flag": true,
+      "terminated": 0,
+      "voluntary": 0,
+      "cause": 0,
+      "attrition_rate": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071,
+      "median_salary": 250000.0,
+      "iqr_salary": 0.0,
+      "median_engagement": 4.83,
+      "median_absences": 10.0
+    }
+  ],
+  "department_chi2": {
+    "chi2": 12.97982948891514,
+    "p_value": 0.023568522584788653,
+    "cramers_v": 0.16027982915383646
+  },
+  "recruitment_source_attrition": [
+    {
+      "recruitment_source": "On-line Web application",
+      "n": 1,
+      "small_sample_flag": true,
+      "terminated": 1,
+      "attrition_rate": 1.0,
+      "wilson_low": 0.20654329147389294,
+      "wilson_high": 1.0,
+      "median_tenure_years": 4.531,
+      "median_salary": 52505.0
+    },
+    {
+      "recruitment_source": "Google Search",
+      "n": 49,
+      "small_sample_flag": false,
+      "terminated": 30,
+      "attrition_rate": 0.6122448979591837,
+      "wilson_low": 0.47245746488052426,
+      "wilson_high": 0.735711856260395,
+      "median_tenure_years": 5.158,
+      "median_salary": 58709.0
+    },
+    {
+      "recruitment_source": "Diversity Job Fair",
+      "n": 29,
+      "small_sample_flag": true,
+      "terminated": 16,
+      "attrition_rate": 0.5517241379310345,
+      "wilson_low": 0.37547667068067625,
+      "wilson_high": 0.715870888512542,
+      "median_tenure_years": 4.479,
+      "median_salary": 62659.0
+    },
+    {
+      "recruitment_source": "Other",
+      "n": 2,
+      "small_sample_flag": true,
+      "terminated": 1,
+      "attrition_rate": 0.5,
+      "wilson_low": 0.09452865480086614,
+      "wilson_high": 0.9054713451991339,
+      "median_tenure_years": 6.663500000000001,
+      "median_salary": 83263.5
+    },
+    {
+      "recruitment_source": "CareerBuilder",
+      "n": 23,
+      "small_sample_flag": true,
+      "terminated": 11,
+      "attrition_rate": 0.4782608695652174,
+      "wilson_low": 0.2923686953994572,
+      "wilson_high": 0.6703757013578151,
+      "median_tenure_years": 4.799,
+      "median_salary": 62065.0
+    },
+    {
+      "recruitment_source": "Indeed",
+      "n": 87,
+      "small_sample_flag": false,
+      "terminated": 21,
+      "attrition_rate": 0.2413793103448276,
+      "wilson_low": 0.16364043223999153,
+      "wilson_high": 0.34099180673422297,
+      "median_tenure_years": 4.799,
+      "median_salary": 64057.0
+    },
+    {
+      "recruitment_source": "LinkedIn",
+      "n": 76,
+      "small_sample_flag": false,
+      "terminated": 18,
+      "attrition_rate": 0.23684210526315788,
+      "wilson_low": 0.15539206970596958,
+      "wilson_high": 0.34361596620513435,
+      "median_tenure_years": 4.7335,
+      "median_salary": 61352.0
+    },
+    {
+      "recruitment_source": "Employee Referral",
+      "n": 31,
+      "small_sample_flag": false,
+      "terminated": 5,
+      "attrition_rate": 0.16129032258064516,
+      "wilson_low": 0.07092519905439934,
+      "wilson_high": 0.3263470272497887,
+      "median_tenure_years": 4.301,
+      "median_salary": 70131.0
+    },
+    {
+      "recruitment_source": "Website",
+      "n": 13,
+      "small_sample_flag": true,
+      "terminated": 1,
+      "attrition_rate": 0.07692307692307693,
+      "wilson_low": 0.013710066379696295,
+      "wilson_high": 0.3331453392824736,
+      "median_tenure_years": 5.144,
+      "median_salary": 60627.0
+    }
+  ],
+  "recruitment_source_chi2": {
+    "chi2": 42.201615844694075,
+    "p_value": 1.2412177218134137e-06,
+    "cramers_v": 0.3320326695175318
+  },
+  "active_vs_terminated_tests": [
+    {
+      "metric": "salary_usd",
+      "active_median": 63051.0,
+      "active_iqr": 16223.0,
+      "terminated_median": 60547.0,
+      "terminated_iqr": 16721.0,
+      "voluntary_median": 60512.0,
+      "cause_median": 60881.0,
+      "median_diff_term_minus_active": -2504.0,
+      "boot_95ci_low": -4927.15,
+      "boot_95ci_high": 770.1000000000004,
+      "u_statistic": 9522.5,
+      "p_value": 0.09716428599206857,
+      "cliffs_delta": -0.11533816425120769,
+      "effect_magnitude": "negligible",
+      "fdr_q_value": 0.1554628575873097,
+      "fdr_significant": false
+    },
+    {
+      "metric": "tenure_years",
+      "active_median": 5.298,
+      "active_iqr": 2.607,
+      "terminated_median": 3.403,
+      "terminated_iqr": 3.2355,
+      "voluntary_median": 3.287,
+      "cause_median": 3.955,
+      "median_diff_term_minus_active": -1.895,
+      "boot_95ci_low": -2.35405,
+      "boot_95ci_high": -1.1235,
+      "u_statistic": 5031.0,
+      "p_value": 1.815648199588556e-14,
+      "cliffs_delta": -0.5326086956521738,
+      "effect_magnitude": "large",
+      "fdr_q_value": 1.452518559670845e-13,
+      "fdr_significant": true
+    },
+    {
+      "metric": "engagement_survey",
+      "active_median": 4.29,
+      "active_iqr": 0.94,
+      "terminated_median": 4.220000000000001,
+      "terminated_iqr": 1.13,
+      "voluntary_median": 4.27,
+      "cause_median": 3.785,
+      "median_diff_term_minus_active": -0.0699999999999994,
+      "boot_95ci_low": -0.1751249999999995,
+      "boot_95ci_high": 0.21999999999999975,
+      "u_statistic": 10656.0,
+      "p_value": 0.8853700867889773,
+      "cliffs_delta": -0.010033444816053505,
+      "effect_magnitude": "negligible",
+      "fdr_q_value": 0.8940328389637187,
+      "fdr_significant": false
+    },
+    {
+      "metric": "emp_satisfaction",
+      "active_median": 4.0,
+      "active_iqr": 2.0,
+      "terminated_median": 4.0,
+      "terminated_iqr": 2.0,
+      "voluntary_median": 4.0,
+      "cause_median": 4.0,
+      "median_diff_term_minus_active": 0.0,
+      "boot_95ci_low": 0.0,
+      "boot_95ci_high": 0.0,
+      "u_statistic": 10669.0,
+      "p_value": 0.8940328389637187,
+      "cliffs_delta": -0.008825715347454466,
+      "effect_magnitude": "negligible",
+      "fdr_q_value": 0.8940328389637187,
+      "fdr_significant": false
+    },
+    {
+      "metric": "absences",
+      "active_median": 10.0,
+      "active_iqr": 11.0,
+      "terminated_median": 11.0,
+      "terminated_iqr": 10.0,
+      "voluntary_median": 11.0,
+      "cause_median": 9.5,
+      "median_diff_term_minus_active": 1.0,
+      "boot_95ci_low": -1.5,
+      "boot_95ci_high": 5.0,
+      "u_statistic": 12123.5,
+      "p_value": 0.06886757041690923,
+      "cliffs_delta": 0.12630063173541428,
+      "effect_magnitude": "negligible",
+      "fdr_q_value": 0.13773514083381846,
+      "fdr_significant": false
+    },
+    {
+      "metric": "days_late_last_30",
+      "active_median": 0.0,
+      "active_iqr": 0.0,
+      "terminated_median": 0.0,
+      "terminated_iqr": 0.0,
+      "voluntary_median": 0.0,
+      "cause_median": 0.0,
+      "median_diff_term_minus_active": 0.0,
+      "boot_95ci_low": 0.0,
+      "boot_95ci_high": 0.0,
+      "u_statistic": 11580.5,
+      "p_value": 0.04129672558505954,
+      "cliffs_delta": 0.07585470085470081,
+      "effect_magnitude": "negligible",
+      "fdr_q_value": 0.11012460156015878,
+      "fdr_significant": false
+    },
+    {
+      "metric": "special_projects_count",
+      "active_median": 0.0,
+      "active_iqr": 3.0,
+      "terminated_median": 0.0,
+      "terminated_iqr": 0.0,
+      "voluntary_median": 0.0,
+      "cause_median": 0.0,
+      "median_diff_term_minus_active": 0.0,
+      "boot_95ci_low": 0.0,
+      "boot_95ci_high": 0.0,
+      "u_statistic": 9357.5,
+      "p_value": 0.010116737867369758,
+      "cliffs_delta": -0.1306670382757339,
+      "effect_magnitude": "negligible",
+      "fdr_q_value": 0.04046695146947903,
+      "fdr_significant": true
+    },
+    {
+      "metric": "age_at_snapshot",
+      "active_median": 37.87,
+      "active_iqr": 11.650000000000006,
+      "terminated_median": 39.575,
+      "terminated_iqr": 12.932499999999997,
+      "voluntary_median": 40.065,
+      "cause_median": 36.425,
+      "median_diff_term_minus_active": 1.7050000000000054,
+      "boot_95ci_low": -2.030000000000001,
+      "boot_95ci_high": 5.310000000000002,
+      "u_statistic": 11846.0,
+      "p_value": 0.1482981634219621,
+      "cliffs_delta": 0.10052025269416576,
+      "effect_magnitude": "negligible",
+      "fdr_q_value": 0.19773088456261612,
+      "fdr_significant": false
+    }
+  ],
+  "pay_equity": {
+    "raw_gender_female_n": 176,
+    "raw_gender_male_n": 135,
+    "female_median_salary": 62066.5,
+    "male_median_salary": 63353.0,
+    "female_mean_salary": 67786.72727272728,
+    "male_mean_salary": 70629.4,
+    "raw_median_diff_f_minus_m": -1286.5,
+    "raw_median_diff_95ci": [
+      -4147.399999999996,
+      1283.7125000000008
+    ],
+    "raw_mean_diff_f_minus_m": -2842.672727272715,
+    "raw_mean_diff_95ci": [
+      -8358.222703072386,
+      2747.4390151515236
+    ],
+    "gender_mann_whitney": {
+      "u_statistic": 10869.5,
+      "p_value": 0.1987835121316247,
+      "cliffs_delta": -0.08505892255892256,
+      "effect_magnitude": "negligible"
+    },
+    "nonwhite_n": 124,
+    "white_n": 187,
+    "nonwhite_median_salary": 63729.0,
+    "white_median_salary": 62068.0,
+    "race_median_diff_nw_minus_w": 1661.0,
+    "race_median_diff_95ci": [
+      -1066.0249999999999,
+      4382.750000000001
+    ],
+    "race_mann_whitney": {
+      "u_statistic": 12872.0,
+      "p_value": 0.0999098173994045,
+      "cliffs_delta": 0.11022942901500765,
+      "effect_magnitude": "negligible"
+    },
+    "mincer_ols_r2": 0.5498673189525661,
+    "mincer_ols_adj_r2": 0.5348628962509849,
+    "mincer_max_vif": 1.1216998840004424,
+    "mincer_coefficients": [
+      {
+        "term": "C(sex, Treatment('M'))[T.F]",
+        "beta_log": 0.00041123875017071154,
+        "pct_effect": 0.04113233204179334,
+        "ci_low_pct": -4.296772275087646,
+        "ci_high_pct": 4.575659527853859,
+        "p_value_hc3": 0.9854933742282086,
+        "vif": 1.035855614915995
+      },
+      {
+        "term": "C(role_family, Treatment('Production Technician'))[T.Admin & Finance]",
+        "beta_log": 0.16958847004558933,
+        "pct_effect": 18.481716322495156,
+        "ci_low_pct": -4.108008306528477,
+        "ci_high_pct": 46.3930079541766,
+        "p_value_hc3": 0.11611244691932304,
+        "vif": 1.0213046766099083
+      },
+      {
+        "term": "C(role_family, Treatment('Production Technician'))[T.Executive]",
+        "beta_log": 1.482057617297484,
+        "pct_effect": 340.19939877226346,
+        "ci_low_pct": -100.0,
+        "ci_high_pct": 1.5125215181975439e+28,
+        "p_value_hc3": 0.9605990066072633,
+        "vif": 1.008135278128664
+      },
+      {
+        "term": "C(role_family, Treatment('Production Technician'))[T.IT & Data]",
+        "beta_log": 0.45723574210654055,
+        "pct_effect": 57.97012424560637,
+        "ci_low_pct": 42.97139802489867,
+        "ci_high_pct": 74.5423245412096,
+        "p_value_hc3": 2.632534396211668e-19,
+        "vif": 1.1216998840004424
+      },
+      {
+        "term": "C(role_family, Treatment('Production Technician'))[T.Operations & Prod Mgmt]",
+        "beta_log": 0.309851316140229,
+        "pct_effect": 36.32224098934975,
+        "ci_low_pct": 21.031984562335857,
+        "ci_high_pct": 53.544151618756985,
+        "p_value_hc3": 3.3119705097619313e-07,
+        "vif": 1.0376319884372904
+      },
+      {
+        "term": "C(role_family, Treatment('Production Technician'))[T.Sales]",
+        "beta_log": 0.15485135130190986,
+        "pct_effect": 16.748440316929237,
+        "ci_low_pct": 7.577244980799369,
+        "ci_high_pct": 26.701500106907726,
+        "p_value_hc3": 0.0002074684299330806,
+        "vif": 1.08250055727419
+      },
+      {
+        "term": "C(role_family, Treatment('Production Technician'))[T.Software Engineering]",
+        "beta_log": 0.4811556420231961,
+        "pct_effect": 61.79430852410381,
+        "ci_low_pct": 52.31324200489429,
+        "ci_high_pct": 71.8655444938381,
+        "p_value_hc3": 5.591637854332126e-55,
+        "vif": 1.027123987537815
+      },
+      {
+        "term": "is_nonwhite",
+        "beta_log": 0.0357909181601275,
+        "pct_effect": 3.64391232364627,
+        "ci_low_pct": -1.0638904259615556,
+        "ci_high_pct": 8.575732439862094,
+        "p_value_hc3": 0.13129713960401126,
+        "vif": 1.0265662859986093
+      },
+      {
+        "term": "tenure_years",
+        "beta_log": -0.003636156507118158,
+        "pct_effect": -0.3629553695422727,
+        "ci_low_pct": -1.6617215375406502,
+        "ci_high_pct": 0.9529637686474857,
+        "p_value_hc3": 0.5870138354987045,
+        "vif": 1.0655329921584245
+      },
+      {
+        "term": "perf_score_num",
+        "beta_log": 0.03781435092547125,
+        "pct_effect": 3.8538411285558682,
+        "ci_low_pct": -0.2572304088302113,
+        "ci_high_pct": 8.134357621749588,
+        "p_value_hc3": 0.06650872455336913,
+        "vif": 1.0325278082082046
+      }
+    ]
+  },
+  "kitagawa_mix_shift": {
+    "early_n": 150,
+    "recent_n": 161,
+    "agg_period_0": 0.5533333333333333,
+    "agg_period_1": 0.13043478260869568,
+    "total_change": -0.42289855072463767,
+    "pure_rate_effect": -0.3812162673356855,
+    "mix_shift_effect": -0.041682283388952156,
+    "strata": [
+      {
+        "department": "Admin Offices",
+        "early_n": 3,
+        "early_weight": 0.02,
+        "early_rate": 0.3333333333333333,
+        "recent_n": 6,
+        "recent_weight": 0.037267080745341616,
+        "recent_rate": 0.16666666666666666
+      },
+      {
+        "department": "Executive Office",
+        "early_n": 1,
+        "early_weight": 0.006666666666666667,
+        "early_rate": 0.0,
+        "recent_n": 0,
+        "recent_weight": 0.0,
+        "recent_rate": 0.0
+      },
+      {
+        "department": "IT/IS",
+        "early_n": 8,
+        "early_weight": 0.05333333333333334,
+        "early_rate": 0.125,
+        "recent_n": 42,
+        "recent_weight": 0.2608695652173913,
+        "recent_rate": 0.21428571428571427
+      },
+      {
+        "department": "Production",
+        "early_n": 118,
+        "early_weight": 0.7866666666666666,
+        "early_rate": 0.635593220338983,
+        "recent_n": 91,
+        "recent_weight": 0.5652173913043478,
+        "recent_rate": 0.08791208791208792
+      },
+      {
+        "department": "Sales",
+        "early_n": 14,
+        "early_weight": 0.09333333333333334,
+        "early_rate": 0.21428571428571427,
+        "recent_n": 17,
+        "recent_weight": 0.10559006211180125,
+        "recent_rate": 0.11764705882352941
+      },
+      {
+        "department": "Software Engineering",
+        "early_n": 6,
+        "early_weight": 0.04,
+        "early_rate": 0.5,
+        "recent_n": 5,
+        "recent_weight": 0.031055900621118012,
+        "recent_rate": 0.2
+      }
+    ]
+  },
+  "survival_km_summary": {
+    "overall": {
+      "s_1yr": 0.9710189236202625,
+      "s_2yr": 0.9064763511223898,
+      "s_3yr": 0.8598205412422857,
+      "s_5yr": 0.7240146560278916
+    },
+    "by_dept_group": {
+      "IT / Eng / Admin": {
+        "n": 71,
+        "events": 16,
+        "s_1yr": 0.9577464788732395,
+        "s_3yr": 0.8424742000389432,
+        "s_5yr": 0.7514823350933982
+      },
+      "Production": {
+        "n": 209,
+        "events": 83,
+        "s_1yr": 0.9712218461897537,
+        "s_3yr": 0.8651173893209136,
+        "s_5yr": 0.7046373994061312
+      },
+      "Sales": {
+        "n": 31,
+        "events": 5,
+        "s_1yr": 1.0,
+        "s_3yr": 0.8686635944700463,
+        "s_5yr": 0.8352534562211984
+      }
+    },
+    "by_diversity_fair": {
+      "Other Channels": {
+        "n": 282,
+        "events": 88,
+        "s_1yr": 0.9715799984637837,
+        "s_3yr": 0.8596110459018177,
+        "s_5yr": 0.747273962542486
+      },
+      "Diversity Job Fair": {
+        "n": 29,
+        "events": 16,
+        "s_1yr": 0.9655172413793104,
+        "s_3yr": 0.8620689655172415,
+        "s_5yr": 0.5253232758620692
+      }
+    },
+    "by_perf_tier": {
+      "Fully Meets / Exceeds": {
+        "n": 280,
+        "events": 89,
+        "s_1yr": 0.9678050052137643,
+        "s_3yr": 0.8549234007711239,
+        "s_5yr": 0.7313479619294072
+      },
+      "Needs Improvement / PIP": {
+        "n": 31,
+        "events": 15,
+        "s_1yr": 1.0,
+        "s_3yr": 0.903225806451613,
+        "s_5yr": 0.6582515194015897
+      }
+    },
+    "logrank_dept_group": {
+      "chi2": 6.048844189971461,
+      "df": 2,
+      "p_value": 0.04858589118849601
+    },
+    "logrank_diversity_fair": {
+      "chi2": 4.233788949010149,
+      "df": 1,
+      "p_value": 0.039626884734914984
+    },
+    "logrank_perf_tier": {
+      "chi2": 2.498791715934639,
+      "df": 1,
+      "p_value": 0.11393368055210383
+    }
+  },
+  "attrition_logistic_cv": {
+    "cv_roc_auc_5fold": 0.6391211445559271,
+    "standardized_odds": [
+      {
+        "feature": "log_salary",
+        "std_coef": 0.024376531713627282,
+        "odds_ratio_per_1sd": 1.0246760682983422
+      },
+      {
+        "feature": "engagement_survey",
+        "std_coef": 0.1910053081777642,
+        "odds_ratio_per_1sd": 1.210465877432301
+      },
+      {
+        "feature": "emp_satisfaction",
+        "std_coef": 0.10876223998022498,
+        "odds_ratio_per_1sd": 1.1148972408364477
+      },
+      {
+        "feature": "absences",
+        "std_coef": 0.2283098405799054,
+        "odds_ratio_per_1sd": 1.256474571937054
+      },
+      {
+        "feature": "days_late_last_30",
+        "std_coef": 0.20384034086754818,
+        "odds_ratio_per_1sd": 1.2261023793858774
+      },
+      {
+        "feature": "special_projects_count",
+        "std_coef": 0.015122504317429994,
+        "odds_ratio_per_1sd": 1.0152374279661822
+      },
+      {
+        "feature": "perf_score_num",
+        "std_coef": -0.2606794573223524,
+        "odds_ratio_per_1sd": 0.770527867100083
+      },
+      {
+        "feature": "is_production",
+        "std_coef": 0.477171963584329,
+        "odds_ratio_per_1sd": 1.611510541357111
+      },
+      {
+        "feature": "is_diversity_fair",
+        "std_coef": 0.30573760983687676,
+        "odds_ratio_per_1sd": 1.3576260320924591
+      },
+      {
+        "feature": "age_at_snapshot",
+        "std_coef": 0.19094622779095158,
+        "odds_ratio_per_1sd": 1.210394364752558
+      }
+    ]
+  },
+  "manager_scorecard": [
+    {
+      "manager_name": "Amy Dunn",
+      "n": 21,
+      "small_sample_flag": true,
+      "terminated": 13,
+      "attrition_rate": 0.6190476190476191,
+      "wilson_low": 0.40878295815501514,
+      "wilson_high": 0.7924923220201749,
+      "median_engagement": 4.3,
+      "median_absences": 9.0
+    },
+    {
+      "manager_name": "Webster Butler",
+      "n": 21,
+      "small_sample_flag": true,
+      "terminated": 13,
+      "attrition_rate": 0.6190476190476191,
+      "wilson_low": 0.40878295815501514,
+      "wilson_high": 0.7924923220201749,
+      "median_engagement": 4.36,
+      "median_absences": 14.0
+    },
+    {
+      "manager_name": "Kissy Sullivan",
+      "n": 22,
+      "small_sample_flag": true,
+      "terminated": 12,
+      "attrition_rate": 0.5454545454545454,
+      "wilson_low": 0.34659473289041554,
+      "wilson_high": 0.7307998556799515,
+      "median_engagement": 4.15,
+      "median_absences": 13.0
+    },
+    {
+      "manager_name": "Simon Roup",
+      "n": 17,
+      "small_sample_flag": true,
+      "terminated": 8,
+      "attrition_rate": 0.47058823529411764,
+      "wilson_low": 0.26164801196088106,
+      "wilson_high": 0.6903710268845051,
+      "median_engagement": 4.33,
+      "median_absences": 9.0
+    },
+    {
+      "manager_name": "Michael Albert",
+      "n": 22,
+      "small_sample_flag": true,
+      "terminated": 9,
+      "attrition_rate": 0.4090909090909091,
+      "wilson_low": 0.23255559668820378,
+      "wilson_high": 0.6126552261710619,
+      "median_engagement": 4.27,
+      "median_absences": 10.5
+    },
+    {
+      "manager_name": "Elijiah Gray",
+      "n": 22,
+      "small_sample_flag": true,
+      "terminated": 8,
+      "attrition_rate": 0.36363636363636365,
+      "wilson_low": 0.19732972772607899,
+      "wilson_high": 0.5704865065628195,
+      "median_engagement": 4.220000000000001,
+      "median_absences": 8.5
+    },
+    {
+      "manager_name": "Alex Sweetwater",
+      "n": 9,
+      "small_sample_flag": true,
+      "terminated": 3,
+      "attrition_rate": 0.3333333333333333,
+      "wilson_low": 0.12058159868274293,
+      "wilson_high": 0.6458026525009102,
+      "median_engagement": 4.5,
+      "median_absences": 9.0
+    },
+    {
+      "manager_name": "Debra Houlihan",
+      "n": 3,
+      "small_sample_flag": true,
+      "terminated": 1,
+      "attrition_rate": 0.3333333333333333,
+      "wilson_low": 0.0614903152761605,
+      "wilson_high": 0.7923450448735121,
+      "median_engagement": 4.5,
+      "median_absences": 8.0
+    },
+    {
+      "manager_name": "Janet King",
+      "n": 19,
+      "small_sample_flag": true,
+      "terminated": 6,
+      "attrition_rate": 0.3157894736842105,
+      "wilson_low": 0.15364171004428598,
+      "wilson_high": 0.5398998982493537,
+      "median_engagement": 4.16,
+      "median_absences": 11.0
+    },
+    {
+      "manager_name": "Brandon R. LeBlanc",
+      "n": 7,
+      "small_sample_flag": true,
+      "terminated": 2,
+      "attrition_rate": 0.2857142857142857,
+      "wilson_low": 0.0822171657090155,
+      "wilson_high": 0.6410709098517873,
+      "median_engagement": 4.5,
+      "median_absences": 6.0
+    },
+    {
+      "manager_name": "David Stanley",
+      "n": 21,
+      "small_sample_flag": true,
+      "terminated": 6,
+      "attrition_rate": 0.2857142857142857,
+      "wilson_low": 0.13813675745628204,
+      "wilson_high": 0.49956773822837586,
+      "median_engagement": 4.2,
+      "median_absences": 10.0
+    },
+    {
+      "manager_name": "Brannon Miller",
+      "n": 22,
+      "small_sample_flag": true,
+      "terminated": 6,
+      "attrition_rate": 0.2727272727272727,
+      "wilson_low": 0.1315058201581444,
+      "wilson_high": 0.4815212369900198,
+      "median_engagement": 4.15,
+      "median_absences": 8.0
+    },
+    {
+      "manager_name": "Kelley Spirea",
+      "n": 22,
+      "small_sample_flag": true,
+      "terminated": 6,
+      "attrition_rate": 0.2727272727272727,
+      "wilson_low": 0.1315058201581444,
+      "wilson_high": 0.4815212369900198,
+      "median_engagement": 4.609999999999999,
+      "median_absences": 12.5
+    },
+    {
+      "manager_name": "Ketsia Liebig",
+      "n": 21,
+      "small_sample_flag": true,
+      "terminated": 5,
+      "attrition_rate": 0.23809523809523808,
+      "wilson_low": 0.10627856389112261,
+      "wilson_high": 0.45091581972345923,
+      "median_engagement": 4.2,
+      "median_absences": 9.0
+    },
+    {
+      "manager_name": "John Smith",
+      "n": 14,
+      "small_sample_flag": true,
+      "terminated": 3,
+      "attrition_rate": 0.21428571428571427,
+      "wilson_low": 0.0757124833691637,
+      "wilson_high": 0.4758972377320828,
+      "median_engagement": 3.975,
+      "median_absences": 16.0
+    },
+    {
+      "manager_name": "Jennifer Zamora",
+      "n": 7,
+      "small_sample_flag": true,
+      "terminated": 1,
+      "attrition_rate": 0.14285714285714285,
+      "wilson_low": 0.02567895594897479,
+      "wilson_high": 0.51313450331903,
+      "median_engagement": 4.3,
+      "median_absences": 8.0
+    },
+    {
+      "manager_name": "Lynn Daneault",
+      "n": 13,
+      "small_sample_flag": true,
+      "terminated": 1,
+      "attrition_rate": 0.07692307692307693,
+      "wilson_low": 0.013710066379696295,
+      "wilson_high": 0.3331453392824736,
+      "median_engagement": 4.2,
+      "median_absences": 7.0
+    },
+    {
+      "manager_name": "Peter Monroe",
+      "n": 14,
+      "small_sample_flag": true,
+      "terminated": 1,
+      "attrition_rate": 0.07142857142857142,
+      "wilson_low": 0.012721886112291636,
+      "wilson_high": 0.3146926955395781,
+      "median_engagement": 4.25,
+      "median_absences": 9.5
+    },
+    {
+      "manager_name": "Board of Directors",
+      "n": 2,
+      "small_sample_flag": true,
+      "terminated": 0,
+      "attrition_rate": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807,
+      "median_engagement": 4.915,
+      "median_absences": 6.5
+    },
+    {
+      "manager_name": "Brian Champaigne",
+      "n": 8,
+      "small_sample_flag": true,
+      "terminated": 0,
+      "attrition_rate": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.3244156195108769,
+      "median_engagement": 4.15,
+      "median_absences": 14.5
+    },
+    {
+      "manager_name": "Eric Dougall",
+      "n": 4,
+      "small_sample_flag": true,
+      "terminated": 0,
+      "attrition_rate": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916,
+      "median_engagement": 4.67,
+      "median_absences": 8.0
+    }
+  ],
+  "termination_reasons": [
+    {
+      "term_reason": "Another position",
+      "count": 20,
+      "payroll_usd": 1322338.0
+    },
+    {
+      "term_reason": "unhappy",
+      "count": 14,
+      "payroll_usd": 858885.0
+    },
+    {
+      "term_reason": "more money",
+      "count": 11,
+      "payroll_usd": 628633.0
+    },
+    {
+      "term_reason": "career change",
+      "count": 9,
+      "payroll_usd": 588685.0
+    },
+    {
+      "term_reason": "hours",
+      "count": 8,
+      "payroll_usd": 605853.0
+    },
+    {
+      "term_reason": "attendance",
+      "count": 7,
+      "payroll_usd": 471432.0
+    },
+    {
+      "term_reason": "relocation out of area",
+      "count": 5,
+      "payroll_usd": 306127.0
+    },
+    {
+      "term_reason": "return to school",
+      "count": 5,
+      "payroll_usd": 278355.0
+    },
+    {
+      "term_reason": "performance",
+      "count": 4,
+      "payroll_usd": 314911.0
+    },
+    {
+      "term_reason": "military",
+      "count": 4,
+      "payroll_usd": 239927.0
+    },
+    {
+      "term_reason": "no-call, no-show",
+      "count": 4,
+      "payroll_usd": 337843.0
+    },
+    {
+      "term_reason": "retiring",
+      "count": 4,
+      "payroll_usd": 242111.0
+    },
+    {
+      "term_reason": "maternity leave - did not return",
+      "count": 3,
+      "payroll_usd": 191400.0
+    },
+    {
+      "term_reason": "medical issues",
+      "count": 3,
+      "payroll_usd": 221695.0
+    },
+    {
+      "term_reason": "gross misconduct",
+      "count": 1,
+      "payroll_usd": 49773.0
+    },
+    {
+      "term_reason": "Learned that he is a gangster",
+      "count": 1,
+      "payroll_usd": 103613.0
+    },
+    {
+      "term_reason": "Fatal attraction",
+      "count": 1,
+      "payroll_usd": 70187.0
+    }
+  ],
+  "experiment_design": {
+    "active_pool_n": 207,
+    "recommended_design": "Cluster / Stepped-Wedge Holdout or 50/50 Randomized Stay-Interview Trial on Active Pool",
+    "arm_size_50_50": 103,
+    "alpha": 0.05,
+    "power": 0.8,
+    "assumed_baseline_risk": 0.25,
+    "mde_percentage_points": 16.9,
+    "note": "With N=207 active staff (~103 per arm), a single-site 50/50 RCT only detects large >=16.9 pp drops at 80% power; therefore pair any 15% holdout with CUPED (pre-period absences/engagement covariate) or multi-quarter stepped-wedge DiD."
+  }
+}

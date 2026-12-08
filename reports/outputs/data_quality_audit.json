@@ -1,0 +1,46 @@
+{
+  "raw_row_count": 311,
+  "silver_row_count": 311,
+  "exact_duplicate_rows": 0,
+  "unique_emp_ids": 311,
+  "snapshot_date": "2019-02-28",
+  "date_bounds": {
+    "hire_min": "2006-01-09",
+    "hire_max": "2018-07-09",
+    "term_min": "2010-08-30",
+    "term_max": "2018-11-10",
+    "last_review_min": "2010-07-14",
+    "last_review_max": "2019-02-28"
+  },
+  "trailing_whitespace_fixed": {
+    "Employee_Name": 70,
+    "Position": 1,
+    "Sex": 135,
+    "Department": 209
+  },
+  "hispanic_latino_before": {
+    "No": 282,
+    "Yes": 27,
+    "no": 1,
+    "yes": 1
+  },
+  "hispanic_latino_after": {
+    "No": 283,
+    "Yes": 28
+  },
+  "null_manager_id_imputed": 8,
+  "dept_id_mismatches": 2,
+  "perf_id_mismatches": 2,
+  "status_id_mismatches": 2,
+  "negative_tenure_rows": 0,
+  "salary_mad_outliers": 21,
+  "salary_total_raw_usd": 21465433,
+  "salary_total_silver_usd": 21465433,
+  "terminated_count_raw": 104,
+  "terminated_count_silver": 104,
+  "pii_actions": [
+    "Employee_Name hashed to 16-char salted SHA-256 (employee_name_hash) and dropped",
+    "DOB parsed with explicit century rule (YY>=30 -> 19xx), generalized to birth_year + age_band, and dropped",
+    "Zip zero-padded to 5 digits, generalized to zip_3 prefix, and exact Zip dropped"
+  ]
+}

@@ -1,0 +1,50 @@
+[project]
+name = "hr-workforce-analytics"
+version = "1.0.0"
+description = "End-to-end HR Workforce Analytics, Kimball Star Schema, Survival & Pay Equity Statistical Rigor, BI Semantic Layer, and Executive Delivery."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Bùi Nhất Phong", email = "bnphongdata@users.noreply.github.com" },
+]
+dependencies = [
+    "duckdb>=1.1.0",
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "plotly>=5.24.0",
+    "polars>=1.12.0",
+    "pyarrow>=18.0.0",
+    "python-docx>=1.1.2",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.14.0",
+    "seaborn>=0.13.2",
+    "statsmodels>=0.14.4",
+    "streamlit>=1.40.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hr_analytics"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
