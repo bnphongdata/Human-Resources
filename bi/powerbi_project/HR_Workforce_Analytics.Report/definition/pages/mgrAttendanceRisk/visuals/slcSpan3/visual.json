@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "slcSpan3",
   "position": {
-    "x": 916,
+    "x": 816,
     "y": 16,
     "z": 300,
-    "width": 172,
+    "width": 160,
     "height": 64,
     "tabOrder": 300
   },

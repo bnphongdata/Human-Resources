@@ -5,7 +5,7 @@
     "x": 16,
     "y": 16,
     "z": 100,
-    "width": 696,
+    "width": 616,
     "height": 64,
     "tabOrder": 100
   },
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Lưu ý thống kê: Mọi đội nhóm quản lý đều có n < 30 — luôn đối chiếu cột Cảnh Báo Cỡ Mẫu",
+                    "value": "Lưu ý thống kê: Mọi đội nhóm quản lý đều có n < 30 — luôn đối chiếu Cảnh Báo Cỡ Mẫu",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#CBD5E1"

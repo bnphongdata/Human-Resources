@@ -5,7 +5,7 @@
     "x": 16,
     "y": 16,
     "z": 100,
-    "width": 696,
+    "width": 616,
     "height": 64,
     "tabOrder": 100
   },
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "BLUF: 33.4% nghỉ việc (104/311) = $6.83M quỹ lương rời đi | Dữ liệu chốt 28/02/2019 | Bùi Nhất Phong",
+                    "value": "BLUF: 33.4% nghỉ việc (104/311) = $6.83M quỹ lương | Chốt 28/02/2019 | Bùi Nhất Phong",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#CBD5E1"

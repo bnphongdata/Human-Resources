@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "slcStat1",
   "position": {
-    "x": 1100,
+    "x": 988,
     "y": 16,
     "z": 400,
-    "width": 164,
+    "width": 160,
     "height": 64,
     "tabOrder": 400
   },

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "slcRole2",
   "position": {
-    "x": 728,
+    "x": 644,
     "y": 16,
     "z": 200,
-    "width": 184,
+    "width": 160,
     "height": 64,
     "tabOrder": 200
   },

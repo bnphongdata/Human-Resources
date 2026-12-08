@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "slcSex2",
   "position": {
-    "x": 924,
+    "x": 816,
     "y": 16,
     "z": 300,
-    "width": 152,
+    "width": 160,
     "height": 64,
     "tabOrder": 300
   },

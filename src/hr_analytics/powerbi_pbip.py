@@ -256,6 +256,78 @@ def _make_slicer(
     }
 
 
+def _make_clear_slicers_btn(
+    name: str,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    z: int,
+) -> dict:
+    """Native Power BI ClearAllSlicers action button in PBIR 2.0.0 schema."""
+    return {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+        "name": name,
+        "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z},
+        "visual": {
+            "visualType": "actionButton",
+            "objects": {
+                "icon": [
+                    {
+                        "properties": {
+                            "shapeType": _lit("'reset'"),
+                            "lineColor": {"solid": {"color": _lit("'#D55E00'")}},
+                        }
+                    }
+                ],
+                "text": [
+                    {
+                        "properties": {
+                            "show": _lit("true"),
+                            "text": _lit("'Xóa Bộ Lọc'"),
+                            "fontColor": {"solid": {"color": _lit("'#D55E00'")}},
+                            "fontSize": _lit("10D"),
+                            "bold": _lit("true"),
+                            "fontFamily": _lit("'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"),
+                        }
+                    }
+                ],
+                "fill": [
+                    {
+                        "properties": {
+                            "show": _lit("true"),
+                            "fillColor": {"solid": {"color": _lit("'#FFF7ED'")}},
+                        }
+                    }
+                ],
+                "outline": [
+                    {
+                        "properties": {
+                            "show": _lit("true"),
+                            "lineColor": {"solid": {"color": _lit("'#FDBA74'")}},
+                            "roundEdge": _lit("10D"),
+                            "weight": _lit("1D"),
+                        }
+                    }
+                ],
+            },
+            "visualContainerObjects": {
+                "background": [{"properties": {"show": _lit("false")}}],
+                "border": [{"properties": {"show": _lit("false")}}],
+                "visualLink": [
+                    {
+                        "properties": {
+                            "show": _lit("true"),
+                            "type": _lit("'ClearAllSlicers'"),
+                            "tooltip": _lit("'Xóa tất cả bộ lọc Slicer trên trang hiện tại'"),
+                        }
+                    }
+                ],
+            },
+        },
+    }
+
+
 def _make_cartesian(
     name: str,
     visual_type: str,
@@ -634,15 +706,16 @@ def build_pbir_report() -> list[Path]:
                     "hdr01",
                     16,
                     16,
-                    696,
+                    616,
                     64,
                     100,
                     "Khối Sản Xuất & 2 Kênh Tuyển Dụng Chiếm 80% Rủi Ro Nghỉ Việc",
-                    "BLUF: 33.4% nghỉ việc (104/311) = $6.83M quỹ lương rời đi | Dữ liệu chốt 28/02/2019 | Bùi Nhất Phong",
+                    "BLUF: 33.4% nghỉ việc (104/311) = $6.83M quỹ lương | Chốt 28/02/2019 | Bùi Nhất Phong",
                 ),
-                _make_slicer("slcDept1", 728, 16, 172, 64, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
-                _make_slicer("slcSrc1", 912, 16, 176, 64, 300, "dim_recruitment_source", "recruitment_source", "Kênh Tuyển Dụng", "Kênh Tuyển Dụng"),
-                _make_slicer("slcStat1", 1100, 16, 164, 64, 400, "dim_employee", "employment_status", "Trạng Thái", "Trạng Thái"),
+                _make_slicer("slcDept1", 644, 16, 160, 64, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_slicer("slcSrc1", 816, 16, 160, 64, 300, "dim_recruitment_source", "recruitment_source", "Kênh Tuyển Dụng", "Kênh Tuyển Dụng"),
+                _make_slicer("slcStat1", 988, 16, 160, 64, 400, "dim_employee", "employment_status", "Trạng Thái", "Trạng Thái"),
+                _make_clear_slicers_btn("btnClear1", 1160, 16, 104, 64, 450),
                 # 5 BAN KPI Cards with Vietnamese context subtitles (y=96, h=104)
                 _make_ban_card(
                     "kpiTotalHC", 16, 96, 236, 104, 500, f_tbl, "Total Historical Headcount",
@@ -740,15 +813,16 @@ def build_pbir_report() -> list[Path]:
                     "hdr02",
                     16,
                     16,
-                    696,
+                    616,
                     64,
                     100,
-                    "Nhóm Vai Trò Quyết Định Mức Lương — Không Có Chênh Lệch Giới Tính",
-                    "Hồi quy Mincer HC3 (Adj. R² = 0.535, Max VIF = 1.12): Nữ +0.04% (p = 0.99), Chủng tộc +3.6% (p = 0.13)",
+                    "Nhóm Vai Trò Quyết Định Lương — Không Có Chênh Lệch Giới Tính",
+                    "Mincer HC3 (Adj. R² = 0.535, Max VIF = 1.12): Nữ +0.04% (p = 0.99), Chủng tộc +3.6%",
                 ),
-                _make_slicer("slcRole2", 728, 16, 184, 64, 200, "dim_position", "role_family", "Nhóm Vai Trò", "Nhóm Vai Trò"),
-                _make_slicer("slcSex2", 924, 16, 152, 64, 300, "dim_employee", "sex", "Giới Tính", "Giới Tính"),
-                _make_slicer("slcDept2", 1088, 16, 176, 64, 400, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_slicer("slcRole2", 644, 16, 160, 64, 200, "dim_position", "role_family", "Nhóm Vai Trò", "Nhóm Vai Trò"),
+                _make_slicer("slcSex2", 816, 16, 160, 64, 300, "dim_employee", "sex", "Giới Tính", "Giới Tính"),
+                _make_slicer("slcDept2", 988, 16, 160, 64, 400, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_clear_slicers_btn("btnClear2", 1160, 16, 104, 64, 450),
                 # 4 BAN Cards (4 x 300px, y=96, h=104)
                 _make_ban_card(
                     "kpiHistPay", 16, 96, 300, 104, 500, f_tbl, "Historical Total Payroll (USD)",
@@ -843,15 +917,16 @@ def build_pbir_report() -> list[Path]:
                     "hdr03",
                     16,
                     16,
-                    696,
+                    616,
                     64,
                     100,
                     "3 Quản Lý Sản Xuất Vượt Ngưỡng Phễu 95%; Gắn Kết Ẩn Rủi Ro",
-                    "Lưu ý thống kê: Mọi đội nhóm quản lý đều có n < 30 — luôn đối chiếu cột Cảnh Báo Cỡ Mẫu",
+                    "Lưu ý thống kê: Mọi đội nhóm quản lý đều có n < 30 — luôn đối chiếu Cảnh Báo Cỡ Mẫu",
                 ),
-                _make_slicer("slcDept3", 728, 16, 176, 64, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
-                _make_slicer("slcSpan3", 916, 16, 172, 64, 300, "dim_manager", "span_tier", "Quy Mô Quản Lý", "Quy Mô Đội"),
-                _make_slicer("slcPerf3", 1100, 16, 164, 64, 400, "dim_employee", "performance_score", "Hiệu Suất", "Hiệu Suất"),
+                _make_slicer("slcDept3", 644, 16, 160, 64, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_slicer("slcSpan3", 816, 16, 160, 64, 300, "dim_manager", "span_tier", "Quy Mô Quản Lý", "Quy Mô Đội"),
+                _make_slicer("slcPerf3", 988, 16, 160, 64, 400, "dim_employee", "performance_score", "Hiệu Suất", "Hiệu Suất"),
+                _make_clear_slicers_btn("btnClear3", 1160, 16, 104, 64, 450),
                 # 4 BAN Cards
                 _make_ban_card(
                     "kpiMedEng", 16, 96, 300, 104, 500, f_tbl, "Median Engagement Score",

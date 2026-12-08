@@ -179,16 +179,22 @@ def main() -> None:
     df, stats = load_warehouse()
 
     # F-Pattern Left Sidebar Global Filters
+    depts = sorted(df["department_name"].unique())
+    sources = sorted(df["recruitment_source"].unique())
+    cohorts = sorted(df["hire_cohort"].unique())
+
     with st.sidebar:
         st.header("Executive Filters")
         st.caption("Cross-filters all BANs, charts, and scorecards")
-        depts = sorted(df["department_name"].unique())
-        sel_depts = st.multiselect("Department", depts, default=depts)
-        sources = sorted(df["recruitment_source"].unique())
-        sel_sources = st.multiselect("Hiring Channel", sources, default=sources)
-        cohorts = sorted(df["hire_cohort"].unique())
-        sel_cohorts = st.multiselect("Hire Cohort", cohorts, default=cohorts)
-        status_opt = st.radio("Employment Status", ["All", "Active Only", "Terminated Only"])
+        if st.button("🔄 Xóa toàn bộ bộ lọc", use_container_width=True):
+            st.session_state["f_depts"] = depts
+            st.session_state["f_sources"] = sources
+            st.session_state["f_cohorts"] = cohorts
+            st.session_state["f_status"] = "All"
+        sel_depts = st.multiselect("Department", depts, default=depts, key="f_depts")
+        sel_sources = st.multiselect("Hiring Channel", sources, default=sources, key="f_sources")
+        sel_cohorts = st.multiselect("Hire Cohort", cohorts, default=cohorts, key="f_cohorts")
+        status_opt = st.radio("Employment Status", ["All", "Active Only", "Terminated Only"], key="f_status")
         st.divider()
         st.caption("Snapshot: `2019-02-28` · Warehouse: DuckDB Gold\nAuthor: **Bùi Nhất Phong** (`bnphongdata`)")
 

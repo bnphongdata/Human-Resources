@@ -5,7 +5,7 @@
     "x": 16,
     "y": 16,
     "z": 100,
-    "width": 696,
+    "width": 616,
     "height": 64,
     "tabOrder": 100
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Nhóm Vai Trò Quyết Định Mức Lương — Không Có Chênh Lệch Giới Tính",
+                    "value": "Nhóm Vai Trò Quyết Định Lương — Không Có Chênh Lệch Giới Tính",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "14pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hồi quy Mincer HC3 (Adj. R² = 0.535, Max VIF = 1.12): Nữ +0.04% (p = 0.99), Chủng tộc +3.6% (p = 0.13)",
+                    "value": "Mincer HC3 (Adj. R² = 0.535, Max VIF = 1.12): Nữ +0.04% (p = 0.99), Chủng tộc +3.6%",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#CBD5E1"
