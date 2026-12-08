@@ -3,10 +3,10 @@
   "name": "chtMgrAttr",
   "position": {
     "x": 16,
-    "y": 200,
+    "y": 216,
     "z": 900,
-    "width": 618,
-    "height": 246,
+    "width": 616,
+    "height": 232,
     "tabOrder": 900
   },
   "visual": {
@@ -82,6 +82,56 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D55E00'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -98,14 +148,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Attrition Rate % by Manager'"
+                  "Value": "'Amy Dunn, Webster Butler (61.9%) & Kissy Sullivan (54.5%) Lead Exits'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -167,7 +228,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "8D"
                 }
               }
             }
@@ -187,7 +248,18 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Amy Dunn, Webster Butler (61.9%) & Kissy Sullivan (54.5%) lead exits'"
+                  "Value": "'All 3 exceed 95% binomial funnel upper bound (still n < 30)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475569'"
+                    }
+                  }
                 }
               }
             },

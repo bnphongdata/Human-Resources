@@ -3,9 +3,9 @@
   "name": "hdr03",
   "position": {
     "x": 16,
-    "y": 12,
+    "y": 16,
     "z": 100,
-    "width": 700,
+    "width": 696,
     "height": 64,
     "tabOrder": 100
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Manager Scorecard, Engagement & Attendance Risk",
+                    "value": "3 Production Managers Exceed 95% Funnel; Engagement Masks Voluntary Exits",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "16pt",
+                      "fontSize": "15pt",
                       "color": "#FFFFFF"
                     }
                   }
@@ -31,9 +31,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Warning: All manager cohorts have n < 30; review Small Sample Warning alongside rates",
+                    "value": "Guardrail: Every manager team is n < 30 \u2014 pair rates with Small Sample Warning & Wilson CI",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#CBD5E1"
                     }
                   }
@@ -75,7 +75,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }

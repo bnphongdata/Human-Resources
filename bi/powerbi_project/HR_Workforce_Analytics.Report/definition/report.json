@@ -7,7 +7,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "ExecutiveTheme",
+      "name": "ExecutiveDashboardMastery",
       "reportVersionAtImport": "5.59",
       "type": "RegisteredResources"
     }
@@ -18,7 +18,7 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "ExecutiveTheme",
+          "name": "ExecutiveDashboardMastery",
           "path": "ExecutiveTheme.json",
           "type": "CustomTheme"
         }

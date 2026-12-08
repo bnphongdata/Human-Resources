@@ -136,7 +136,7 @@ def test_powerbi_pbip_tmdl_and_pbir_integrity() -> None:
         entities[p.stem] = {"cols": cols, "msrs": msrs}
 
     assert len(entities) == 7
-    assert len(entities["fact_employee_snapshot"]["msrs"]) == 25
+    assert len(entities["fact_employee_snapshot"]["msrs"]) == 28
 
     checked = 0
     for vp in report_dir.rglob("visual.json"):

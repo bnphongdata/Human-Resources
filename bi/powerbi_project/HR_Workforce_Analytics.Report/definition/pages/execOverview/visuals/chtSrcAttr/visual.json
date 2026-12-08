@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "chtSrcAttr",
   "position": {
-    "x": 646,
-    "y": 200,
+    "x": 648,
+    "y": 216,
     "z": 1100,
-    "width": 618,
-    "height": 246,
+    "width": 616,
+    "height": 232,
     "tabOrder": 1100
   },
   "visual": {
@@ -82,6 +82,56 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -98,14 +148,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Attrition Rate % by Recruitment Source'"
+                  "Value": "'Google Search (61.2%) & Diversity Fair (55.2%) Triple Referral Risk'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -167,7 +228,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "8D"
                 }
               }
             }
@@ -187,7 +248,18 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Google Search (61.2%) & Diversity Fair (55.2%) lead exits'"
+                  "Value": "'Chi\u00b2 p < 0.001, Cram\u00e9r's V = 0.33 | Diversity Fair 5-yr KM survival: 52.5% vs 74.7%'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475569'"
+                    }
+                  }
                 }
               }
             },

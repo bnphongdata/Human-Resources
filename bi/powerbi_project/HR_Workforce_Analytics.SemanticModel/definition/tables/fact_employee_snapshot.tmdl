@@ -171,6 +171,21 @@ table fact_employee_snapshot
 		displayFolder: 3. Engagement & Performance
 		lineageTag: e88e517f-9501-4e35-adbe-411af0c4b974
 
+	measure 'Attrition vs 25% Benchmark (pp)' = ([Overall Attrition Rate %] - 0.25) * 100
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: 96715f14-3cd9-452d-b1e8-6fe044cb1661
+
+	measure 'Active Payroll Share %' = DIVIDE([Active Annual Payroll (USD)], [Historical Total Payroll (USD)], 0)
+		formatString: 0.0%
+		displayFolder: 2. Compensation & Risk
+		lineageTag: 18e48859-4d7c-41a9-8259-80a889fa8056
+
+	measure 'Departed Payroll Share %' = DIVIDE([Terminated Salary Exposure (USD)], [Historical Total Payroll (USD)], 0)
+		formatString: 0.0%
+		displayFolder: 2. Compensation & Risk
+		lineageTag: 809f62ca-96f8-4934-a87c-97e273cee633
+
 	column employee_sk
 		dataType: int64
 		isHidden

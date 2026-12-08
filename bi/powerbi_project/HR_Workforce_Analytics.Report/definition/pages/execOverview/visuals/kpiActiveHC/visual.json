@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiActiveHC",
   "position": {
-    "x": 268,
-    "y": 88,
+    "x": 267.82982065715407,
+    "y": 88.070166252127237,
     "z": 600,
-    "width": 240,
-    "height": 100,
+    "height": 100.13457258803508,
+    "width": 240.08168608456603,
     "tabOrder": 600
   },
   "visual": {
@@ -32,6 +32,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

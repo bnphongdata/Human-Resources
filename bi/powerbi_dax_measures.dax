@@ -120,6 +120,15 @@ CALCULATE(
 Low Performance Share % =
 DIVIDE([PIP / Needs Improvement Count], [Total Historical Headcount], 0)
 
--- 4. Small-Sample Guardrail Flag (n >= 30)
+-- 4. Benchmark Context & Small-Sample Guardrail (n >= 30)
+Attrition vs 25% Benchmark (pp) =
+([Overall Attrition Rate %] - 0.25) * 100
+
+Active Payroll Share % =
+DIVIDE([Active Annual Payroll (USD)], [Historical Total Payroll (USD)], 0)
+
+Departed Payroll Share % =
+DIVIDE([Terminated Salary Exposure (USD)], [Historical Total Payroll (USD)], 0)
+
 Small Sample Warning =
 IF([Total Historical Headcount] < 30, "Caution: n < 30 (Wide Wilson CI)", "Sufficient (n >= 30)")

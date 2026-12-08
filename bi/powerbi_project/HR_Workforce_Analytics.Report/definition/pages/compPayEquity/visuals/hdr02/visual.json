@@ -3,9 +3,9 @@
   "name": "hdr02",
   "position": {
     "x": 16,
-    "y": 12,
+    "y": 16,
     "z": 100,
-    "width": 700,
+    "width": 696,
     "height": 64,
     "tabOrder": 100
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Compensation Structure & Pay Equity Forensics",
+                    "value": "Role Family Drives Pay Variance \u2014 Zero Adjusted Gender/Race Gap",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "16pt",
+                      "fontSize": "15pt",
                       "color": "#FFFFFF"
                     }
                   }
@@ -31,9 +31,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Role-Family Salary Drivers & Terminated Payroll Exposure (USD)",
+                    "value": "Mincer log(Salary) HC3 OLS (Adj. R\u00b2 = 0.535, Max VIF = 1.12): Female +0.04% (p = 0.99), Race +3.6% (p = 0.13)",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#CBD5E1"
                     }
                   }
@@ -75,7 +75,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "chtPerfAttr",
   "position": {
-    "x": 646,
-    "y": 200,
+    "x": 648,
+    "y": 216,
     "z": 1000,
-    "width": 618,
-    "height": 246,
+    "width": 616,
+    "height": 232,
     "tabOrder": 1000
   },
   "visual": {
@@ -42,11 +42,11 @@
                       "Entity": "fact_employee_snapshot"
                     }
                   },
-                  "Property": "Total Historical Headcount"
+                  "Property": "Active Headcount"
                 }
               },
-              "queryRef": "fact_employee_snapshot.Total Historical Headcount",
-              "nativeQueryRef": "Total Historical Headcount"
+              "queryRef": "fact_employee_snapshot.Active Headcount",
+              "nativeQueryRef": "Active Headcount"
             },
             {
               "field": {
@@ -75,7 +75,7 @@
                     "Entity": "fact_employee_snapshot"
                   }
                 },
-                "Property": "Total Historical Headcount"
+                "Property": "Active Headcount"
               }
             },
             "direction": "Descending"
@@ -91,6 +91,39 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
                 }
               }
             }
@@ -112,14 +145,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Headcount & Exits by Performance Score'"
+                  "Value": "'Attrition Occurs Primarily Among 'Fully Meets' Core Staff (81/104)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -181,7 +225,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "8D"
                 }
               }
             }
@@ -201,7 +245,18 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Active vs. Terminated volume across performance tiers'"
+                  "Value": "'Only 15 exits were PIP / Needs Improvement (KM Log-Rank p = 0.114)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475569'"
+                    }
+                  }
                 }
               }
             },

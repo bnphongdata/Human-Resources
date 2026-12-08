@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "chtDeptSexSal",
   "position": {
-    "x": 646,
-    "y": 200,
+    "x": 648,
+    "y": 216,
     "z": 1000,
-    "width": 618,
-    "height": 246,
+    "width": 616,
+    "height": 232,
     "tabOrder": 1000
   },
   "visual": {
@@ -101,6 +101,39 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -117,14 +150,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median Salary by Department & Sex'"
+                  "Value": "'Raw Gender Gap (-$1,287, p = 0.20) Vanishes Within Role Tiers'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -186,7 +230,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "8D"
                 }
               }
             }
@@ -206,7 +250,18 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Adjusted gender pay gap is +0.04% (p = 0.99)'"
+                  "Value": "'Okabe-Ito Blue vs Navy | Female n=176 vs Male n=135'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475569'"
+                    }
+                  }
                 }
               }
             },

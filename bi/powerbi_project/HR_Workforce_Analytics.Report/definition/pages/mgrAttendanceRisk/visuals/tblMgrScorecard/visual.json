@@ -3,10 +3,10 @@
   "name": "tblMgrScorecard",
   "position": {
     "x": 16,
-    "y": 458,
+    "y": 464,
     "z": 1100,
     "width": 1248,
-    "height": 246,
+    "height": 240,
     "tabOrder": 1100
   },
   "visual": {
@@ -145,14 +145,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Manager Workforce & Retention Scorecard (RLS-Ready)'"
+                  "Value": "'Manager Retention & Attendance Scorecard (RLS-Ready with n >= 30 Guardrail)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -214,7 +225,45 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Use for targeted stay-interview prioritization in Production (15% holdout / stepped-wedge rollout)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475569'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
                 }
               }
             }

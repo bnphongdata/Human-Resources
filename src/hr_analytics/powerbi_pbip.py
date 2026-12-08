@@ -1,4 +1,7 @@
-"""Power BI Project (.pbip) generator: Gold CSV export, PBIR Report & Schema Validation.
+"""Power BI Project (.pbip) generator redesigned with dashboard-design-mastery.
+
+Applies: 60-30-10 color theory, Okabe-Ito colorblind-safe palette, 12-col / 8px grid,
+BANs with context subtitles, Action Titles, and Microsoft PBIR schema validation.
 
 Author: Bùi Nhất Phong (bnphongdata)
 """
@@ -6,7 +9,6 @@ Author: Bùi Nhất Phong (bnphongdata)
 from __future__ import annotations
 
 import json
-import uuid
 from pathlib import Path
 
 import duckdb
@@ -43,10 +45,6 @@ def export_gold_csvs() -> dict[str, list[tuple[str, str]]]:
     return schemas
 
 
-def _uid() -> str:
-    return uuid.uuid4().hex[:20]
-
-
 def _col_field(entity: str, prop: str) -> dict:
     return {
         "Column": {
@@ -69,14 +67,16 @@ def _lit(val: str) -> dict:
     return {"expr": {"Literal": {"Value": val}}}
 
 
-def _title_obj(title: str, subtitle: str | None = None) -> dict:
+def _card_chrome(title: str, subtitle: str | None = None, accent_border: str = "#E2E8F0") -> dict:
+    """Enforce 30% container structure: crisp white card, hairline border, action title."""
     objs: dict = {
         "title": [
             {
                 "properties": {
                     "show": _lit("true"),
                     "text": _lit(f"'{title}'"),
-                    "fontSize": _lit("11D"),
+                    "fontColor": {"solid": {"color": _lit("'#0F172A'")}},
+                    "fontSize": _lit("10.5D"),
                     "bold": _lit("true"),
                 }
             }
@@ -93,8 +93,8 @@ def _title_obj(title: str, subtitle: str | None = None) -> dict:
             {
                 "properties": {
                     "show": _lit("true"),
-                    "color": {"solid": {"color": _lit("'#E2E8F0'")}},
-                    "radius": _lit("6D"),
+                    "color": {"solid": {"color": _lit(f"'{accent_border}'")}},
+                    "radius": _lit("8D"),
                 }
             }
         ],
@@ -105,6 +105,7 @@ def _title_obj(title: str, subtitle: str | None = None) -> dict:
                 "properties": {
                     "show": _lit("true"),
                     "text": _lit(f"'{subtitle}'"),
+                    "fontColor": {"solid": {"color": _lit("'#475569'")}},
                     "fontSize": _lit("8.5D"),
                 }
             }
@@ -112,7 +113,7 @@ def _title_obj(title: str, subtitle: str | None = None) -> dict:
     return objs
 
 
-def _make_card(
+def _make_ban_card(
     name: str,
     x: float,
     y: float,
@@ -122,7 +123,11 @@ def _make_card(
     entity: str,
     measure: str,
     title: str,
+    context_subtitle: str,
+    value_color: str = "#0F172A",
+    accent_border: str = "#E2E8F0",
 ) -> dict:
+    """BAN (Big Attention-Getting Number) card always paired with context subtitle."""
     return {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
         "name": name,
@@ -142,7 +147,19 @@ def _make_card(
                     }
                 }
             },
-            "visualContainerObjects": _title_obj(title),
+            "objects": {
+                "labels": [
+                    {
+                        "properties": {
+                            "color": {"solid": {"color": _lit(f"'{value_color}'")}},
+                            "fontSize": _lit("24D"),
+                            "bold": _lit("true"),
+                        }
+                    }
+                ],
+                "categoryLabels": [{"properties": {"show": _lit("false")}}],
+            },
+            "visualContainerObjects": _card_chrome(title, context_subtitle, accent_border),
         },
     }
 
@@ -179,9 +196,10 @@ def _make_slicer(
                 }
             },
             "objects": {
-                "data": [{"properties": {"mode": _lit("'Dropdown'")}}]
+                "data": [{"properties": {"mode": _lit("'Dropdown'")}}],
+                "header": [{"properties": {"show": _lit("false")}}],
             },
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _card_chrome(title),
         },
     }
 
@@ -198,9 +216,10 @@ def _make_cartesian(
     cat_col: str,
     y_measures: list[tuple[str, str]],
     title: str,
-    subtitle: str | None = None,
+    subtitle: str,
     series: tuple[str, str] | None = None,
     sort_desc_by_first_y: bool = True,
+    bar_color: str | None = None,
 ) -> dict:
     query_state: dict = {
         "Category": {
@@ -244,6 +263,20 @@ def _make_cartesian(
     )
     sort_dir = "Descending" if sort_desc_by_first_y else "Ascending"
 
+    objects: dict = {
+        "labels": [{"properties": {"show": _lit("true")}}],
+        "categoryAxis": [
+            {"properties": {"showAxisTitle": _lit("false")}}
+        ],
+        "valueAxis": [
+            {"properties": {"showAxisTitle": _lit("false"), "gridlineStyle": _lit("'dashed'")}}
+        ],
+    }
+    if bar_color is not None and len(y_measures) == 1 and series is None:
+        objects["dataPoint"] = [
+            {"properties": {"fill": {"solid": {"color": _lit(f"'{bar_color}'")}}}}
+        ]
+
     return {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
         "name": name,
@@ -256,60 +289,8 @@ def _make_cartesian(
                     "sort": [{"field": sort_field, "direction": sort_dir}]
                 },
             },
-            "objects": {
-                "labels": [{"properties": {"show": _lit("true")}}]
-            },
-            "visualContainerObjects": _title_obj(title, subtitle),
-        },
-    }
-
-
-def _make_donut(
-    name: str,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    z: int,
-    cat_entity: str,
-    cat_col: str,
-    y_entity: str,
-    y_measure: str,
-    title: str,
-) -> dict:
-    return {
-        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-        "name": name,
-        "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z},
-        "visual": {
-            "visualType": "donutChart",
-            "query": {
-                "queryState": {
-                    "Category": {
-                        "projections": [
-                            {
-                                "field": _col_field(cat_entity, cat_col),
-                                "queryRef": f"{cat_entity}.{cat_col}",
-                                "nativeQueryRef": cat_col,
-                                "active": True,
-                            }
-                        ]
-                    },
-                    "Y": {
-                        "projections": [
-                            {
-                                "field": _msr_field(y_entity, y_measure),
-                                "queryRef": f"{y_entity}.{y_measure}",
-                                "nativeQueryRef": y_measure,
-                            }
-                        ]
-                    },
-                }
-            },
-            "objects": {
-                "labels": [{"properties": {"show": _lit("true")}}]
-            },
-            "visualContainerObjects": _title_obj(title),
+            "objects": objects,
+            "visualContainerObjects": _card_chrome(title, subtitle),
         },
     }
 
@@ -323,6 +304,7 @@ def _make_table(
     z: int,
     fields: list[tuple[str, str, bool]],
     title: str,
+    subtitle: str,
 ) -> dict:
     projections = []
     for ent, prop, is_measure in fields:
@@ -342,7 +324,7 @@ def _make_table(
             "query": {
                 "queryState": {"Values": {"projections": projections}},
             },
-            "visualContainerObjects": _title_obj(title),
+            "visualContainerObjects": _card_chrome(title, subtitle),
         },
     }
 
@@ -374,7 +356,7 @@ def _make_textbox(
                                             "value": heading,
                                             "textStyle": {
                                                 "fontWeight": "bold",
-                                                "fontSize": "16pt",
+                                                "fontSize": "15pt",
                                                 "color": "#FFFFFF",
                                             },
                                         }
@@ -385,7 +367,7 @@ def _make_textbox(
                                         {
                                             "value": subtitle,
                                             "textStyle": {
-                                                "fontSize": "9.5pt",
+                                                "fontSize": "9pt",
                                                 "color": "#CBD5E1",
                                             },
                                         }
@@ -408,7 +390,9 @@ def _make_textbox(
                 "border": [
                     {
                         "properties": {
-                            "show": _lit("false"),
+                            "show": _lit("true"),
+                            "color": {"solid": {"color": _lit("'#1B365D'")}},
+                            "radius": _lit("8D"),
                         }
                     }
                 ],
@@ -423,7 +407,7 @@ def _write_json(path: Path, data: dict) -> None:
 
 
 def build_pbir_report() -> list[Path]:
-    """Generate PBIP entry file, Executive Theme, and 3 PBIR Report pages."""
+    """Generate PBIP entry file, 60-30-10 Executive Theme, and 3 redesigned PBIR pages."""
     PBIP_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     created_files: list[Path] = []
@@ -464,30 +448,33 @@ def build_pbir_report() -> list[Path]:
     )
     created_files.append(ver_path)
 
-    # 4. Executive Theme JSON
+    # 4. 60-30-10 Okabe-Ito Executive Theme JSON
     theme_path = REPORT_DIR / "StaticResources" / "RegisteredResources" / "ExecutiveTheme.json"
     _write_json(
         theme_path,
         {
-            "name": "ExecutiveTheme",
+            "name": "ExecutiveDashboardMastery",
             "dataColors": [
                 "#1B365D",
-                "#0072B2",
                 "#D55E00",
-                "#E69F00",
+                "#0072B2",
                 "#009E73",
+                "#E69F00",
                 "#64748B",
+                "#56B4E9",
                 "#CC79A7",
-                "#0F172A",
             ],
             "background": "#F1F5F9",
             "foreground": "#0F172A",
             "tableAccent": "#1B365D",
+            "good": "#009E73",
+            "neutral": "#E69F00",
+            "bad": "#D55E00",
             "visualStyles": {
                 "*": {
                     "*": {
                         "background": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
-                        "border": [{"show": True, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 6}],
+                        "border": [{"show": True, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 8}],
                     }
                 }
             },
@@ -508,7 +495,7 @@ def build_pbir_report() -> list[Path]:
                     "type": "SharedResources",
                 },
                 "customTheme": {
-                    "name": "ExecutiveTheme",
+                    "name": "ExecutiveDashboardMastery",
                     "reportVersionAtImport": "5.59",
                     "type": "RegisteredResources",
                 },
@@ -519,21 +506,20 @@ def build_pbir_report() -> list[Path]:
                     "type": "RegisteredResources",
                     "items": [
                         {
-                            "name": "ExecutiveTheme",
+                            "name": "ExecutiveDashboardMastery",
                             "path": "ExecutiveTheme.json",
                             "type": "CustomTheme",
                         }
                     ],
                 }
             ],
-            "settings": {
-                "useStylableVisualContainerHeader": True,
-            },
+            "settings": {"useStylableVisualContainerHeader": True},
         },
     )
     created_files.append(rep_path)
 
-    # 6. Build 3 Dashboard Pages (1280x720)
+    # 6. Build 3 Redesigned 8px-Aligned Dashboard Pages (1280x720)
+    # Grid rhythm: margin=16, gutter=16 -> header y=16 h=64; BANs y=96 h=104; Zone2 y=216 h=232; Zone3 y=464 h=240
     f_tbl = "fact_employee_snapshot"
     pages_spec = [
         (
@@ -543,78 +529,98 @@ def build_pbir_report() -> list[Path]:
                 _make_textbox(
                     "hdr01",
                     16,
-                    12,
-                    700,
+                    16,
+                    696,
                     64,
                     100,
-                    "HR Workforce Analytics — Executive Overview",
-                    "Kimball Star Schema | Snapshot 2019-02-28 | Author: Bùi Nhất Phong (bnphongdata)",
+                    "Workforce Attrition Concentrates in Production & Specific Channels",
+                    "BLUF: 33.4% overall attrition (104/311) = $6.83M payroll exposure | Snapshot 2019-02-28 | Bùi Nhất Phong",
                 ),
-                _make_slicer("slcDept1", 728, 12, 175, 64, 200, "dim_department", "department_name", "Department"),
-                _make_slicer("slcSrc1", 913, 12, 175, 64, 300, "dim_recruitment_source", "recruitment_source", "Hiring Source"),
-                _make_slicer("slcStat1", 1098, 12, 166, 64, 400, "dim_employee", "employment_status", "Status"),
-                # 5 KPI Cards (y=88, h=100)
-                _make_card("kpiTotalHC", 16, 88, 240, 100, 500, f_tbl, "Total Historical Headcount", "Total Headcount"),
-                _make_card("kpiActiveHC", 268, 88, 240, 100, 600, f_tbl, "Active Headcount", "Active Headcount"),
-                _make_card("kpiAttrRate", 520, 88, 240, 100, 700, f_tbl, "Overall Attrition Rate %", "Attrition Rate %"),
-                _make_card("kpiActivePay", 772, 88, 246, 100, 800, f_tbl, "Active Annual Payroll (USD)", "Active Payroll (USD)"),
-                _make_card("kpiMedSal", 1030, 88, 234, 100, 900, f_tbl, "Median Base Salary (USD)", "Median Salary (USD)"),
-                # 4 Charts (rows y=200 & y=458)
+                _make_slicer("slcDept1", 728, 16, 172, 64, 200, "dim_department", "department_name", "Department"),
+                _make_slicer("slcSrc1", 912, 16, 176, 64, 300, "dim_recruitment_source", "recruitment_source", "Hiring Channel"),
+                _make_slicer("slcStat1", 1100, 16, 164, 64, 400, "dim_employee", "employment_status", "Status"),
+                # 5 BAN KPI Cards with Context Subtitles (y=96, h=104)
+                _make_ban_card(
+                    "kpiTotalHC", 16, 96, 236, 104, 500, f_tbl, "Total Historical Headcount",
+                    "Total Workforce (n)", "207 Active · 104 Terminated", "#1B365D",
+                ),
+                _make_ban_card(
+                    "kpiAttrRate", 268, 96, 236, 104, 600, f_tbl, "Overall Attrition Rate %",
+                    "Overall Attrition Rate", "Wilson 95% CI [28.4%–38.9%]", "#D55E00", "#FDBA74",
+                ),
+                _make_ban_card(
+                    "kpiAttrDelta", 520, 96, 236, 104, 700, f_tbl, "Attrition vs 25% Benchmark (pp)",
+                    "vs. 25% Target Benchmark", "▲ Above target (88 Vol / 16 Cause)", "#D55E00", "#FDBA74",
+                ),
+                _make_ban_card(
+                    "kpiActivePay", 772, 96, 240, 104, 800, f_tbl, "Active Annual Payroll (USD)",
+                    "Active Annual Payroll", "68.2% of $21.47M total payroll", "#1B365D",
+                ),
+                _make_ban_card(
+                    "kpiMedSal", 1028, 96, 236, 104, 900, f_tbl, "Median Base Salary (USD)",
+                    "Median Base Salary", "IQR $16.5k · Skew 3.31 (Right-tail)", "#0072B2",
+                ),
+                # Zone 2: Meso Analytical Charts (6+6 cols, y=216, h=232)
                 _make_cartesian(
                     "chtDeptAttr",
                     "clusteredBarChart",
                     16,
-                    200,
-                    618,
-                    246,
+                    216,
+                    616,
+                    232,
                     1000,
                     "dim_department",
                     "department_name",
                     [(f_tbl, "Overall Attrition Rate %")],
-                    "Attrition Rate % by Department",
-                    "Production concentrates 79.8% of company exits",
+                    "Production Accounts for 79.8% of All Exits (39.7% Rate)",
+                    "Chi² p = 0.024 | Caution: Software Eng (n=11), Admin (n=9), Exec (n=1) are n < 30",
+                    bar_color="#D55E00",
                 ),
                 _make_cartesian(
                     "chtSrcAttr",
                     "clusteredBarChart",
-                    646,
-                    200,
-                    618,
-                    246,
+                    648,
+                    216,
+                    616,
+                    232,
                     1100,
                     "dim_recruitment_source",
                     "recruitment_source",
                     [(f_tbl, "Overall Attrition Rate %")],
-                    "Attrition Rate % by Recruitment Source",
-                    "Google Search (61.2%) & Diversity Fair (55.2%) lead exits",
+                    "Google Search (61.2%) & Diversity Fair (55.2%) Triple Referral Risk",
+                    "Chi² p < 0.001, Cramér's V = 0.33 | Diversity Fair 5-yr KM survival: 52.5% vs 74.7%",
+                    bar_color="#1B365D",
                 ),
+                # Zone 3: Micro Breakdown & Length Comparison (8+4 cols, y=464, h=240)
                 _make_cartesian(
                     "chtHireTrend",
                     "clusteredColumnChart",
                     16,
-                    458,
-                    760,
-                    246,
+                    464,
+                    752,
+                    240,
                     1200,
                     "dim_date",
                     "year",
                     [(f_tbl, "Active Headcount"), (f_tbl, "Terminated Headcount")],
-                    "Active vs. Terminated Headcount by Hire Year",
-                    "Role-playing active date relationship via hire_date_sk",
+                    "Early Cohorts (2006–2012) Hold 55.3% Attrition vs. 13.0% Recent",
+                    "Active hire_date_sk relationship | Recent cohort reflects shorter tenure window (right-censoring)",
                     sort_desc_by_first_y=False,
                 ),
-                _make_donut(
+                _make_cartesian(
                     "chtStatusMix",
-                    788,
-                    458,
-                    476,
-                    246,
+                    "clusteredBarChart",
+                    784,
+                    464,
+                    480,
+                    240,
                     1300,
                     "dim_employee",
                     "employment_status",
-                    f_tbl,
-                    "Total Historical Headcount",
-                    "Workforce Breakdown by Employment Status",
+                    [(f_tbl, "Total Historical Headcount")],
+                    "84.6% of Terminations Are Voluntary (88 of 104)",
+                    "Sorted bar length outperforms donut angles for fast comparison",
+                    bar_color="#64748B",
                 ),
             ],
         ),
@@ -625,71 +631,86 @@ def build_pbir_report() -> list[Path]:
                 _make_textbox(
                     "hdr02",
                     16,
-                    12,
-                    700,
+                    16,
+                    696,
                     64,
                     100,
-                    "Compensation Structure & Pay Equity Forensics",
-                    "Role-Family Salary Drivers & Terminated Payroll Exposure (USD)",
+                    "Role Family Drives Pay Variance — Zero Adjusted Gender/Race Gap",
+                    "Mincer log(Salary) HC3 OLS (Adj. R² = 0.535, Max VIF = 1.12): Female +0.04% (p = 0.99), Race +3.6% (p = 0.13)",
                 ),
-                _make_slicer("slcRole2", 728, 12, 185, 64, 200, "dim_position", "role_family", "Role Family"),
-                _make_slicer("slcSex2", 923, 12, 155, 64, 300, "dim_employee", "sex", "Sex"),
-                _make_slicer("slcDept2", 1088, 12, 176, 64, 400, "dim_department", "department_name", "Department"),
-                # 4 KPI Cards
-                _make_card("kpiHistPay", 16, 88, 302, 100, 500, f_tbl, "Historical Total Payroll (USD)", "Historical Payroll"),
-                _make_card("kpiMedSal2", 330, 88, 302, 100, 600, f_tbl, "Median Base Salary (USD)", "Median Salary"),
-                _make_card("kpiTermPay", 644, 88, 302, 100, 700, f_tbl, "Terminated Salary Exposure (USD)", "Departed Salary Exposure"),
-                _make_card("kpiReplCost", 958, 88, 306, 100, 800, f_tbl, "Replacement Cost Mid (100% Salary USD)", "Est. Replacement Cost (100%)"),
-                # Charts + Table
+                _make_slicer("slcRole2", 728, 16, 184, 64, 200, "dim_position", "role_family", "Role Family"),
+                _make_slicer("slcSex2", 924, 16, 152, 64, 300, "dim_employee", "sex", "Sex"),
+                _make_slicer("slcDept2", 1088, 16, 176, 64, 400, "dim_department", "department_name", "Department"),
+                # 4 BAN Cards (4 x 300px, y=96, h=104)
+                _make_ban_card(
+                    "kpiHistPay", 16, 96, 300, 104, 500, f_tbl, "Historical Total Payroll (USD)",
+                    "Historical Payroll Base", "Gini = 0.159 · Top 20% earn 30.9%", "#1B365D",
+                ),
+                _make_ban_card(
+                    "kpiMedSal2", 332, 96, 300, 104, 600, f_tbl, "Median Base Salary (USD)",
+                    "Median Base Salary", "Mean $69,021 skewed by Exec tail", "#0072B2",
+                ),
+                _make_ban_card(
+                    "kpiTermPay", 648, 96, 300, 104, 700, f_tbl, "Terminated Salary Exposure (USD)",
+                    "Departed Annual Payroll", "31.8% of total historical payroll", "#D55E00", "#FDBA74",
+                ),
+                _make_ban_card(
+                    "kpiReplCost", 964, 96, 300, 104, 800, f_tbl, "Replacement Cost Mid (100% Salary USD)",
+                    "Est. Replacement Cost (100%)", "Sensitivity range: $3.42M–$10.25M", "#E69F00", "#FDE68A",
+                ),
+                # Zone 2 (6+6 cols)
                 _make_cartesian(
                     "chtRoleMedSal",
                     "clusteredBarChart",
                     16,
-                    200,
-                    618,
-                    246,
+                    216,
+                    616,
+                    232,
                     900,
                     "dim_position",
                     "role_family",
                     [(f_tbl, "Median Base Salary (USD)")],
-                    "Median Base Salary by Role Family",
-                    "Role family explains >53% of log-salary variance",
+                    "Software Eng (+61.8%) & IT/Data (+58.0%) Lead Production Pay",
+                    "Median salary avoids executive outlier distortion (21 MAD outliers)",
+                    bar_color="#1B365D",
                 ),
                 _make_cartesian(
                     "chtDeptSexSal",
                     "clusteredColumnChart",
-                    646,
-                    200,
-                    618,
-                    246,
+                    648,
+                    216,
+                    616,
+                    232,
                     1000,
                     "dim_department",
                     "department_name",
                     [(f_tbl, "Median Base Salary (USD)")],
-                    "Median Salary by Department & Sex",
-                    "Adjusted gender pay gap is +0.04% (p = 0.99)",
+                    "Raw Gender Gap (-$1,287, p = 0.20) Vanishes Within Role Tiers",
+                    "Okabe-Ito Blue vs Navy | Female n=176 vs Male n=135",
                     series=("dim_employee", "sex"),
                 ),
+                # Zone 3 (6+6 cols)
                 _make_cartesian(
                     "chtExitPay",
                     "clusteredBarChart",
                     16,
-                    458,
-                    618,
-                    246,
+                    464,
+                    616,
+                    240,
                     1100,
                     "dim_employee",
                     "term_reason",
                     [(f_tbl, "Terminated Salary Exposure (USD)")],
-                    "Departed Salary Exposure by Exit Reason",
-                    "Controllable dissatisfaction ('unhappy', 'more money', 'hours') drives $2.09M",
+                    "33 Controllable Voluntary Exits Drive $2.09M Payroll Loss",
+                    "'unhappy' (14) + 'more money' (11) + 'hours' (8) = 37.5% of voluntary exits",
+                    bar_color="#D55E00",
                 ),
                 _make_table(
                     "tblPayEquity",
-                    646,
-                    458,
-                    618,
-                    246,
+                    648,
+                    464,
+                    616,
+                    240,
                     1200,
                     [
                         ("dim_position", "role_family", False),
@@ -698,7 +719,8 @@ def build_pbir_report() -> list[Path]:
                         (f_tbl, "Median Base Salary (USD)", True),
                         (f_tbl, "Active Annual Payroll (USD)", True),
                     ],
-                    "Role & Gender Pay Equity Breakdown",
+                    "Role-Family & Sex Compensation Audit Table",
+                    "Granular pay parity check across active and historical cohorts",
                 ),
             ],
         ),
@@ -709,56 +731,70 @@ def build_pbir_report() -> list[Path]:
                 _make_textbox(
                     "hdr03",
                     16,
-                    12,
-                    700,
+                    16,
+                    696,
                     64,
                     100,
-                    "Manager Scorecard, Engagement & Attendance Risk",
-                    "Warning: All manager cohorts have n < 30; review Small Sample Warning alongside rates",
+                    "3 Production Managers Exceed 95% Funnel; Engagement Masks Voluntary Exits",
+                    "Guardrail: Every manager team is n < 30 — pair rates with Small Sample Warning & Wilson CI",
                 ),
-                _make_slicer("slcDept3", 728, 12, 180, 64, 200, "dim_department", "department_name", "Department"),
-                _make_slicer("slcSpan3", 918, 12, 170, 64, 300, "dim_manager", "span_tier", "Manager Span"),
-                _make_slicer("slcPerf3", 1098, 12, 166, 64, 400, "dim_employee", "performance_score", "Perf Score"),
-                # 4 KPI Cards
-                _make_card("kpiMedEng", 16, 88, 302, 100, 500, f_tbl, "Median Engagement Score", "Median Engagement"),
-                _make_card("kpiMedSat", 330, 88, 302, 100, 600, f_tbl, "Median Satisfaction Score", "Median Satisfaction"),
-                _make_card("kpiMedAbs", 644, 88, 302, 100, 700, f_tbl, "Median Absences", "Median Absences"),
-                _make_card("kpiTardy", 958, 88, 306, 100, 800, f_tbl, "Tardiness Rate %", "Late-30d Rate %"),
-                # Charts + Manager Scorecard Table
+                _make_slicer("slcDept3", 728, 16, 176, 64, 200, "dim_department", "department_name", "Department"),
+                _make_slicer("slcSpan3", 916, 16, 172, 64, 300, "dim_manager", "span_tier", "Manager Span"),
+                _make_slicer("slcPerf3", 1100, 16, 164, 64, 400, "dim_employee", "performance_score", "Perf Score"),
+                # 4 BAN Cards
+                _make_ban_card(
+                    "kpiMedEng", 16, 96, 300, 104, 500, f_tbl, "Median Engagement Score",
+                    "Median Engagement (1–5)", "Voluntary exits Med 4.27 vs Cause 3.79", "#1B365D",
+                ),
+                _make_ban_card(
+                    "kpiMedSat", 332, 96, 300, 104, 600, f_tbl, "Median Satisfaction Score",
+                    "Median Satisfaction (1–5)", "Active & Exit medians tie at 4.00 (q=0.89)", "#0072B2",
+                ),
+                _make_ban_card(
+                    "kpiMedAbs", 648, 96, 300, 104, 700, f_tbl, "Median Absences",
+                    "Median Cumulative Absences", "IQR 10 days (Terminated Med 11 vs Active 10)", "#E69F00", "#FDE68A",
+                ),
+                _make_ban_card(
+                    "kpiTardy", 964, 96, 300, 104, 800, f_tbl, "Tardiness Rate %",
+                    "Late in Last 30 Days (%)", "Share of staff with days_late_last_30 > 0", "#D55E00", "#FDBA74",
+                ),
+                # Zone 2 (6+6 cols)
                 _make_cartesian(
                     "chtMgrAttr",
                     "clusteredBarChart",
                     16,
-                    200,
-                    618,
-                    246,
+                    216,
+                    616,
+                    232,
                     900,
                     "dim_manager",
                     "manager_name",
                     [(f_tbl, "Overall Attrition Rate %")],
-                    "Attrition Rate % by Manager",
-                    "Amy Dunn, Webster Butler (61.9%) & Kissy Sullivan (54.5%) lead exits",
+                    "Amy Dunn, Webster Butler (61.9%) & Kissy Sullivan (54.5%) Lead Exits",
+                    "All 3 exceed 95% binomial funnel upper bound (still n < 30)",
+                    bar_color="#D55E00",
                 ),
                 _make_cartesian(
                     "chtPerfAttr",
                     "clusteredColumnChart",
-                    646,
-                    200,
-                    618,
-                    246,
+                    648,
+                    216,
+                    616,
+                    232,
                     1000,
                     "dim_employee",
                     "performance_score",
-                    [(f_tbl, "Total Historical Headcount"), (f_tbl, "Terminated Headcount")],
-                    "Headcount & Exits by Performance Score",
-                    "Active vs. Terminated volume across performance tiers",
+                    [(f_tbl, "Active Headcount"), (f_tbl, "Terminated Headcount")],
+                    "Attrition Occurs Primarily Among 'Fully Meets' Core Staff (81/104)",
+                    "Only 15 exits were PIP / Needs Improvement (KM Log-Rank p = 0.114)",
                 ),
+                # Zone 3: Full-width Scorecard (12 cols)
                 _make_table(
                     "tblMgrScorecard",
                     16,
-                    458,
+                    464,
                     1248,
-                    246,
+                    240,
                     1100,
                     [
                         ("dim_manager", "manager_name", False),
@@ -770,7 +806,8 @@ def build_pbir_report() -> list[Path]:
                         (f_tbl, "Median Absences", True),
                         (f_tbl, "Small Sample Warning", True),
                     ],
-                    "Manager Workforce & Retention Scorecard (RLS-Ready)",
+                    "Manager Retention & Attendance Scorecard (RLS-Ready with n >= 30 Guardrail)",
+                    "Use for targeted stay-interview prioritization in Production (15% holdout / stepped-wedge rollout)",
                 ),
             ],
         ),
@@ -832,7 +869,7 @@ def validate_pbir_schemas() -> tuple[int, list[tuple[str, list[str]]]]:
     errors: list[tuple[str, list[str]]] = []
     targets = list(PBIP_DIR.rglob("*.json")) + list(PBIP_DIR.rglob("*.pbip")) + list(PBIP_DIR.rglob("*.pbir"))
     for p in targets:
-        if p.name == "ExecutiveTheme.json":
+        if p.name == "ExecutiveTheme.json" or ".pbi" in p.parts:
             continue
         doc = json.loads(p.read_text(encoding="utf-8"))
         schema_uri = doc.get("$schema")
@@ -848,4 +885,3 @@ def validate_pbir_schemas() -> tuple[int, list[tuple[str, list[str]]]]:
         if errs:
             errors.append((str(p.relative_to(PBIP_DIR)), errs[:5]))
     return checked, errors
-

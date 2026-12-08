@@ -3,10 +3,10 @@
   "name": "chtHireTrend",
   "position": {
     "x": 16,
-    "y": 458,
+    "y": 464,
     "z": 1200,
-    "width": 760,
-    "height": 246,
+    "width": 752,
+    "height": 240,
     "tabOrder": 1200
   },
   "visual": {
@@ -96,6 +96,39 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -112,14 +145,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Active vs. Terminated Headcount by Hire Year'"
+                  "Value": "'Early Cohorts (2006\u20132012) Hold 55.3% Attrition vs. 13.0% Recent'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -181,7 +225,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "8D"
                 }
               }
             }
@@ -201,7 +245,18 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Role-playing active date relationship via hire_date_sk'"
+                  "Value": "'Active hire_date_sk relationship | Recent cohort reflects shorter tenure window (right-censoring)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475569'"
+                    }
+                  }
                 }
               }
             },

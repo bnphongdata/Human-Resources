@@ -15,11 +15,12 @@ data/gold/
 *.duckdb.wal
 *.parquet
 
-# OS & Office locks
+# OS & Office locks & Power BI local cache
 .DS_Store
 Thumbs.db
 ~$*
 *.tmp
+.pbi/
 
 # Secrets & env
 .env

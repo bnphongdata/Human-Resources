@@ -3,9 +3,9 @@
   "name": "hdr01",
   "position": {
     "x": 16,
-    "y": 12,
+    "y": 16,
     "z": 100,
-    "width": 700,
+    "width": 696,
     "height": 64,
     "tabOrder": 100
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "HR Workforce Analytics \u2014 Executive Overview",
+                    "value": "Workforce Attrition Concentrates in Production & Specific Channels",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "16pt",
+                      "fontSize": "15pt",
                       "color": "#FFFFFF"
                     }
                   }
@@ -31,9 +31,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Kimball Star Schema | Snapshot 2019-02-28 | Author: B\u00f9i Nh\u1ea5t Phong (bnphongdata)",
+                    "value": "BLUF: 33.4% overall attrition (104/311) = $6.83M payroll exposure | Snapshot 2019-02-28 | B\u00f9i Nh\u1ea5t Phong",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#CBD5E1"
                     }
                   }
@@ -75,7 +75,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
