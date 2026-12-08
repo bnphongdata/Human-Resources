@@ -1,0 +1,31 @@
+/// Conformed hiring channel dimension
+table dim_recruitment_source
+	lineageTag: b58612e3-d6cd-4fd9-aefd-67e072865848
+
+	column source_sk
+		dataType: int64
+		isKey
+		lineageTag: de72d453-79e6-4f1c-bf09-5915289b8508
+		summarizeBy: none
+		sourceColumn: source_sk
+
+	column recruitment_source
+		dataType: string
+		lineageTag: 88a27375-40b6-465d-9c4b-5901160bbd9d
+		sourceColumn: recruitment_source
+
+	column is_diversity_job_fair
+		dataType: boolean
+		lineageTag: c641890c-94b0-45cc-a9a9-a73049cf562b
+		sourceColumn: is_diversity_job_fair
+
+	partition dim_recruitment_source = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(GoldDataFolder & "\dim_recruitment_source.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"source_sk", Int64.Type}, {"recruitment_source", type text}, {"is_diversity_job_fair", type logical}}, "en-US")
+				in
+				    ChangedType
+

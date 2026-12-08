@@ -1,0 +1,33 @@
+position_sk,position_id,position_title,role_family
+-1,-1,Unknown,Unknown
+1,1,Accountant I,Admin & Finance
+2,2,Administrative Assistant,Admin & Finance
+3,3,Area Sales Manager,Sales
+4,4,BI Developer,IT & Data
+5,5,BI Director,IT & Data
+6,6,CIO,IT & Data
+7,7,Data Analyst,IT & Data
+8,8,Data Architect,IT & Data
+9,9,Database Administrator,IT & Data
+10,10,Director of Operations,Operations & Prod Mgmt
+11,11,Director of Sales,Sales
+12,12,Enterprise Architect,IT & Data
+13,13,IT Director,IT & Data
+14,14,IT Manager - DB,IT & Data
+15,15,IT Manager - Infra,IT & Data
+16,16,IT Manager - Support,IT & Data
+17,17,IT Support,IT & Data
+18,18,Network Engineer,IT & Data
+19,19,President & CEO,Executive
+20,20,Principal Data Architect,IT & Data
+21,21,Production Manager,Operations & Prod Mgmt
+22,22,Production Technician I,Production Technician
+23,23,Production Technician II,Production Technician
+24,24,Sales Manager,Sales
+25,25,Senior BI Developer,IT & Data
+26,26,Shared Services Manager,Admin & Finance
+27,27,Software Engineer,Software Engineering
+28,28,Software Engineering Manager,Software Engineering
+29,29,Sr. Accountant,Admin & Finance
+30,30,Sr. DBA,IT & Data
+31,31,Sr. Network Engineer,IT & Data

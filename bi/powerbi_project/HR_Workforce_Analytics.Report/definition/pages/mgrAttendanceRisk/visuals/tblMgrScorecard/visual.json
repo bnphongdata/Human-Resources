@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "tblMgrScorecard",
+  "position": {
+    "x": 16,
+    "y": 458,
+    "z": 1100,
+    "width": 1248,
+    "height": 246,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_manager"
+                    }
+                  },
+                  "Property": "manager_name"
+                }
+              },
+              "queryRef": "dim_manager.manager_name",
+              "nativeQueryRef": "manager_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_manager"
+                    }
+                  },
+                  "Property": "span_tier"
+                }
+              },
+              "queryRef": "dim_manager.span_tier",
+              "nativeQueryRef": "span_tier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_employee_snapshot"
+                    }
+                  },
+                  "Property": "Total Historical Headcount"
+                }
+              },
+              "queryRef": "fact_employee_snapshot.Total Historical Headcount",
+              "nativeQueryRef": "Total Historical Headcount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_employee_snapshot"
+                    }
+                  },
+                  "Property": "Terminated Headcount"
+                }
+              },
+              "queryRef": "fact_employee_snapshot.Terminated Headcount",
+              "nativeQueryRef": "Terminated Headcount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_employee_snapshot"
+                    }
+                  },
+                  "Property": "Overall Attrition Rate %"
+                }
+              },
+              "queryRef": "fact_employee_snapshot.Overall Attrition Rate %",
+              "nativeQueryRef": "Overall Attrition Rate %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_employee_snapshot"
+                    }
+                  },
+                  "Property": "Median Engagement Score"
+                }
+              },
+              "queryRef": "fact_employee_snapshot.Median Engagement Score",
+              "nativeQueryRef": "Median Engagement Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_employee_snapshot"
+                    }
+                  },
+                  "Property": "Median Absences"
+                }
+              },
+              "queryRef": "fact_employee_snapshot.Median Absences",
+              "nativeQueryRef": "Median Absences"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_employee_snapshot"
+                    }
+                  },
+                  "Property": "Small Sample Warning"
+                }
+              },
+              "queryRef": "fact_employee_snapshot.Small Sample Warning",
+              "nativeQueryRef": "Small Sample Warning"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Manager Workforce & Retention Scorecard (RLS-Ready)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

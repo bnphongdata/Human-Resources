@@ -1,0 +1,69 @@
+/// Contiguous calendar dimension (2006-01-01 to 2019-03-01 plus -1 sentinel)
+table dim_date
+	lineageTag: 9e1729c5-a710-4aa0-b5ca-d8bc6181b6f8
+	dataCategory: Time
+
+	column date_sk
+		dataType: int64
+		isKey
+		lineageTag: 080b71a4-27fe-4435-943e-feb5bf067cb9
+		summarizeBy: none
+		sourceColumn: date_sk
+
+	column full_date
+		dataType: dateTime
+		isUnique
+		formatString: yyyy-mm-dd
+		lineageTag: d7257b27-8109-4723-bc71-2e7c481acce9
+		sourceColumn: full_date
+
+	column year
+		dataType: int64
+		lineageTag: b75bbe13-b67e-4e4a-a391-4ac0a277941d
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		lineageTag: 97a89af6-2a36-47bd-b845-7a7b93e529e0
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month_num
+		dataType: int64
+		lineageTag: 7907ad80-6278-4224-b0a8-238eb165b32c
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: 2dbd27e3-bc3f-4662-92e7-75a30519beed
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+	column year_month
+		dataType: string
+		lineageTag: df8e932b-388a-4354-8256-8ad4fd5044a2
+		sourceColumn: year_month
+
+	column day_of_week
+		dataType: int64
+		lineageTag: a0ded585-8e7d-421d-a8bd-658774358460
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: c4b18ea1-1eaa-4620-b546-ea139b7bf017
+		sourceColumn: is_weekend
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(GoldDataFolder & "\dim_date.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"date_sk", Int64.Type}, {"full_date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month_num", Int64.Type}, {"month_name", type text}, {"year_month", type text}, {"day_of_week", Int64.Type}, {"is_weekend", type logical}}, "en-US")
+				in
+				    ChangedType
+

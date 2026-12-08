@@ -1,0 +1,4 @@
+/// Local path to Gold CSV folder for Power BI Desktop refresh
+expression GoldDataFolder = "d:\Data Analyst\Human Resources\bi\powerbi_project\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 76b24f85-9c49-4365-a437-1513dc49f1b2
+

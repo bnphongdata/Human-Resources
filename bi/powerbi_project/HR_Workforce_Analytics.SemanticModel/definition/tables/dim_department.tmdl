@@ -1,0 +1,32 @@
+/// Conformed department dimension (RLS-ready)
+table dim_department
+	lineageTag: 6700eed6-0297-45bf-b9e6-bed6d808d5d1
+
+	column dept_sk
+		dataType: int64
+		isKey
+		lineageTag: db165fc7-68c0-4c88-bd62-8ebbf5ea5040
+		summarizeBy: none
+		sourceColumn: dept_sk
+
+	column dept_id
+		dataType: int64
+		lineageTag: 6dc52347-eff9-4a21-b166-33741ab0c7f9
+		summarizeBy: none
+		sourceColumn: dept_id
+
+	column department_name
+		dataType: string
+		lineageTag: bff03ab7-615a-4ee7-8299-cdb7a9716270
+		sourceColumn: department_name
+
+	partition dim_department = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(GoldDataFolder & "\dim_department.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"dept_sk", Int64.Type}, {"dept_id", Int64.Type}, {"department_name", type text}}, "en-US")
+				in
+				    ChangedType
+

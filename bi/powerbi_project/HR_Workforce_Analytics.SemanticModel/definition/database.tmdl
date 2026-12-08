@@ -1,0 +1,4 @@
+/// HR Workforce Analytics Kimball Star Schema Semantic Model (Bùi Nhất Phong)
+database HR_Workforce_Analytics
+	compatibilityLevel: 1600
+

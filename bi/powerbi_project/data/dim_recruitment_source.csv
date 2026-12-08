@@ -1,0 +1,11 @@
+source_sk,recruitment_source,is_diversity_job_fair
+-1,Unknown,false
+1,CareerBuilder,false
+2,Diversity Job Fair,true
+3,Employee Referral,false
+4,Google Search,false
+5,Indeed,false
+6,LinkedIn,false
+7,On-line Web application,false
+8,Other,false
+9,Website,false

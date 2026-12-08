@@ -1,0 +1,43 @@
+/// Conformed manager dimension with span of control tier (RLS-ready)
+table dim_manager
+	lineageTag: 7189c659-72e8-42e7-945a-ccadff999f6b
+
+	column manager_sk
+		dataType: int64
+		isKey
+		lineageTag: 4aa09848-3bc5-4606-a712-acfaf128faca
+		summarizeBy: none
+		sourceColumn: manager_sk
+
+	column manager_id
+		dataType: int64
+		lineageTag: 7768f88f-baa0-4c4b-b2bf-ebe1fccb1629
+		summarizeBy: none
+		sourceColumn: manager_id
+
+	column manager_name
+		dataType: string
+		lineageTag: bfc0edc7-1878-4026-8f9b-9e965364edbb
+		sourceColumn: manager_name
+
+	column team_headcount
+		dataType: int64
+		lineageTag: 7b905b25-7e40-4cef-af77-d0b0518d3c74
+		summarizeBy: none
+		sourceColumn: team_headcount
+
+	column span_tier
+		dataType: string
+		lineageTag: 2813b757-e0a7-406a-a958-23f4c8dd251d
+		sourceColumn: span_tier
+
+	partition dim_manager = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(GoldDataFolder & "\dim_manager.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"manager_sk", Int64.Type}, {"manager_id", Int64.Type}, {"manager_name", type text}, {"team_headcount", Int64.Type}, {"span_tier", type text}}, "en-US")
+				in
+				    ChangedType
+

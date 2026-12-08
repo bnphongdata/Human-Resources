@@ -6,11 +6,13 @@ Author: Bùi Nhất Phong (bnphongdata)
 from __future__ import annotations
 
 import json
+import re
 from math import isclose
+from pathlib import Path
 
 import duckdb
 
-from hr_analytics.config import DUCKDB_PATH, OUTPUTS_DIR, SILVER_DIR
+from hr_analytics.config import BI_DIR, DUCKDB_PATH, OUTPUTS_DIR, SILVER_DIR
 from hr_analytics.pipeline import build_bronze, build_gold, build_silver
 from hr_analytics.stats_rigor import (
     benjamini_hochberg_fdr,
@@ -109,3 +111,51 @@ def test_end_to_end_pipeline_and_cfo_reconciliation() -> None:
     assert isclose(kt["total_change"], kt["pure_rate_effect"] + kt["mix_shift_effect"], abs_tol=1e-9)
     assert (SILVER_DIR / "hr_clean.parquet").exists()
     assert json.loads((OUTPUTS_DIR / "data_quality_audit.json").read_text(encoding="utf-8"))["raw_row_count"] == 311
+
+
+def test_powerbi_pbip_tmdl_and_pbir_integrity() -> None:
+    pbip_dir = BI_DIR / "powerbi_project"
+    tmdl_dir = pbip_dir / "HR_Workforce_Analytics.SemanticModel" / "definition"
+    report_dir = pbip_dir / "HR_Workforce_Analytics.Report"
+
+    assert (pbip_dir / "HR_Workforce_Analytics.pbip").exists()
+    assert (pbip_dir / "HR_Workforce_Analytics.SemanticModel" / "definition.pbism").exists()
+    assert (report_dir / "definition.pbir").exists()
+
+    entities: dict[str, dict[str, set[str]]] = {}
+    for p in (tmdl_dir / "tables").glob("*.tmdl"):
+        txt = p.read_text(encoding="utf-8")
+        cols = {
+            c.strip().strip("'")
+            for c in re.findall(r"^\tcolumn\s+([^\r\n]+)", txt, re.M)
+        }
+        msrs = {
+            m.strip().strip("'")
+            for m in re.findall(r"^\tmeasure\s+'?([^\r\n'=]+?)'?\s*=", txt, re.M)
+        }
+        entities[p.stem] = {"cols": cols, "msrs": msrs}
+
+    assert len(entities) == 7
+    assert len(entities["fact_employee_snapshot"]["msrs"]) == 25
+
+    checked = 0
+    for vp in report_dir.rglob("visual.json"):
+        doc = json.loads(vp.read_text(encoding="utf-8"))
+        qs = doc.get("visual", {}).get("query", {}).get("queryState", {})
+        for rdef in qs.values():
+            for proj in rdef.get("projections", []):
+                fld = proj["field"]
+                if "Column" in fld:
+                    ent = fld["Column"]["Expression"]["SourceRef"]["Entity"]
+                    prop = fld["Column"]["Property"]
+                    assert ent in entities and prop in entities[ent]["cols"], f"Missing column {ent}.{prop}"
+                    checked += 1
+                elif "Measure" in fld:
+                    ent = fld["Measure"]["Expression"]["SourceRef"]["Entity"]
+                    prop = fld["Measure"]["Property"]
+                    assert ent in entities and prop in entities[ent]["msrs"], f"Missing measure {ent}.{prop}"
+                    checked += 1
+
+    assert checked >= 30
+    assert isinstance(Path(pbip_dir), Path)
+

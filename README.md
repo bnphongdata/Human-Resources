@@ -116,6 +116,7 @@ Full rules and schema details: [`docs/data_lineage_and_cleaning.md`](docs/data_l
   - English Brief: [`reports/HR_Workforce_Analytics_Executive_Report_EN.docx`](reports/HR_Workforce_Analytics_Executive_Report_EN.docx)
   - Vietnamese CEO Brief: [`reports/HR_Workforce_Analytics_Bao_Cao_CEO_VI.docx`](reports/HR_Workforce_Analytics_Bao_Cao_CEO_VI.docx)
 - **BI Semantic Layer & Interactive App:**
+  - **Power BI Project (`.pbip` — 3-Page Dashboard + TMDL Star Schema):** [`bi/powerbi_project/HR_Workforce_Analytics.pbip`](bi/powerbi_project/HR_Workforce_Analytics.pbip)
   - Power BI DAX Measures: [`bi/powerbi_dax_measures.dax`](bi/powerbi_dax_measures.dax)
   - Tableau Calculated Fields: [`bi/tableau_calculated_fields.md`](bi/tableau_calculated_fields.md)
   - Streamlit + Plotly Dashboard: [`app/dashboard.py`](app/dashboard.py)

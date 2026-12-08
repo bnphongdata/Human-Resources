@@ -1,0 +1,322 @@
+/// Snapshot fact table (Grain: 1 row = 1 employee at 2019-02-28)
+table fact_employee_snapshot
+	lineageTag: 42f8378e-87c3-4ee7-b369-b3248b74da35
+
+	measure 'Total Historical Headcount' =
+			CALCULATE(
+			    DISTINCTCOUNT(fact_employee_snapshot[emp_id]),
+			    fact_employee_snapshot[employee_sk] <> -1
+			)
+		formatString: #,##0
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: 61685adc-3102-47a2-8b5d-f010c4b5a798
+
+	measure 'Active Headcount' =
+			CALCULATE(
+			    [Total Historical Headcount],
+			    fact_employee_snapshot[is_terminated] = FALSE()
+			)
+		formatString: #,##0
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: 1dec998e-44c2-4f25-be23-792e3f8135dd
+
+	measure 'Terminated Headcount' =
+			CALCULATE(
+			    [Total Historical Headcount],
+			    fact_employee_snapshot[is_terminated] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: f5bed2f9-393d-4a06-b9c6-5ae292cfa6b6
+
+	measure 'Voluntary Terminations' =
+			CALCULATE(
+			    [Total Historical Headcount],
+			    fact_employee_snapshot[is_voluntary_term] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: 846dc030-65a7-4653-b750-5db11a864d2b
+
+	measure 'For-Cause Terminations' =
+			CALCULATE(
+			    [Total Historical Headcount],
+			    fact_employee_snapshot[is_cause_term] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: a7442666-79e3-412c-9f5f-4f526c440b5f
+
+	measure 'Overall Attrition Rate %' = DIVIDE([Terminated Headcount], [Total Historical Headcount], 0)
+		formatString: 0.0%
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: 89976a2d-2f86-45ec-bce4-bdfc0c353f94
+
+	measure 'Voluntary Attrition Rate %' = DIVIDE([Voluntary Terminations], [Total Historical Headcount], 0)
+		formatString: 0.0%
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: cd9b9df1-d362-4d7e-b629-3934010f456e
+
+	measure 'For-Cause Termination Rate %' = DIVIDE([For-Cause Terminations], [Total Historical Headcount], 0)
+		formatString: 0.0%
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: 0b2ab035-0cbc-4d6f-b220-ca527a440c62
+
+	measure 'Retention Rate %' = 1 - [Overall Attrition Rate %]
+		formatString: 0.0%
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: 29c9a5a8-f69e-44d3-9c0d-c97310780c17
+
+	measure 'Terminations by Term Date' =
+			CALCULATE(
+			    [Terminated Headcount],
+			    USERELATIONSHIP(dim_date[date_sk], fact_employee_snapshot[termination_date_sk]),
+			    dim_date[date_sk] <> -1
+			)
+		formatString: #,##0
+		displayFolder: 1. Headcount & Attrition
+		lineageTag: eb1dcc03-7433-4f02-85fa-67feb1f4e598
+
+	measure 'Active Annual Payroll (USD)' =
+			CALCULATE(
+			    SUM(fact_employee_snapshot[salary_usd]),
+			    fact_employee_snapshot[is_terminated] = FALSE()
+			)
+		formatString: $#,##0
+		displayFolder: 2. Compensation & Risk
+		lineageTag: ab68e0d4-b8ed-4f9f-968c-b0c8c0f74570
+
+	measure 'Historical Total Payroll (USD)' = SUM(fact_employee_snapshot[salary_usd])
+		formatString: $#,##0
+		displayFolder: 2. Compensation & Risk
+		lineageTag: e8926a0d-7dc9-422a-84c2-f8f79dc2bb44
+
+	measure 'Terminated Salary Exposure (USD)' =
+			CALCULATE(
+			    SUM(fact_employee_snapshot[salary_usd]),
+			    fact_employee_snapshot[is_terminated] = TRUE()
+			)
+		formatString: $#,##0
+		displayFolder: 2. Compensation & Risk
+		lineageTag: 131a4b18-2e1d-40ef-ad23-ddc3fa7be26d
+
+	measure 'Median Base Salary (USD)' = MEDIAN(fact_employee_snapshot[salary_usd])
+		formatString: $#,##0
+		displayFolder: 2. Compensation & Risk
+		lineageTag: 7bc7198f-24b4-4896-9a80-2e7adfb16b92
+
+	measure 'Active Median Salary (USD)' =
+			CALCULATE(
+			    MEDIAN(fact_employee_snapshot[salary_usd]),
+			    fact_employee_snapshot[is_terminated] = FALSE()
+			)
+		formatString: $#,##0
+		displayFolder: 2. Compensation & Risk
+		lineageTag: 4f7f7788-0487-4d10-9ebb-544a5260f4f9
+
+	measure 'Replacement Cost Mid (100% Salary USD)' = [Terminated Salary Exposure (USD)] * 1.0
+		formatString: $#,##0
+		displayFolder: 2. Compensation & Risk
+		lineageTag: 5893ab6d-12b5-499b-a62e-54417af13a8d
+
+	measure 'Replacement Cost Low (50% Salary USD)' = [Terminated Salary Exposure (USD)] * 0.5
+		formatString: $#,##0
+		displayFolder: 2. Compensation & Risk
+		lineageTag: 1b3e0f03-9f8d-4b8a-a3aa-d3a2ce7c7186
+
+	measure 'Median Engagement Score' = MEDIAN(fact_employee_snapshot[engagement_survey])
+		formatString: 0.00
+		displayFolder: 3. Engagement & Performance
+		lineageTag: 4c940377-8a15-4f02-b50e-6d12c08664bd
+
+	measure 'Median Satisfaction Score' = MEDIAN(fact_employee_snapshot[emp_satisfaction])
+		formatString: 0.00
+		displayFolder: 3. Engagement & Performance
+		lineageTag: 24d9ae3c-27cc-4f13-a58c-b0600610fb57
+
+	measure 'Median Absences' = MEDIAN(fact_employee_snapshot[absences])
+		formatString: #,##0.0
+		displayFolder: 3. Engagement & Performance
+		lineageTag: 7f2fe6b1-cecb-4282-a138-089bdccf1fc9
+
+	measure 'Late-30d Employee Count' =
+			CALCULATE(
+			    [Total Historical Headcount],
+			    fact_employee_snapshot[days_late_last_30] > 0
+			)
+		formatString: #,##0
+		displayFolder: 3. Engagement & Performance
+		lineageTag: de330c96-96e7-486f-b68b-784f68cb6b10
+
+	measure 'Tardiness Rate %' = DIVIDE([Late-30d Employee Count], [Total Historical Headcount], 0)
+		formatString: 0.0%
+		displayFolder: 3. Engagement & Performance
+		lineageTag: e5fccd01-3caf-4c5c-b1a4-da79dcf5c857
+
+	measure 'PIP / Needs Improvement Count' =
+			CALCULATE(
+			    [Total Historical Headcount],
+			    fact_employee_snapshot[perf_score_num] <= 2
+			)
+		formatString: #,##0
+		displayFolder: 3. Engagement & Performance
+		lineageTag: 20087182-6d2f-495a-8dcf-6d359fe82ac2
+
+	measure 'Low Performance Share %' = DIVIDE([PIP / Needs Improvement Count], [Total Historical Headcount], 0)
+		formatString: 0.0%
+		displayFolder: 3. Engagement & Performance
+		lineageTag: 63fed3b4-9149-42a7-9664-23688cd59e76
+
+	measure 'Small Sample Warning' = IF([Total Historical Headcount] < 30, "Caution: n < 30 (Wide Wilson CI)", "Sufficient (n >= 30)")
+		displayFolder: 3. Engagement & Performance
+		lineageTag: e88e517f-9501-4e35-adbe-411af0c4b974
+
+	column employee_sk
+		dataType: int64
+		isHidden
+		lineageTag: 6490e02d-2590-4fc7-8ea5-1946166af105
+		summarizeBy: none
+		sourceColumn: employee_sk
+
+	column dept_sk
+		dataType: int64
+		isHidden
+		lineageTag: b643b096-4883-42c8-959c-86b2538cb4b2
+		summarizeBy: none
+		sourceColumn: dept_sk
+
+	column position_sk
+		dataType: int64
+		isHidden
+		lineageTag: da71aae7-eb68-4c75-b8b6-16a1630ed888
+		summarizeBy: none
+		sourceColumn: position_sk
+
+	column manager_sk
+		dataType: int64
+		isHidden
+		lineageTag: c0b6cecc-ec63-4e71-a7f0-a5ea61718ffb
+		summarizeBy: none
+		sourceColumn: manager_sk
+
+	column source_sk
+		dataType: int64
+		isHidden
+		lineageTag: beb35ef3-36c2-4cc8-8cd9-2b6fda3c765f
+		summarizeBy: none
+		sourceColumn: source_sk
+
+	column hire_date_sk
+		dataType: int64
+		isHidden
+		lineageTag: 1afbe566-d0f2-4c3e-9ff0-6dea420f42b6
+		summarizeBy: none
+		sourceColumn: hire_date_sk
+
+	column termination_date_sk
+		dataType: int64
+		isHidden
+		lineageTag: c05a415a-7023-4996-9ee7-47dced964be8
+		summarizeBy: none
+		sourceColumn: termination_date_sk
+
+	column last_review_date_sk
+		dataType: int64
+		isHidden
+		lineageTag: 90e3b46d-8237-4d35-9b57-8e7b8ac21a1a
+		summarizeBy: none
+		sourceColumn: last_review_date_sk
+
+	column emp_id
+		dataType: int64
+		lineageTag: f11dd2c2-461f-496b-8fd6-d30f0c50d760
+		summarizeBy: none
+		sourceColumn: emp_id
+
+	column salary_usd
+		dataType: double
+		formatString: $#,##0
+		lineageTag: 50529ce3-2e4a-4e30-9216-b84bbb627af1
+		summarizeBy: none
+		sourceColumn: salary_usd
+
+	column engagement_survey
+		dataType: double
+		formatString: 0.00
+		lineageTag: 01579fa7-04fc-429b-bff7-1e4e751cc8bd
+		summarizeBy: none
+		sourceColumn: engagement_survey
+
+	column emp_satisfaction
+		dataType: int64
+		lineageTag: 8519e79b-fa36-4df3-93ad-d1958a319034
+		summarizeBy: none
+		sourceColumn: emp_satisfaction
+
+	column special_projects_count
+		dataType: int64
+		lineageTag: 05af1a4c-80cb-423f-ac0b-b66aa5c13b12
+		summarizeBy: none
+		sourceColumn: special_projects_count
+
+	column days_late_last_30
+		dataType: int64
+		lineageTag: 2b992480-7732-4d3f-a682-1a637243e325
+		summarizeBy: none
+		sourceColumn: days_late_last_30
+
+	column absences
+		dataType: int64
+		lineageTag: b25d3542-ff2b-4aed-8e4d-803df0c99adf
+		summarizeBy: none
+		sourceColumn: absences
+
+	column tenure_days
+		dataType: int64
+		lineageTag: f4c0ac1f-19db-4d14-9333-bb82fa0cd83f
+		summarizeBy: none
+		sourceColumn: tenure_days
+
+	column tenure_years
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4317ef23-63b2-4eca-9a34-f7b55838c0c3
+		summarizeBy: none
+		sourceColumn: tenure_years
+
+	column perf_score_num
+		dataType: int64
+		lineageTag: f80d4371-65ed-4b56-9339-7d6dcf0938b8
+		summarizeBy: none
+		sourceColumn: perf_score_num
+
+	column is_terminated
+		dataType: boolean
+		lineageTag: 86983ef6-f6c6-42fa-b840-b073f226f4f3
+		sourceColumn: is_terminated
+
+	column is_voluntary_term
+		dataType: boolean
+		lineageTag: c5b70ca4-7b42-48e4-bbe3-f149c6f445ea
+		sourceColumn: is_voluntary_term
+
+	column is_cause_term
+		dataType: boolean
+		lineageTag: b29a7bed-b519-430b-8a31-b4628bd60d82
+		sourceColumn: is_cause_term
+
+	column is_salary_mad_outlier
+		dataType: boolean
+		lineageTag: 1343d2f0-0501-47c5-8dc4-d3e3ffcbd268
+		sourceColumn: is_salary_mad_outlier
+
+	partition fact_employee_snapshot = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(GoldDataFolder & "\fact_employee_snapshot.csv"),[Delimiter=",", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"employee_sk", Int64.Type}, {"dept_sk", Int64.Type}, {"position_sk", Int64.Type}, {"manager_sk", Int64.Type}, {"source_sk", Int64.Type}, {"hire_date_sk", Int64.Type}, {"termination_date_sk", Int64.Type}, {"last_review_date_sk", Int64.Type}, {"emp_id", Int64.Type}, {"salary_usd", type number}, {"engagement_survey", type number}, {"emp_satisfaction", Int64.Type}, {"special_projects_count", Int64.Type}, {"days_late_last_30", Int64.Type}, {"absences", Int64.Type}, {"tenure_days", Int64.Type}, {"tenure_years", type number}, {"perf_score_num", Int64.Type}, {"is_terminated", type logical}, {"is_voluntary_term", type logical}, {"is_cause_term", type logical}, {"is_salary_mad_outlier", type logical}}, "en-US")
+				in
+				    ChangedType
+

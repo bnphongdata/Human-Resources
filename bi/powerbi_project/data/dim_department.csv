@@ -1,0 +1,8 @@
+dept_sk,dept_id,department_name
+-1,-1,Unknown
+1,1,Admin Offices
+2,2,Executive Office
+3,3,IT/IS
+4,4,Software Engineering
+5,5,Production
+6,6,Sales

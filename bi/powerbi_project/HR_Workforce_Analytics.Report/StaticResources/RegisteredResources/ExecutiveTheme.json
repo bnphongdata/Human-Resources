@@ -1,0 +1,43 @@
+{
+  "name": "ExecutiveTheme",
+  "dataColors": [
+    "#1B365D",
+    "#0072B2",
+    "#D55E00",
+    "#E69F00",
+    "#009E73",
+    "#64748B",
+    "#CC79A7",
+    "#0F172A"
+  ],
+  "background": "#F1F5F9",
+  "foreground": "#0F172A",
+  "tableAccent": "#1B365D",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "radius": 6
+          }
+        ]
+      }
+    }
+  }
+}

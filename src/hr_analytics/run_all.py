@@ -9,6 +9,7 @@ from __future__ import annotations
 from hr_analytics.charts import generate_all_charts
 from hr_analytics.executive_docx import generate_executive_reports
 from hr_analytics.pipeline import build_bronze, build_gold, build_silver
+from hr_analytics.powerbi_pbip import build_pbir_report, export_gold_csvs
 from hr_analytics.stats_rigor import run_statistical_suite
 
 
@@ -32,10 +33,12 @@ def main() -> None:
         f"Max VIF: {stats['pay_equity']['mincer_max_vif']:.2f}"
     )
 
-    print("5/5 Generating 200-DPI Charts & Bilingual Executive DOCX Reports...")
+    print("5/5 Generating 200-DPI Charts, Power BI Project & Bilingual Executive DOCX...")
     charts = generate_all_charts()
+    export_gold_csvs()
+    pbir_files = build_pbir_report()
     docs = generate_executive_reports()
-    print(f"    Charts: {len(charts)} PNGs | Reports: {docs}")
+    print(f"    Charts: {len(charts)} PNGs | PBIR files: {len(pbir_files)} | Reports: {docs}")
 
 
 if __name__ == "__main__":

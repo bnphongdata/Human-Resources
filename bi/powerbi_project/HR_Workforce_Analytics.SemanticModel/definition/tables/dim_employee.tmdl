@@ -1,0 +1,126 @@
+/// Conformed employee attributes (PII masked, SCD-ready)
+table dim_employee
+	lineageTag: 2c3f34ca-5c8a-4e74-a56a-c93ffc80d938
+
+	column employee_sk
+		dataType: int64
+		isKey
+		lineageTag: a3541ed3-ba88-41cd-8f52-32421f8c6908
+		summarizeBy: none
+		sourceColumn: employee_sk
+
+	column emp_id
+		dataType: int64
+		lineageTag: b1f5976b-9f16-409d-85c1-c1695bfbe697
+		summarizeBy: none
+		sourceColumn: emp_id
+
+	column employee_name_hash
+		dataType: string
+		lineageTag: 7c89a22b-1122-42e5-9b64-5c26e519ea5e
+		sourceColumn: employee_name_hash
+
+	column sex
+		dataType: string
+		lineageTag: 55b4865a-b22b-49aa-bf89-07a979d22505
+		sourceColumn: sex
+
+	column marital_desc
+		dataType: string
+		lineageTag: 08eaed1b-727a-4193-acff-9a38a6e10487
+		sourceColumn: marital_desc
+
+	column citizen_desc
+		dataType: string
+		lineageTag: 7a1b636e-3494-4ebe-a2af-96a605c52977
+		sourceColumn: citizen_desc
+
+	column hispanic_latino
+		dataType: string
+		lineageTag: 1915fe60-b39d-4c8b-8087-4d9d0218c98b
+		sourceColumn: hispanic_latino
+
+	column race_desc
+		dataType: string
+		lineageTag: f82ebf80-4e1f-4c0c-94fd-53c897815a38
+		sourceColumn: race_desc
+
+	column state
+		dataType: string
+		lineageTag: e36af3e4-840a-434d-99b7-e3fb68ec589d
+		sourceColumn: state
+
+	column zip_3
+		dataType: string
+		lineageTag: 19443a20-a5ac-40cd-8a36-eed83a71bff1
+		sourceColumn: zip_3
+
+	column birth_year
+		dataType: int64
+		lineageTag: 3d3a9adb-d940-49d4-ad00-3b9cc9bae052
+		summarizeBy: none
+		sourceColumn: birth_year
+
+	column age_band
+		dataType: string
+		lineageTag: 5067941c-01ef-4091-87cc-f9a018c1d2c0
+		sourceColumn: age_band
+
+	column age_at_snapshot
+		dataType: double
+		lineageTag: 913c33b4-3264-4f88-8dae-f93f912dbe56
+		summarizeBy: none
+		sourceColumn: age_at_snapshot
+
+	column employment_status
+		dataType: string
+		lineageTag: 64fc15c2-ba42-4a7a-a836-94cbfd6325b5
+		sourceColumn: employment_status
+
+	column performance_score
+		dataType: string
+		lineageTag: 7fbcb946-0c99-454a-bae8-3a06066db558
+		sourceColumn: performance_score
+
+	column term_reason
+		dataType: string
+		lineageTag: d684a162-5c87-4fff-b747-1e2eb9de4bdf
+		sourceColumn: term_reason
+
+	column is_active
+		dataType: boolean
+		lineageTag: b529619c-d6e8-483d-bdc4-847b3ac363f9
+		sourceColumn: is_active
+
+	column hire_cohort
+		dataType: string
+		lineageTag: 9bc9b99a-1de6-42c1-82bb-c797077c1f66
+		sourceColumn: hire_cohort
+
+	column effective_from
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 58cbc9e4-51aa-4567-8097-4f10b18922e3
+		sourceColumn: effective_from
+
+	column effective_to
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 424fcab3-a317-41c2-8eb4-48b53ea9e9e2
+		sourceColumn: effective_to
+
+	column is_current
+		dataType: boolean
+		lineageTag: 7b546300-3e66-4eaa-9112-a1e8ffe8dacf
+		sourceColumn: is_current
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(GoldDataFolder & "\dim_employee.csv"),[Delimiter=",", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"employee_sk", Int64.Type}, {"emp_id", Int64.Type}, {"employee_name_hash", type text}, {"sex", type text}, {"marital_desc", type text}, {"citizen_desc", type text}, {"hispanic_latino", type text}, {"race_desc", type text}, {"state", type text}, {"zip_3", type text}, {"birth_year", Int64.Type}, {"age_band", type text}, {"age_at_snapshot", type number}, {"employment_status", type text}, {"performance_score", type text}, {"term_reason", type text}, {"is_active", type logical}, {"hire_cohort", type text}, {"effective_from", type date}, {"effective_to", type date}, {"is_current", type logical}}, "en-US")
+				in
+				    ChangedType
+

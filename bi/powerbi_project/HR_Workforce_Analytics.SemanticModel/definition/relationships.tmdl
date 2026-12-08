@@ -1,0 +1,34 @@
+relationship fact_to_dim_employee
+	fromColumn: fact_employee_snapshot.employee_sk
+	toColumn: dim_employee.employee_sk
+
+relationship fact_to_dim_department
+	fromColumn: fact_employee_snapshot.dept_sk
+	toColumn: dim_department.dept_sk
+
+relationship fact_to_dim_position
+	fromColumn: fact_employee_snapshot.position_sk
+	toColumn: dim_position.position_sk
+
+relationship fact_to_dim_manager
+	fromColumn: fact_employee_snapshot.manager_sk
+	toColumn: dim_manager.manager_sk
+
+relationship fact_to_dim_recruitment_source
+	fromColumn: fact_employee_snapshot.source_sk
+	toColumn: dim_recruitment_source.source_sk
+
+relationship fact_hire_to_dim_date
+	fromColumn: fact_employee_snapshot.hire_date_sk
+	toColumn: dim_date.date_sk
+
+relationship fact_term_to_dim_date
+	isActive: false
+	fromColumn: fact_employee_snapshot.termination_date_sk
+	toColumn: dim_date.date_sk
+
+relationship fact_review_to_dim_date
+	isActive: false
+	fromColumn: fact_employee_snapshot.last_review_date_sk
+	toColumn: dim_date.date_sk
+

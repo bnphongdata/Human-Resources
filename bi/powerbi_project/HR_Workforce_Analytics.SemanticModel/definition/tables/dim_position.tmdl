@@ -1,0 +1,37 @@
+/// Conformed job position & analytical role family dimension
+table dim_position
+	lineageTag: efd3bfdb-7f30-4129-9533-cac944a19eba
+
+	column position_sk
+		dataType: int64
+		isKey
+		lineageTag: 97a470b6-088d-4b12-9bbe-ef1e6b4fb70c
+		summarizeBy: none
+		sourceColumn: position_sk
+
+	column position_id
+		dataType: int64
+		lineageTag: 9db757f6-b1e1-4b19-843a-e46e64f7eee1
+		summarizeBy: none
+		sourceColumn: position_id
+
+	column position_title
+		dataType: string
+		lineageTag: 1b2dea05-5ef1-434f-9d33-f3fce3e21d5e
+		sourceColumn: position_title
+
+	column role_family
+		dataType: string
+		lineageTag: 80f186a9-be21-4fb3-bfc8-5f413ef29e79
+		sourceColumn: role_family
+
+	partition dim_position = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(GoldDataFolder & "\dim_position.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"position_sk", Int64.Type}, {"position_id", Int64.Type}, {"position_title", type text}, {"role_family", type text}}, "en-US")
+				in
+				    ChangedType
+

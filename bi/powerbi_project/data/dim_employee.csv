@@ -1,0 +1,313 @@
+employee_sk,emp_id,employee_name_hash,sex,marital_desc,citizen_desc,hispanic_latino,race_desc,state,zip_3,birth_year,age_band,age_at_snapshot,employment_status,performance_score,term_reason,is_active,hire_cohort,effective_from,effective_to,is_current
+-1,-1,0000000000000000,U,Unknown,Unknown,Unknown,Unknown,UN,000,1900,Unknown,0.0,Unknown,Unknown,Unknown,false,Unknown,1900-01-01,9999-12-31,true
+1,10001,34a7c8f9ca3430a1,M,Single,US Citizen,No,White,MA,021,1983,30-39,35.56,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2016-01-28,9999-12-31,true
+2,10002,7d51d85325b157bf,F,Single,US Citizen,No,White,MA,018,1977,40-49,41.77,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2012-01-09,9999-12-31,true
+3,10003,b8c387e2bba53f37,F,Married,US Citizen,No,White,MA,020,1989,<30,29.49,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-07-07,9999-12-31,true
+4,10004,099150a86d0d1a31,F,Single,US Citizen,Yes,Black or African American,MA,018,1973,40-49,46.04,Voluntarily Terminated,Exceeds,Another position,false,2006-2012 (Early),2011-11-07,2015-11-14,false
+5,10005,9ead5c08bb717501,M,Single,US Citizen,No,Black or African American,MA,018,1979,40-49,40.02,Voluntarily Terminated,Exceeds,Another position,false,2006-2012 (Early),2011-11-07,2015-09-07,false
+6,10006,84583f8f6dd2b699,F,Single,US Citizen,No,White,CA,900,1988,30-39,30.31,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2011-01-10,9999-12-31,true
+7,10007,9051429d5cec1554,F,Married,US Citizen,No,White,MA,018,1974,40-49,44.83,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-12,9999-12-31,true
+8,10008,9cac9e9f6ccb81d0,F,Single,US Citizen,Yes,Black or African American,CT,060,1988,30-39,30.4,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2011-01-21,9999-12-31,true
+9,10009,8244913a30f270d3,F,Divorced,US Citizen,No,American Indian or Alaska Native,MA,018,1986,30-39,32.31,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2011-07-05,9999-12-31,true
+10,10010,003752ff58ef3329,F,Single,US Citizen,No,White,MA,020,1979,30-39,39.5,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2010-04-10,9999-12-31,true
+11,10011,5c596fc0f8472438,F,Married,US Citizen,No,Asian,MA,021,1973,40-49,46.13,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2011-11-28,9999-12-31,true
+12,10012,4a933d2464cd64e9,M,Divorced,US Citizen,No,Black or African American,TX,782,1988,30-39,30.65,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-11-10,9999-12-31,true
+13,10013,cb66ed308259690d,M,Separated,US Citizen,No,White,ND,587,1968,50+,51.12,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2006-01-09,9999-12-31,true
+14,10014,8cead87aa633da33,M,Divorced,US Citizen,No,White,MA,021,1987,30-39,32.08,Voluntarily Terminated,Exceeds,maternity leave - did not return,false,2006-2012 (Early),2012-08-13,2016-02-05,false
+15,10015,d37ceabb4321c0c9,M,Single,US Citizen,No,Black or African American,MA,014,1980,30-39,38.65,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2011-04-15,9999-12-31,true
+16,10016,c9b3bb4274279407,F,Married,US Citizen,No,Black or African American,MA,018,1984,30-39,34.45,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-11-10,9999-12-31,true
+17,10017,8429e76a8044df00,F,Married,US Citizen,No,White,MA,021,1981,30-39,37.34,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2013-09-30,9999-12-31,true
+18,10018,75892e0531a49004,F,Single,US Citizen,Yes,Two or more races,MA,024,1980,30-39,38.81,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+19,10019,7225f1246fd750b6,M,Single,US Citizen,No,Black or African American,MA,020,1983,30-39,35.95,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2009-01-05,9999-12-31,true
+20,10020,5822999984b0fa4d,M,Widowed,US Citizen,No,White,MA,017,1985,30-39,34.08,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2013-07-08,9999-12-31,true
+21,10021,eb4e00bb7125a5b2,M,Married,US Citizen,No,White,MA,024,1976,40-49,42.21,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2013-09-30,9999-12-31,true
+22,10022,d4d96fb8a5b95ea8,F,Married,US Citizen,No,White,MA,027,1986,30-39,32.74,Terminated for Cause,Exceeds,gross misconduct,false,2006-2012 (Early),2011-09-26,2016-02-08,false
+23,10023,78eebe118c56eb4c,F,Married,US Citizen,No,White,MA,021,1966,50+,52.87,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2016-07-21,9999-12-31,true
+24,10024,eb3090a468efdcb4,M,Single,US Citizen,No,White,MA,021,1983,30-39,35.82,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-07-07,9999-12-31,true
+25,10025,2ec8a8ab80221743,F,Single,US Citizen,No,Black or African American,MA,021,1970,40-49,48.85,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2013-05-13,9999-12-31,true
+26,10026,c328ee28ddb84d61,M,Single,US Citizen,No,White,MA,019,1983,30-39,35.64,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2011-07-05,9999-12-31,true
+27,10027,6204edf07f8d8997,M,Single,US Citizen,No,White,MA,020,1963,50+,55.33,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+28,10028,d9cdb40091f1f24a,M,Single,US Citizen,No,Black or African American,MA,018,1970,40-49,48.64,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-01-05,9999-12-31,true
+29,10029,b4dcd172e02c7fba,M,Married,US Citizen,No,White,MA,021,1980,30-39,38.51,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2016-07-06,9999-12-31,true
+30,10030,6f56f2772f765d18,F,Divorced,US Citizen,No,White,MA,023,1973,40-49,45.93,Voluntarily Terminated,Exceeds,unhappy,false,2013-2018 (Recent),2013-05-13,2015-06-29,false
+31,10031,648a37053e796890,M,Divorced,US Citizen,No,Black or African American,MA,021,1969,40-49,49.42,Active,Exceeds,N/A-StillEmployed,true,2006-2012 (Early),2011-07-11,9999-12-31,true
+32,10032,7ab8524c9c271db3,F,Married,US Citizen,No,White,MA,018,1986,30-39,32.53,Voluntarily Terminated,Exceeds,more money,false,2006-2012 (Early),2011-05-16,2013-02-04,false
+33,10033,e830dad15c8a2ae7,M,Single,US Citizen,No,White,MA,020,1958,50+,60.31,Voluntarily Terminated,Exceeds,retiring,false,2013-2018 (Recent),2013-01-07,2016-02-21,false
+34,10034,e5ae05e93bb1e6ef,M,Married,US Citizen,No,White,MA,024,1959,50+,59.53,Voluntarily Terminated,Exceeds,more money,false,2006-2012 (Early),2011-11-07,2018-04-29,false
+35,10035,8f1be87ae9434a54,F,Single,US Citizen,No,Black or African American,MA,023,1982,30-39,36.92,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2013-08-19,9999-12-31,true
+36,10036,2b44b18c53d231ee,F,Single,US Citizen,No,White,MA,021,1969,40-49,49.47,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2014-07-07,9999-12-31,true
+37,10037,12850a02c64136ae,F,Separated,US Citizen,No,Black or African American,MA,018,1967,50+,51.74,Active,Exceeds,N/A-StillEmployed,true,2013-2018 (Recent),2013-04-01,9999-12-31,true
+38,10038,3e7a6d6b3c10e20b,M,Divorced,US Citizen,No,Black or African American,MA,014,1984,30-39,34.84,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-01-06,9999-12-31,true
+39,10039,fec380e69668ee5a,F,Single,US Citizen,No,White,MA,023,1988,30-39,30.78,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-05-01,9999-12-31,true
+40,10040,1290a1f1c348c933,F,Single,US Citizen,No,White,VT,056,1963,50+,55.79,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-08-18,9999-12-31,true
+41,10041,ca1a19cc878bb352,M,Single,US Citizen,No,White,NC,272,1982,30-39,36.78,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-01-05,9999-12-31,true
+42,10042,141d3a39506bf526,F,Single,US Citizen,No,Two or more races,GA,304,1989,<30,29.91,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-07-08,9999-12-31,true
+43,10043,f43764c6af101c61,F,Single,US Citizen,No,White,MA,021,1979,40-49,40.01,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+44,10044,466f35a3042098cc,M,Married,US Citizen,No,White,MA,014,1988,30-39,30.82,Voluntarily Terminated,Fully Meets,medical issues,false,2013-2018 (Recent),2015-01-05,2016-02-12,false
+45,10045,b7ab2a44e133eb53,M,Married,Eligible NonCitizen,No,White,MA,023,1969,40-49,49.91,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+46,10046,2cdaa35b53357b5b,M,Single,US Citizen,Yes,White,MA,020,1970,40-49,48.19,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-04-02,9999-12-31,true
+47,10047,118f429bf270fd31,M,Married,US Citizen,No,Black or African American,MA,014,1974,40-49,45.14,Voluntarily Terminated,Fully Meets,attendance,false,2006-2012 (Early),2011-01-10,2016-01-26,false
+48,10048,e355b91e3a941934,M,Married,Eligible NonCitizen,No,White,MA,023,1965,50+,53.47,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2011-05-16,2015-09-07,false
+49,10049,549fc7373c65c8e4,F,Married,US Citizen,No,White,MA,021,1981,30-39,37.95,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-01-09,9999-12-31,true
+50,10050,c91f22d3855a2f98,M,Married,US Citizen,No,Asian,MA,024,1988,30-39,30.98,Voluntarily Terminated,Fully Meets,more money,false,2006-2012 (Early),2011-07-05,2012-11-30,false
+51,10051,6ff820576b7ae249,M,Married,US Citizen,No,White,MA,021,1979,30-39,39.78,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-07-02,9999-12-31,true
+52,10052,538ca4eb7993409f,M,Married,US Citizen,No,White,MA,020,1986,30-39,32.22,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-07-09,9999-12-31,true
+53,10053,70e74f5689375b72,F,Married,US Citizen,No,White,MA,023,1977,40-49,41.27,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-05-31,9999-12-31,true
+54,10054,32f4eceb2668994d,F,Separated,US Citizen,No,White,MA,018,1974,40-49,44.23,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-01-06,9999-12-31,true
+55,10055,abf680995b021815,F,Single,Eligible NonCitizen,No,White,MA,019,1970,40-49,48.34,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-04-04,9999-12-31,true
+56,10056,b183a5906f2f79bb,F,Married,US Citizen,No,White,MA,021,1978,40-49,40.31,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-07-02,9999-12-31,true
+57,10057,279b2cdc8385914a,F,Married,US Citizen,No,Black or African American,MA,021,1975,40-49,43.35,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-02-16,9999-12-31,true
+58,10058,835ed0f7d75d7507,M,Divorced,US Citizen,Yes,White,MA,021,1982,30-39,36.61,Voluntarily Terminated,Fully Meets,retiring,false,2006-2012 (Early),2011-05-16,2016-01-15,false
+59,10059,e9557c1f232b911f,F,Divorced,US Citizen,No,White,MA,021,1983,30-39,35.78,Voluntarily Terminated,Fully Meets,more money,false,2006-2012 (Early),2011-02-21,2014-01-11,false
+60,10060,e89af78bef4561f3,F,Separated,US Citizen,No,White,MA,021,1964,50+,54.88,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-01-06,9999-12-31,true
+61,10061,fdbfeb6276fd4fad,M,Single,US Citizen,No,White,MA,020,1981,30-39,37.36,Terminated for Cause,Fully Meets,attendance,false,2006-2012 (Early),2011-02-21,2017-08-04,false
+62,10062,c447950aa76ebfea,M,Widowed,US Citizen,No,White,MA,021,1983,30-39,36.03,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-09-30,9999-12-31,true
+63,10063,e1ac618d3a7625b1,M,Married,US Citizen,No,White,MA,021,1977,40-49,41.89,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-12,9999-12-31,true
+64,10064,82cd46d025b105b6,F,Married,US Citizen,No,White,MA,023,1991,<30,27.48,Voluntarily Terminated,Fully Meets,military,false,2006-2012 (Early),2011-04-04,2017-06-06,false
+65,10065,d1c5896aed6f77ee,M,Single,US Citizen,No,White,MA,021,1987,30-39,31.95,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-04-04,2018-08-13,false
+66,10066,66bf834d8cd3819a,M,Divorced,US Citizen,No,White,MA,027,1977,40-49,41.62,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2012-09-24,2017-04-06,false
+67,10067,8407ffcf4a656fcd,F,Single,US Citizen,No,White,MA,027,1951,50+,68.16,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+68,10068,eb612b8125f44962,F,Single,US Citizen,No,White,MA,023,1976,40-49,42.43,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+69,10069,63a0f4e0c167e09b,F,Divorced,US Citizen,No,White,MA,021,1989,<30,29.47,Voluntarily Terminated,Fully Meets,return to school,false,2006-2012 (Early),2011-07-11,2016-09-06,false
+70,10070,5e365708131c1865,M,Married,US Citizen,No,White,MA,018,1977,40-49,41.33,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2011-05-16,2016-06-08,false
+71,10071,64c74bd19892148e,F,Single,US Citizen,No,Asian,MA,021,1975,40-49,43.97,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-09-30,9999-12-31,true
+72,10072,14395ea94e00fc9e,M,Single,US Citizen,Yes,White,MA,020,1987,30-39,31.77,Voluntarily Terminated,Fully Meets,hours,false,2006-2012 (Early),2011-01-10,2014-05-15,false
+73,10073,6a4a7e32f2936f19,F,Married,US Citizen,No,Two or more races,MA,021,1986,30-39,32.22,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-07-05,2012-08-19,false
+74,10074,e54e72953267f133,M,Single,US Citizen,Yes,White,MA,021,1988,30-39,30.55,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-11-11,9999-12-31,true
+75,10075,856def273239fa86,F,Single,US Citizen,No,White,MA,020,1972,40-49,46.51,Voluntarily Terminated,Fully Meets,hours,false,2006-2012 (Early),2011-01-10,2013-06-18,false
+76,10076,cb194260f7376145,F,Single,US Citizen,No,Black or African American,MA,021,1987,30-39,31.78,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+77,10077,8b5cec9e0e6b1235,F,Married,US Citizen,No,White,MA,023,1976,40-49,42.51,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-05-11,9999-12-31,true
+78,10078,92ed6e0c0ff5b2be,F,Married,US Citizen,No,Asian,MA,024,1952,50+,67.05,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2012-05-14,2013-08-19,false
+79,10079,590af88bc9d88573,M,Single,US Citizen,No,Asian,MA,020,1970,40-49,48.85,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2017-02-10,9999-12-31,true
+80,10080,d3136af5a25441e6,F,Married,US Citizen,No,White,MA,020,1979,30-39,39.87,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2009-01-05,9999-12-31,true
+81,10081,8dcb3ae1ad538379,F,Married,US Citizen,No,Black or African American,MA,024,1987,30-39,31.9,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-02-16,9999-12-31,true
+82,10082,6215eb7de33c0e59,F,Single,US Citizen,No,Black or African American,MA,018,1986,30-39,32.73,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-06-30,9999-12-31,true
+83,10083,1994e3bd3227aa85,M,Single,US Citizen,No,White,CT,062,1965,50+,53.47,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-11-10,9999-12-31,true
+84,10084,e33b52f8c9797151,M,Married,US Citizen,No,White,MA,021,1975,40-49,43.82,Voluntarily Terminated,Fully Meets,career change,false,2013-2018 (Recent),2015-03-30,2016-06-16,false
+85,10085,472d5cb41eea0d18,F,Single,US Citizen,No,White,MA,021,1987,30-39,31.9,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-11-11,9999-12-31,true
+86,10086,3475ab8f4ffb4c58,F,Single,US Citizen,No,Black or African American,MA,020,1972,40-49,46.27,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2017-01-07,9999-12-31,true
+87,10087,866a246b825da864,F,Single,US Citizen,No,Asian,MA,018,1979,40-49,40.11,Voluntarily Terminated,Fully Meets,return to school,false,2006-2012 (Early),2011-09-26,2018-08-19,false
+88,10088,4705c86634174dcf,F,Married,US Citizen,No,White,MA,018,1988,30-39,30.42,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2008-01-07,9999-12-31,true
+89,10089,61e7192922dc05b2,F,Married,US Citizen,Yes,White,MA,019,1954,50+,64.44,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-07-02,9999-12-31,true
+90,10090,f95f2c0e2274e49d,F,Married,US Citizen,No,White,MA,024,1975,40-49,43.41,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-10-02,9999-12-31,true
+91,10091,7e17414ac512aed5,F,Married,US Citizen,No,White,MA,021,1985,30-39,33.51,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-08-19,9999-12-31,true
+92,10092,ff33515e5ecd775a,M,Married,US Citizen,No,White,MA,018,1972,40-49,46.66,Terminated for Cause,Fully Meets,attendance,false,2006-2012 (Early),2011-01-10,2015-12-12,false
+93,10093,981aca29eb23336c,M,Single,US Citizen,Yes,White,MA,021,1981,30-39,37.41,Voluntarily Terminated,Fully Meets,hours,false,2006-2012 (Early),2011-05-16,2013-06-24,false
+94,10094,0d8c45a33f6ed3f3,F,Married,US Citizen,Yes,White,MA,021,1977,40-49,41.91,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-01-05,9999-12-31,true
+95,10095,34cd0310b42884e4,F,Single,US Citizen,No,White,MA,018,1987,30-39,31.26,Voluntarily Terminated,Fully Meets,maternity leave - did not return,false,2006-2012 (Early),2009-10-26,2015-04-08,false
+96,10096,5f2108a2c048d70d,F,Widowed,US Citizen,No,White,MA,021,1976,40-49,42.17,Voluntarily Terminated,Fully Meets,more money,false,2013-2018 (Recent),2013-07-08,2016-09-15,false
+97,10097,cb85f0c9180d0646,F,Single,US Citizen,No,White,MA,023,1952,50+,66.53,Voluntarily Terminated,Fully Meets,retiring,false,2006-2012 (Early),2012-01-09,2015-12-15,false
+98,10098,f24f99d8139fabb0,M,Divorced,US Citizen,No,White,MA,017,1981,30-39,37.63,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-06-02,9999-12-31,true
+99,10099,56e6c42fbda1e31a,F,Single,US Citizen,No,White,VT,054,1990,<30,28.86,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-05,9999-12-31,true
+100,10100,83a3b073e2e5896f,F,Separated,US Citizen,No,Black or African American,MA,023,1951,50+,68.01,Voluntarily Terminated,Fully Meets,more money,false,2006-2012 (Early),2011-04-04,2015-11-04,false
+101,10101,6c87b8d19414ce25,F,Separated,US Citizen,Yes,White,MA,024,1981,30-39,37.87,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-01-05,9999-12-31,true
+102,10102,2839b7adcdfe4e84,M,Single,Non-Citizen,No,Black or African American,MA,024,1983,30-39,35.71,Voluntarily Terminated,Fully Meets,medical issues,false,2013-2018 (Recent),2013-02-18,2018-04-15,false
+103,10103,d89846ec03475d35,M,Separated,US Citizen,No,Black or African American,UT,841,1988,30-39,30.17,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-04-30,9999-12-31,true
+104,10104,156cbcfcbc8e2dc5,F,Single,US Citizen,No,White,MA,010,1985,30-39,33.26,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-11-10,9999-12-31,true
+105,10105,2935b9127244c0cf,F,Single,US Citizen,No,White,MA,017,1973,40-49,45.25,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-18,9999-12-31,true
+106,10106,869614e9ec3f7701,F,Divorced,US Citizen,No,Asian,MA,020,1979,30-39,39.6,Voluntarily Terminated,Fully Meets,Another position,false,2013-2018 (Recent),2013-01-07,2014-03-31,false
+107,10107,bd630fc5775a8081,F,Single,US Citizen,No,Black or African American,MA,021,1980,30-39,38.99,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-03-05,9999-12-31,true
+108,10108,0924abab29cda661,M,Married,US Citizen,No,White,MA,020,1972,40-49,47.05,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-09-06,9999-12-31,true
+109,10109,295c00f7fd7cce17,M,Single,US Citizen,No,Two or more races,TN,371,1969,50+,50.05,Voluntarily Terminated,Fully Meets,relocation out of area,false,2006-2012 (Early),2012-03-07,2014-10-31,false
+110,10110,989045fe3490168d,F,Single,US Citizen,No,Asian,MA,021,1987,30-39,31.31,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-11-11,9999-12-31,true
+111,10111,167aa2fe7f80601b,M,Single,US Citizen,Yes,White,MA,019,1985,30-39,33.45,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+112,10112,54656c6d6b54b1c9,F,Single,US Citizen,No,White,MA,024,1984,30-39,35.02,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+113,10113,e01cc00ea8393030,M,Married,US Citizen,No,White,MA,021,1986,30-39,32.85,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-11-10,9999-12-31,true
+114,10114,3155fde560c5d112,F,Single,US Citizen,No,Black or African American,MA,019,1970,40-49,49.05,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2009-07-06,9999-12-31,true
+115,10115,9cc5c7a596fc05bc,M,Single,US Citizen,No,Black or African American,MA,017,1983,30-39,36.07,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-03-31,9999-12-31,true
+116,10116,9219db2f1181a17b,M,Single,US Citizen,Yes,Hispanic,MA,020,1981,30-39,37.55,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-08-16,9999-12-31,true
+117,10117,f79cd08a7ed5373e,M,Married,US Citizen,Yes,White,MA,027,1982,30-39,36.39,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-01-05,9999-12-31,true
+118,10118,36ecec4e0de84c8a,M,Married,US Citizen,No,Black or African American,MA,019,1986,30-39,32.56,Terminated for Cause,Fully Meets,"no-call, no-show",false,2013-2018 (Recent),2015-02-16,2017-02-22,false
+119,10119,0454eacdc4df9117,F,Married,US Citizen,No,Black or African American,MA,023,1973,40-49,45.97,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-06-10,9999-12-31,true
+120,10120,fe167854d7991a5f,M,Separated,US Citizen,No,Black or African American,MA,014,1974,40-49,44.24,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-05-13,9999-12-31,true
+121,10121,9bed8148cf836471,F,Single,US Citizen,Yes,White,FL,331,1990,<30,28.8,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-09-30,9999-12-31,true
+122,10122,a4e223d9a557585b,F,Divorced,US Citizen,No,Black or African American,MA,023,1970,40-49,48.79,Voluntarily Terminated,Fully Meets,hours,false,2006-2012 (Early),2011-11-07,2016-11-15,false
+123,10123,eb8a56190fe83c87,F,Divorced,US Citizen,No,Black or African American,MA,020,1967,50+,51.73,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-02-18,9999-12-31,true
+124,10124,4e4f6c4d8cccca1c,F,Married,US Citizen,No,Black or African American,KY,402,1988,30-39,30.5,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-01-09,9999-12-31,true
+125,10125,434dd3403c2fcb4f,F,Married,US Citizen,No,White,MA,021,1977,40-49,41.94,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-11-28,9999-12-31,true
+126,10126,f7f1256ea4a48808,F,Married,US Citizen,No,White,MA,021,1986,30-39,32.6,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-11-05,9999-12-31,true
+127,10127,af32da6bf86c826d,F,Widowed,US Citizen,No,Asian,MA,024,1978,40-49,40.83,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+128,10128,ed58cbe62ba9de5c,F,Single,US Citizen,No,Black or African American,MA,017,1968,50+,50.75,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2012-04-02,2016-11-11,false
+129,10129,5851329f2bbd65eb,M,Single,US Citizen,No,White,MA,021,1984,30-39,35.15,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-08-13,9999-12-31,true
+130,10130,e83d986761b332c5,F,Married,US Citizen,No,White,MA,020,1977,40-49,41.81,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2010-10-25,2016-05-18,false
+131,10131,492ec74627c3d70a,M,Married,Eligible NonCitizen,No,Black or African American,MA,020,1984,30-39,34.31,Voluntarily Terminated,Fully Meets,career change,false,2006-2012 (Early),2011-02-21,2015-08-15,false
+132,10132,f5f1fbc12ae8175b,F,Single,US Citizen,No,White,MA,018,1987,30-39,31.89,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-07-06,9999-12-31,true
+133,10133,d89b94fc252c6948,F,Married,US Citizen,No,White,MA,021,1988,30-39,30.61,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-01-05,9999-12-31,true
+134,10134,59010ebf0274a491,M,Married,US Citizen,No,White,MA,014,1984,30-39,34.72,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-01-05,9999-12-31,true
+135,10135,52c0a7f605cca574,M,Single,US Citizen,No,White,MA,018,1985,30-39,33.8,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-07-07,9999-12-31,true
+136,10136,18b715686bfaa952,F,Single,US Citizen,No,Black or African American,MA,023,1987,30-39,31.42,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-02-17,9999-12-31,true
+137,10137,bc4bc15d867b5d2e,M,Married,US Citizen,No,White,MA,017,1979,30-39,39.95,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-07-08,9999-12-31,true
+138,10138,c2f2638a566ecf18,F,Married,US Citizen,No,Black or African American,MA,024,1986,30-39,32.87,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2011-01-10,2016-04-01,false
+139,10139,c44a9b149e85e839,F,Single,US Citizen,No,White,MA,017,1991,<30,28.08,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-08-19,9999-12-31,true
+140,10140,f5e0ddceee809eea,M,Married,US Citizen,No,White,ID,837,1954,50+,64.38,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-12,9999-12-31,true
+141,10141,9ab806c86d0b503f,F,Single,US Citizen,No,White,MA,020,1965,50+,53.81,Voluntarily Terminated,Fully Meets,return to school,false,2006-2012 (Early),2011-07-05,2016-09-05,false
+142,10142,1edf50364ba2a76a,F,Widowed,US Citizen,No,Black or African American,OH,430,1971,40-49,47.64,Terminated for Cause,Fully Meets,attendance,false,2013-2018 (Recent),2014-07-07,2015-09-05,false
+143,10143,7f25c3ae670cdf5a,M,Single,Eligible NonCitizen,No,Two or more races,MA,024,1979,30-39,39.46,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-11-07,9999-12-31,true
+144,10144,c76afb7bb51edd3d,M,Divorced,US Citizen,No,White,MA,021,1968,50+,50.38,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-08-01,9999-12-31,true
+145,10145,f4ff626bd592eada,F,Married,US Citizen,No,Black or African American,MA,021,1987,30-39,32.14,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-01-07,9999-12-31,true
+146,10146,2e72f62c25b580a6,F,Married,US Citizen,No,White,MA,021,1953,50+,65.77,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-05-16,2017-07-08,false
+147,10147,e5f2ee20fe433277,M,Single,US Citizen,No,White,MA,027,1986,30-39,32.49,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+148,10148,62bafeeef7e120e7,F,Married,US Citizen,No,White,MA,023,1979,30-39,39.83,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-02-07,2014-01-12,false
+149,10149,b349afcffd0d1c8b,F,Single,US Citizen,Yes,White,MA,027,1973,40-49,45.76,Voluntarily Terminated,Fully Meets,Another position,false,2013-2018 (Recent),2015-01-05,2018-11-10,false
+150,10150,953cdf3b99cd65a0,M,Single,US Citizen,No,White,MA,021,1966,50+,52.27,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-08-15,9999-12-31,true
+151,10151,4614b63898cd76d9,F,Married,US Citizen,No,White,MA,020,1979,30-39,39.9,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-02-16,9999-12-31,true
+152,10152,5a58bd0d4f221bd2,M,Divorced,US Citizen,No,White,MA,024,1984,30-39,34.16,Voluntarily Terminated,Fully Meets,more money,false,2006-2012 (Early),2011-09-26,2018-04-07,false
+153,10153,6ce454d0dcf498be,F,Married,US Citizen,No,Black or African American,MA,018,1987,30-39,31.71,Voluntarily Terminated,Fully Meets,career change,false,2006-2012 (Early),2011-09-26,2013-09-25,false
+154,10154,893e409f8fc27e04,M,Single,US Citizen,No,White,MA,018,1983,30-39,35.52,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-07-08,9999-12-31,true
+155,10155,466487cc91e160ab,F,Single,US Citizen,No,Black or African American,MA,021,1979,30-39,39.65,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-01-09,9999-12-31,true
+156,10156,b39e520a695fe1fd,F,Married,US Citizen,No,Asian,MA,023,1986,30-39,32.31,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-01-05,9999-12-31,true
+157,10157,db6a6c17da441bab,F,Single,US Citizen,No,White,MA,021,1965,50+,54.07,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-11-11,9999-12-31,true
+158,10158,b4cb98f88a1818d0,F,Married,US Citizen,No,Black or African American,MA,017,1978,40-49,40.92,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2009-01-08,9999-12-31,true
+159,10159,843c185fd3169d4b,F,Married,US Citizen,No,Black or African American,MA,021,1990,<30,28.41,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+160,10160,e4d4cfc164e33e33,F,Divorced,US Citizen,No,White,MA,017,1976,40-49,42.43,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2011-02-21,2013-04-01,false
+161,10161,4f587af8e15c4fc0,F,Single,US Citizen,No,Black or African American,OR,977,1965,50+,53.81,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+162,10162,e1714d8077136dff,F,Married,US Citizen,No,White,MA,018,1981,30-39,37.38,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-02-16,9999-12-31,true
+163,10163,b834d6f63386fe6d,F,Married,US Citizen,No,White,MA,021,1983,30-39,35.31,Voluntarily Terminated,Fully Meets,career change,false,2006-2012 (Early),2011-04-04,2013-01-09,false
+164,10164,3f468276abfaaf95,M,Single,US Citizen,No,White,MA,024,1981,30-39,37.26,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2007-11-05,9999-12-31,true
+165,10165,d5c0fb2dc65e6e02,M,Single,US Citizen,Yes,Black or African American,NY,101,1969,50+,50.01,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-03-07,9999-12-31,true
+166,10166,6713a5bab266babc,F,Married,US Citizen,No,White,MA,021,1973,40-49,45.22,Voluntarily Terminated,Fully Meets,more money,false,2006-2012 (Early),2011-09-26,2015-06-04,false
+167,10167,32df454a77299c08,M,Married,US Citizen,No,American Indian or Alaska Native,NH,030,1988,30-39,30.46,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-08-18,9999-12-31,true
+168,10168,5b40c21fd6751756,F,Single,Non-Citizen,No,Black or African American,MA,020,1988,30-39,30.75,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-10-03,9999-12-31,true
+169,10169,dcb6303ea3aea3a3,F,Married,US Citizen,No,Black or African American,MA,021,1988,30-39,30.64,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+170,10170,a43491ecec41548a,F,Married,US Citizen,No,White,MA,021,1970,40-49,48.39,Voluntarily Terminated,Fully Meets,more money,false,2006-2012 (Early),2011-09-26,2014-01-09,false
+171,10171,9ad2e9e0a6bcd851,F,Single,US Citizen,No,White,MA,021,1986,30-39,32.61,Voluntarily Terminated,Fully Meets,medical issues,false,2006-2012 (Early),2011-05-16,2015-10-25,false
+172,10172,7c3867f35153944f,M,Single,US Citizen,No,Asian,MA,018,1981,30-39,37.64,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2017-02-15,9999-12-31,true
+173,10173,afe0ff584acddd8b,M,Married,US Citizen,No,White,MA,021,1987,30-39,31.35,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2017-04-20,9999-12-31,true
+174,10174,a92335204e89e9ae,F,Single,US Citizen,No,White,MA,023,1985,30-39,33.86,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+175,10175,7d84adeb6534d7f4,M,Single,US Citizen,No,Asian,MA,019,1970,40-49,48.97,Voluntarily Terminated,Fully Meets,retiring,false,2013-2018 (Recent),2013-09-30,2014-08-07,false
+176,10176,ce97d5e88046e310,M,Married,US Citizen,No,Asian,MA,018,1980,30-39,39.07,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-01-10,9999-12-31,true
+177,10177,94c8c444722a16d9,F,Married,US Citizen,No,White,MA,017,1990,<30,28.51,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2012-04-02,2013-06-15,false
+178,10178,574bb396c18f356d,M,Married,US Citizen,Yes,White,MA,021,1970,40-49,49.05,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-01-05,9999-12-31,true
+179,10179,7748672ed551e8d7,F,Married,US Citizen,No,White,MA,017,1981,30-39,37.88,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-30,9999-12-31,true
+180,10180,732df69ac9ca0a87,M,Married,US Citizen,No,Asian,MA,015,1983,30-39,36.05,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-06-30,9999-12-31,true
+181,10181,f44e3354aafd0466,M,Married,US Citizen,No,White,MA,018,1977,40-49,41.53,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-04-04,9999-12-31,true
+182,10182,315dc332d40683f1,F,Married,US Citizen,No,Black or African American,MA,021,1985,30-39,33.45,Terminated for Cause,Fully Meets,"no-call, no-show",false,2013-2018 (Recent),2015-02-16,2015-04-15,false
+183,10183,a96c51d9e4c8cfb7,F,Single,US Citizen,No,White,MA,021,1985,30-39,33.9,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-07-05,9999-12-31,true
+184,10184,7fb8d3bbb3304aa6,M,Single,US Citizen,No,White,MA,010,1983,30-39,35.59,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+185,10185,18f796a6ef730afb,M,Married,US Citizen,No,White,MA,024,1983,30-39,35.92,Voluntarily Terminated,Fully Meets,more money,false,2013-2018 (Recent),2013-04-01,2016-05-25,false
+186,10186,cb16d161ff1e36a6,F,Married,US Citizen,No,White,MA,018,1981,30-39,37.93,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2011-07-05,2018-09-26,false
+187,10187,9991da60f1d46a23,F,Divorced,Eligible NonCitizen,No,Asian,MA,017,1984,30-39,34.37,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-05-16,2018-06-04,false
+188,10188,88e26fb316f3042f,F,Married,Eligible NonCitizen,No,Black or African American,VA,218,1964,50+,54.74,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-08-15,2014-08-02,false
+189,10189,06966d0bec88eaf5,F,Married,US Citizen,No,White,MA,021,1955,50+,63.88,Voluntarily Terminated,Fully Meets,military,false,2006-2012 (Early),2011-11-07,2016-05-17,false
+190,10190,63779bbf1c9e4bab,M,Single,US Citizen,No,Black or African American,MA,024,1976,40-49,43.05,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-08-18,9999-12-31,true
+191,10191,368a9b891aa62904,M,Widowed,US Citizen,No,White,MA,019,1972,40-49,46.3,Voluntarily Terminated,Fully Meets,hours,false,2006-2012 (Early),2012-09-24,2017-09-26,false
+192,10192,9563b97343d97c39,M,Single,US Citizen,No,White,MA,018,1976,40-49,43.11,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-09-30,9999-12-31,true
+193,10193,7cf997c01044beb7,M,Married,US Citizen,No,White,MA,018,1986,30-39,32.51,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+194,10194,2e9aee9778af8347,F,Single,US Citizen,No,White,MA,021,1979,30-39,39.77,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-11-10,9999-12-31,true
+195,10195,cc0b17eb9ab3c9c8,F,Married,Non-Citizen,No,White,MA,024,1984,30-39,35.03,Voluntarily Terminated,Fully Meets,relocation out of area,false,2006-2012 (Early),2011-08-15,2012-04-07,false
+196,10196,0b750b2138713ec0,F,Married,US Citizen,No,White,MA,018,1988,30-39,30.44,Voluntarily Terminated,Fully Meets,hours,false,2006-2012 (Early),2011-07-05,2012-09-24,false
+197,10197,19a3f6cefcda4564,M,Single,US Citizen,No,White,MA,020,1983,30-39,35.49,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2017-02-15,9999-12-31,true
+198,10198,c069c62f01272ef3,M,Single,US Citizen,No,White,MA,024,1973,40-49,45.9,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-01-20,9999-12-31,true
+199,10199,3397128d9a98cd4b,M,Single,US Citizen,No,Black or African American,CT,060,1964,50+,54.58,Terminated for Cause,Fully Meets,Learned that he is a gangster,false,2013-2018 (Recent),2014-02-17,2016-02-19,false
+200,10200,95964ea072bdd4bb,M,Single,Eligible NonCitizen,No,Black or African American,TX,782,1970,40-49,48.72,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-05-14,9999-12-31,true
+201,10201,7050efc81b421f00,F,Single,US Citizen,No,White,MA,020,1984,30-39,34.97,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-06-06,9999-12-31,true
+202,10202,b6adaf47cba149e4,M,Married,US Citizen,No,Two or more races,TX,787,1984,30-39,34.66,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-07-06,9999-12-31,true
+203,10203,e778df665646195c,F,Separated,US Citizen,No,Black or African American,MA,020,1969,40-49,49.33,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-11-11,9999-12-31,true
+204,10204,b6fdfec5b072d70e,F,Divorced,US Citizen,No,White,MA,018,1983,30-39,35.58,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-01-10,2012-05-14,false
+205,10205,3b3c46f1365134cf,F,Married,US Citizen,No,Two or more races,AZ,850,1991,<30,27.77,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-07-05,9999-12-31,true
+206,10206,30a14053df2f57ec,F,Single,US Citizen,No,White,MA,021,1984,30-39,34.64,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-07-08,9999-12-31,true
+207,10207,49472973b12aa6b3,F,Single,US Citizen,Yes,White,MA,021,1986,30-39,32.39,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-04-02,9999-12-31,true
+208,10208,4a26a328670479b4,M,Single,US Citizen,No,Black or African American,MA,017,1977,40-49,41.3,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-02-17,9999-12-31,true
+209,10209,bfafc39b4a7444bb,F,Single,Eligible NonCitizen,No,Asian,MA,027,1968,50+,50.54,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-05-14,9999-12-31,true
+210,10210,1f0490c0158e3476,F,Single,US Citizen,No,White,MA,021,1979,40-49,40.04,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-12,9999-12-31,true
+211,10211,6b96dee838353541,F,Married,US Citizen,No,White,MA,017,1973,40-49,45.43,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2010-04-26,9999-12-31,true
+212,10212,946c6dc458a7716f,F,Married,US Citizen,No,White,CT,060,1952,50+,67.11,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-11-10,9999-12-31,true
+213,10213,462068a6ec2c2f9f,M,Married,US Citizen,No,White,MA,014,1992,<30,26.53,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-11-07,9999-12-31,true
+214,10214,bcba6d52fb6a5743,F,Separated,US Citizen,No,White,MA,023,1992,<30,26.81,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-06-05,9999-12-31,true
+215,10215,054d2422ba4be6e1,M,Single,US Citizen,No,Black or African American,MA,021,1989,<30,29.83,Voluntarily Terminated,Fully Meets,return to school,false,2006-2012 (Early),2011-09-26,2014-04-04,false
+216,10216,418584024e6c2ff8,M,Single,US Citizen,No,Asian,MA,015,1980,30-39,38.86,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-07-08,9999-12-31,true
+217,10217,8830639c284cfa7d,F,Married,Eligible NonCitizen,No,Asian,MA,020,1979,30-39,39.97,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-04-02,9999-12-31,true
+218,10218,682a137bd6771c6d,F,Separated,US Citizen,No,American Indian or Alaska Native,MA,018,1983,30-39,35.23,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-09-30,9999-12-31,true
+219,10219,8be0a8c481f71ec5,F,Single,US Citizen,No,White,MA,021,1986,30-39,32.65,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-01-06,9999-12-31,true
+220,10220,ebd1490b0575d3e4,M,Single,US Citizen,No,White,MA,021,1985,30-39,33.48,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-09-05,9999-12-31,true
+221,10221,82957fda6e62916a,F,Married,Non-Citizen,No,Black or African American,MA,018,1975,40-49,43.91,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2009-04-27,2013-04-01,false
+222,10222,370469db74fdf5ad,M,Divorced,US Citizen,No,Black or African American,MA,019,1964,50+,55.15,Voluntarily Terminated,Fully Meets,hours,false,2006-2012 (Early),2012-01-09,2015-11-04,false
+223,10223,ba5652dcd0105fd2,M,Single,US Citizen,No,Black or African American,MA,021,1976,40-49,42.24,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-01-09,9999-12-31,true
+224,10224,bab2902894e4b110,M,Married,US Citizen,No,White,MA,021,1972,40-49,46.66,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-07-05,2012-02-08,false
+225,10225,d2bcdbbf0d59c4c9,M,Single,US Citizen,No,White,MA,021,1961,50+,57.69,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-01-06,9999-12-31,true
+226,10226,d3089b9cfb241a18,F,Divorced,US Citizen,No,Asian,MA,020,1958,50+,60.17,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-08-19,9999-12-31,true
+227,10227,bcaea99af2950225,F,Single,US Citizen,No,Black or African American,MA,020,1972,40-49,46.46,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-11-05,9999-12-31,true
+228,10228,1b0ba1b686266c29,M,Married,US Citizen,Yes,White,MA,021,1989,<30,29.26,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+229,10229,ebacf6107458472c,M,Divorced,US Citizen,No,Black or African American,MA,024,1987,30-39,31.2,Voluntarily Terminated,Fully Meets,hours,false,2013-2018 (Recent),2015-01-05,2015-10-31,false
+230,10230,f27d094336c8f861,F,Divorced,Eligible NonCitizen,No,Black or African American,MA,019,1981,30-39,37.48,Voluntarily Terminated,Fully Meets,return to school,false,2006-2012 (Early),2011-09-26,2011-10-22,false
+231,10231,8ed2e198461e034e,M,Single,US Citizen,No,White,CO,808,1979,30-39,39.26,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-08-19,9999-12-31,true
+232,10232,e6af0cbe13b240b2,F,Single,US Citizen,No,Asian,MA,018,1987,30-39,31.71,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-10-02,9999-12-31,true
+233,10233,5f4cbd1f7d37faa6,M,Married,US Citizen,No,White,MA,020,1986,30-39,32.84,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2010-08-30,9999-12-31,true
+234,10234,b68d7136bd9d52d1,M,Married,US Citizen,No,Black or African American,MA,021,1989,<30,29.66,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2017-04-20,9999-12-31,true
+235,10235,5bae2c54f06ac51a,M,Married,US Citizen,No,White,MA,020,1978,40-49,40.51,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-03-31,9999-12-31,true
+236,10236,1fa871fb0e521eff,F,Divorced,US Citizen,No,White,MA,017,1966,50+,52.94,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-09-30,9999-12-31,true
+237,10237,a82c9b3bb25f89cf,F,Married,US Citizen,No,White,MA,018,1986,30-39,32.76,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-12,9999-12-31,true
+238,10238,d4e8bea67882d8e5,F,Married,US Citizen,No,Black or African American,MA,014,1987,30-39,31.26,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2008-10-27,9999-12-31,true
+239,10239,e147ec9a15cc22ff,F,Married,US Citizen,No,Black or African American,MA,021,1980,30-39,38.8,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2016-10-02,9999-12-31,true
+240,10240,d0e5d5c22b041040,F,Single,US Citizen,No,White,MA,017,1983,30-39,35.51,Voluntarily Terminated,Fully Meets,relocation out of area,false,2006-2012 (Early),2011-06-27,2015-11-15,false
+241,10241,9518deac232de0ba,F,Married,US Citizen,No,Black or African American,MT,591,1989,<30,29.8,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2010-09-27,9999-12-31,true
+242,10242,f40aeb23374c802a,M,Married,US Citizen,Yes,Black or African American,MA,020,1974,40-49,45.02,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2012-04-02,2016-09-19,false
+243,10243,c6d82a7b81aec58e,F,Single,US Citizen,Yes,White,MA,024,1992,<30,26.7,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-11-11,9999-12-31,true
+244,10244,61022fd974e15ced,F,Single,US Citizen,No,White,PA,194,1989,<30,29.3,Voluntarily Terminated,Fully Meets,maternity leave - did not return,false,2006-2012 (Early),2011-11-07,2014-04-24,false
+245,10245,9c923d7cc34c423f,F,Single,US Citizen,Yes,White,MA,020,1986,30-39,32.9,Terminated for Cause,Fully Meets,performance,false,2013-2018 (Recent),2014-07-07,2015-09-12,false
+246,10246,57551d7adba20240,F,Single,US Citizen,No,White,MA,021,1971,40-49,47.35,Terminated for Cause,Fully Meets,"no-call, no-show",false,2013-2018 (Recent),2015-02-16,2015-03-15,false
+247,10247,67b0eb45cf4b2fba,M,Single,US Citizen,No,White,MA,020,1974,40-49,44.75,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-11-10,9999-12-31,true
+248,10248,cf20787d2fefc734,F,Single,US Citizen,No,White,MA,021,1986,30-39,32.72,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-02-20,9999-12-31,true
+249,10249,9192783a6ab0667c,M,Married,US Citizen,No,White,MA,021,1984,30-39,34.81,Voluntarily Terminated,Fully Meets,more money,false,2006-2012 (Early),2012-04-02,2013-04-15,false
+250,10250,4db34e6a7b791706,M,Divorced,US Citizen,No,White,MA,018,1988,30-39,31.14,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-01-05,9999-12-31,true
+251,10251,74c1f0a89252a81a,M,Married,US Citizen,No,Asian,MA,017,1982,30-39,36.49,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-05-14,9999-12-31,true
+252,10252,382153f7f92cac2c,F,Married,US Citizen,Yes,Black or African American,MA,019,1974,40-49,45.13,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-01-10,2017-01-12,false
+253,10253,fe96a6c57e7759c0,M,Single,US Citizen,No,Asian,ME,040,1989,<30,29.63,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-03-05,9999-12-31,true
+254,10254,ff58662f2673e21f,F,Divorced,US Citizen,No,White,MA,024,1984,30-39,34.64,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-04-01,9999-12-31,true
+255,10255,45e07e7ec12c332e,F,Single,US Citizen,No,White,IN,462,1989,<30,29.43,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2015-02-16,9999-12-31,true
+256,10256,4214d60c337dd8e9,F,Married,US Citizen,No,Asian,MA,018,1974,40-49,44.39,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-08-19,9999-12-31,true
+257,10257,98c1b01dc0306e21,F,Single,US Citizen,Yes,Black or African American,MA,021,1983,30-39,35.24,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-05-16,9999-12-31,true
+258,10258,206494daab60e504,M,Single,US Citizen,No,Black or African American,CT,060,1963,50+,55.5,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-09-06,9999-12-31,true
+259,10259,3e0f82eef79e46c9,M,Married,US Citizen,No,White,MA,027,1984,30-39,34.48,Voluntarily Terminated,Fully Meets,performance,false,2013-2018 (Recent),2014-12-01,2016-05-01,false
+260,10260,8bc22ae2585a0f33,M,Single,US Citizen,No,White,MA,021,1974,40-49,44.19,Voluntarily Terminated,Fully Meets,relocation out of area,false,2006-2012 (Early),2009-01-05,2018-07-30,false
+261,10261,dc74078f614e3ec1,M,Single,US Citizen,No,White,MA,024,1977,40-49,41.47,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-07-08,9999-12-31,true
+262,10262,c767f1b895f72505,F,Divorced,US Citizen,No,White,MA,024,1970,40-49,48.44,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2012-09-24,2013-06-18,false
+263,10263,de408919cd4f33c6,F,Married,US Citizen,No,Black or African American,MA,018,1978,40-49,40.44,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-07-07,9999-12-31,true
+264,10264,5fbb70e997320551,F,Single,US Citizen,Yes,Black or African American,MA,021,1969,40-49,49.41,Voluntarily Terminated,Fully Meets,relocation out of area,false,2006-2012 (Early),2012-01-09,2015-06-27,false
+265,10265,f64b50ce6822df8f,M,Single,US Citizen,No,Two or more races,MA,018,1983,30-39,35.61,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2012-02-20,9999-12-31,true
+266,10266,bd8d422b8c5ad108,M,Married,US Citizen,No,Asian,MA,023,1985,30-39,33.96,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-02-17,9999-12-31,true
+267,10267,e663ac23d25ef680,F,Single,US Citizen,No,White,MA,022,1967,50+,52.12,Voluntarily Terminated,Fully Meets,career change,false,2006-2012 (Early),2011-01-10,2014-04-04,false
+268,10268,431d189447eeea84,M,Widowed,US Citizen,No,White,MA,024,1975,40-49,43.45,Voluntarily Terminated,Fully Meets,military,false,2006-2012 (Early),2007-06-25,2010-08-30,false
+269,10269,417b5a059038260a,M,Married,US Citizen,No,White,MA,021,1978,40-49,40.26,Voluntarily Terminated,Fully Meets,career change,false,2006-2012 (Early),2010-08-30,2011-09-26,false
+270,10270,020d1879606b53a5,F,Single,US Citizen,No,White,MA,017,1985,30-39,33.96,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2011-01-10,2014-07-02,false
+271,10271,1761ff280b0d5758,F,Widowed,US Citizen,No,Asian,MA,017,1978,40-49,40.53,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+272,10272,f11f8493ddd64b7f,F,Married,US Citizen,No,White,RI,029,1966,50+,52.95,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-05,9999-12-31,true
+273,10273,cb390f8da3764f24,F,Single,US Citizen,No,White,CT,060,1968,50+,50.65,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2010-05-01,9999-12-31,true
+274,10274,7811e1a31b9661df,F,Married,US Citizen,No,Black or African American,MA,024,1955,50+,63.29,Voluntarily Terminated,Fully Meets,Another position,false,2006-2012 (Early),2011-09-26,2012-01-02,false
+275,10275,fe391acad837f044,F,Married,US Citizen,No,White,MA,017,1981,30-39,37.49,Voluntarily Terminated,Fully Meets,unhappy,false,2006-2012 (Early),2011-05-16,2013-01-07,false
+276,10276,0527822083a5cefb,M,Single,US Citizen,No,White,MA,021,1982,30-39,36.29,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-12,9999-12-31,true
+277,10277,67d4431d3df57fa1,M,Single,US Citizen,No,Asian,MA,024,1979,30-39,39.9,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-07-08,9999-12-31,true
+278,10278,b18233f211290814,F,Divorced,US Citizen,No,Two or more races,MA,020,1982,30-39,36.51,Active,Fully Meets,N/A-StillEmployed,true,2006-2012 (Early),2011-01-10,9999-12-31,true
+279,10279,3510f97142a2daa3,F,Married,US Citizen,No,White,MA,024,1974,40-49,44.31,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2013-11-11,9999-12-31,true
+280,10280,e612f1e10ff7d90e,M,Single,US Citizen,No,White,MA,021,1983,30-39,35.49,Terminated for Cause,Needs Improvement,attendance,false,2006-2012 (Early),2012-04-02,2018-09-27,false
+281,10281,98329ff824b9010d,M,Single,US Citizen,No,Black or African American,MA,017,1979,30-39,39.26,Active,Needs Improvement,N/A-StillEmployed,true,2013-2018 (Recent),2014-02-17,9999-12-31,true
+282,10282,3a608b1c40ffcb3d,M,Divorced,US Citizen,No,White,MA,018,1975,40-49,43.2,Active,Needs Improvement,N/A-StillEmployed,true,2006-2012 (Early),2010-07-20,9999-12-31,true
+283,10283,2d9275fc5cfe33fd,M,Married,US Citizen,No,Black or African American,MA,020,1974,40-49,44.56,Voluntarily Terminated,Needs Improvement,military,false,2006-2012 (Early),2012-04-02,2015-06-25,false
+284,10284,1f53d671d93732d9,F,Married,US Citizen,No,Black or African American,MA,023,1978,40-49,40.24,Active,Needs Improvement,N/A-StillEmployed,true,2013-2018 (Recent),2013-01-07,9999-12-31,true
+285,10285,ae08ea2096805f58,F,Married,US Citizen,No,White,MA,014,1985,30-39,34.14,Terminated for Cause,Needs Improvement,attendance,false,2006-2012 (Early),2011-01-10,2016-05-17,false
+286,10286,18d2c1d454d56855,M,Single,US Citizen,No,Black or African American,MA,024,1988,30-39,30.95,Voluntarily Terminated,Needs Improvement,career change,false,2006-2012 (Early),2011-01-10,2017-12-28,false
+287,10287,fddd4f177fc71007,F,Single,US Citizen,No,White,MA,020,1983,30-39,35.79,Active,Needs Improvement,N/A-StillEmployed,true,2013-2018 (Recent),2014-02-17,9999-12-31,true
+288,10288,b96c8adb76cfaace,M,Married,Eligible NonCitizen,Yes,Black or African American,MA,021,1986,30-39,32.4,Active,Needs Improvement,N/A-StillEmployed,true,2006-2012 (Early),2012-02-15,9999-12-31,true
+289,10289,6376a847f9f946ef,M,Married,US Citizen,No,Asian,MA,021,1976,40-49,42.29,Voluntarily Terminated,Needs Improvement,unhappy,false,2006-2012 (Early),2011-02-21,2012-09-24,false
+290,10290,39fcf4b0cd47d829,F,Married,US Citizen,No,Black or African American,MA,017,1987,30-39,31.79,Terminated for Cause,Needs Improvement,attendance,false,2006-2012 (Early),2011-05-02,2013-06-05,false
+291,10291,74a4b320df3c5464,M,Divorced,US Citizen,No,Black or African American,MA,018,1984,30-39,34.54,Active,Needs Improvement,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-18,9999-12-31,true
+292,10292,f17ee75c4c48cde7,M,Single,US Citizen,No,Black or African American,MA,018,1979,30-39,39.55,Terminated for Cause,Needs Improvement,performance,false,2006-2012 (Early),2011-07-11,2016-09-23,false
+293,10293,755cff847d19a8ec,F,Single,US Citizen,No,White,MA,018,1980,30-39,38.57,Voluntarily Terminated,Needs Improvement,career change,false,2006-2012 (Early),2012-08-13,2015-09-01,false
+294,10294,7a8e847ac5aa0824,F,Single,US Citizen,No,White,MA,021,1990,<30,28.44,Active,Needs Improvement,N/A-StillEmployed,true,2006-2012 (Early),2011-04-04,9999-12-31,true
+295,10295,10e65681c87da444,F,Single,US Citizen,No,Black or African American,MA,018,1968,50+,50.73,Active,Needs Improvement,N/A-StillEmployed,true,2013-2018 (Recent),2016-07-04,9999-12-31,true
+296,10296,641b5104763a6754,F,Single,US Citizen,No,White,MA,024,1989,<30,29.82,Terminated for Cause,Needs Improvement,"no-call, no-show",false,2013-2018 (Recent),2014-02-17,2018-02-25,false
+297,10297,fc6e1cfd48fbbb38,F,Married,US Citizen,No,Asian,MA,024,1989,<30,29.62,Voluntarily Terminated,Needs Improvement,unhappy,false,2006-2012 (Early),2011-07-05,2015-09-15,false
+298,10298,024e314009872e1f,M,Single,US Citizen,No,White,MA,024,1985,30-39,33.67,Voluntarily Terminated,PIP,unhappy,false,2006-2012 (Early),2011-08-15,2014-09-04,false
+299,10299,230523007067d779,F,Separated,US Citizen,No,White,MA,021,1989,<30,29.51,Active,PIP,N/A-StillEmployed,true,2013-2018 (Recent),2014-07-07,9999-12-31,true
+300,10300,8e748f1352dd2218,M,Married,US Citizen,No,Black or African American,MA,021,1964,50+,54.38,Voluntarily Terminated,PIP,career change,false,2006-2012 (Early),2010-04-26,2011-05-30,false
+301,10301,fa8048c8dffa74b6,F,Single,US Citizen,No,Asian,MA,024,1982,30-39,36.82,Voluntarily Terminated,PIP,Another position,false,2006-2012 (Early),2008-09-02,2015-09-29,false
+302,10302,c8f182cb9f807717,F,Married,US Citizen,No,White,MA,020,1968,50+,50.61,Active,PIP,N/A-StillEmployed,true,2006-2012 (Early),2012-02-20,9999-12-31,true
+303,10303,d12c7b5a51bb84d8,F,Single,US Citizen,No,Two or more races,MA,021,1980,30-39,38.41,Terminated for Cause,PIP,performance,false,2013-2018 (Recent),2014-03-31,2018-05-01,false
+304,10304,81e29b1aa8b675b7,F,Single,US Citizen,Yes,White,WA,980,1987,30-39,31.79,Active,PIP,N/A-StillEmployed,true,2006-2012 (Early),2012-02-20,9999-12-31,true
+305,10305,23f129d981a31154,M,Married,US Citizen,No,White,MA,023,1975,40-49,43.65,Terminated for Cause,PIP,Fatal attraction,false,2013-2018 (Recent),2014-09-29,2018-08-19,false
+306,10306,b5249e1583cd4bb3,M,Single,US Citizen,No,Two or more races,AL,360,1975,40-49,43.32,Active,PIP,N/A-StillEmployed,true,2013-2018 (Recent),2014-09-29,9999-12-31,true
+307,10307,6fcc062ff5152e8c,M,Married,US Citizen,No,White,NV,891,1974,40-49,44.81,Active,PIP,N/A-StillEmployed,true,2013-2018 (Recent),2014-05-12,9999-12-31,true
+308,10308,ecbc6e16a55ed2ca,M,Married,US Citizen,No,White,MA,021,1989,<30,29.36,Active,PIP,N/A-StillEmployed,true,2013-2018 (Recent),2015-05-11,9999-12-31,true
+309,10309,2e8d28ac03c16cdb,M,Single,US Citizen,No,White,MA,021,1987,30-39,31.7,Active,PIP,N/A-StillEmployed,true,2013-2018 (Recent),2015-03-30,9999-12-31,true
+310,10310,13d6c4cfe9b2fee5,M,Married,US Citizen,No,White,MA,020,1967,50+,51.86,Active,PIP,N/A-StillEmployed,true,2013-2018 (Recent),2014-07-07,9999-12-31,true
+311,10311,5565a42419db0366,M,Married,US Citizen,No,White,MA,021,1988,30-39,30.87,Active,Fully Meets,N/A-StillEmployed,true,2013-2018 (Recent),2018-07-09,9999-12-31,true
