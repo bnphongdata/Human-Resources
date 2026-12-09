@@ -3,10 +3,10 @@
   "name": "hdr01",
   "position": {
     "x": 16,
-    "y": 16,
+    "y": 12,
     "z": 100,
-    "width": 616,
-    "height": 64,
+    "width": 608,
+    "height": 56,
     "tabOrder": 100
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Khối Sản Xuất & 2 Kênh Tuyển Dụng Chiếm 80% Rủi Ro Nghỉ Việc",
+                    "value": "BÁO CÁO PHÂN TÍCH NHÂN SỰ & RỦI RO NGHỈ VIỆC",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "14pt",
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "BLUF: 33.4% nghỉ việc (104/311) = $6.83M quỹ lương | Chốt 28/02/2019 | Bùi Nhất Phong",
+                    "value": "Khối Sản Xuất & 2 Kênh Tuyển Dụng Chiếm 80% Ca Nghỉ  |  Dữ liệu chốt 28/02/2019",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#CBD5E1"
+                      "fontSize": "8.5pt",
+                      "color": "#BFDBFE"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -84,7 +84,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -93,7 +93,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "14D"
                 }
               }
             }
@@ -115,7 +115,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -124,7 +124,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "84D"
                 }
               }
             },
@@ -138,7 +138,7 @@
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "2D"
                 }
               }
             },
@@ -158,28 +158,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             }

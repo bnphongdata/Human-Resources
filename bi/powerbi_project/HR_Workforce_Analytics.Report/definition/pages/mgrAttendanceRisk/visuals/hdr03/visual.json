@@ -3,10 +3,10 @@
   "name": "hdr03",
   "position": {
     "x": 16,
-    "y": 16,
+    "y": 12,
     "z": 100,
-    "width": 616,
-    "height": 64,
+    "width": 608,
+    "height": 56,
     "tabOrder": 100
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "3 Quản Lý Sản Xuất Vượt Ngưỡng Phễu 95%; Gắn Kết Ẩn Rủi Ro",
+                    "value": "QUẢN LÝ, GẮN KẾT & RỦI RO CHUYÊN CẦN",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "14pt",
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Lưu ý thống kê: Mọi đội nhóm quản lý đều có n < 30 — luôn đối chiếu Cảnh Báo Cỡ Mẫu",
+                    "value": "3 Quản Lý Sản Xuất Vượt Ngưỡng Phễu 95%  |  Mọi đội nhóm n < 30 (luôn check Cảnh Báo)",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#CBD5E1"
+                      "fontSize": "8.5pt",
+                      "color": "#BFDBFE"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -84,7 +84,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -93,7 +93,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "14D"
                 }
               }
             }
@@ -115,7 +115,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -124,7 +124,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "84D"
                 }
               }
             },
@@ -138,7 +138,7 @@
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "2D"
                 }
               }
             },
@@ -158,28 +158,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "tblPayEquity",
   "position": {
-    "x": 648,
-    "y": 464,
-    "z": 1200,
-    "width": 616,
-    "height": 240,
-    "tabOrder": 1200
+    "x": 856,
+    "y": 412,
+    "z": 1000,
+    "width": 408,
+    "height": 224,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,7 @@
               },
               "queryRef": "dim_position.role_family",
               "nativeQueryRef": "role_family",
-              "displayName": "Nhóm Vai Trò"
+              "displayName": "Vai Trò"
             },
             {
               "field": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "dim_employee.sex",
               "nativeQueryRef": "sex",
-              "displayName": "Giới Tính"
+              "displayName": "Giới"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "fact_employee_snapshot.Total Historical Headcount",
               "nativeQueryRef": "Total Historical Headcount",
-              "displayName": "Nhân Sự"
+              "displayName": "NS"
             },
             {
               "field": {
@@ -74,21 +74,6 @@
               "queryRef": "fact_employee_snapshot.Median Base Salary (USD)",
               "nativeQueryRef": "Median Base Salary (USD)",
               "displayName": "Trung Vị Lương"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_employee_snapshot"
-                    }
-                  },
-                  "Property": "Active Annual Payroll (USD)"
-                }
-              },
-              "queryRef": "fact_employee_snapshot.Active Annual Payroll (USD)",
-              "nativeQueryRef": "Active Annual Payroll (USD)",
-              "displayName": "Quỹ Lương Đang Làm"
             }
           ]
         }
@@ -108,14 +93,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bảng Kiểm Toán Lương Theo Nhóm Vai Trò & Giới Tính'"
+                  "Value": "'KIỂM TOÁN CÔNG BẰNG LƯƠNG'"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
+                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -124,7 +109,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -133,7 +118,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -141,6 +126,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },
@@ -193,7 +185,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#D6E2F0'"
                     }
                   }
                 }
@@ -202,7 +194,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -231,7 +223,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -274,14 +266,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
@@ -295,7 +287,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -317,7 +309,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#EEF3F9'"
                     }
                   }
                 }
@@ -346,7 +338,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Đối soát công bằng thu nhập trên nhân sự hiện tại và lịch sử'"
+                  "Value": "'Đối soát Nữ (n=176) vs Nam (n=135) theo vai trò'"
                 }
               }
             },
@@ -371,7 +363,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },

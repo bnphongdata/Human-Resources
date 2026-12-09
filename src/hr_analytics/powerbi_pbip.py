@@ -1,8 +1,8 @@
-"""Power BI Project (.pbip) generator — Vietnamese Executive UI (dashboard-design-mastery).
+"""Power BI Project (.pbip) generator — Bento Grid Vietnamese Executive UI.
 
-Applies: 60-30-10 color theory, Okabe-Ito colorblind-safe palette, 12-col / 8px grid,
-subtle card elevation (dropShadow + divider + padding + 10px radius), BANs with context
-subtitles, Action Titles, Vietnamese display names, and Microsoft PBIR schema validation.
+Applies the Bento Grid layout architecture (Navy-Ice 60-30-10 surfaces, circular Navy
+icon badges on KPI cards, 4-tile Hero BANs, 3-column analytical Bento grid, 5-pill
+bottom summary strip, Vietnamese labels, ClearAllSlicers button, and PBIR validation).
 
 Author: Bùi Nhất Phong (bnphongdata)
 """
@@ -10,9 +10,12 @@ Author: Bùi Nhất Phong (bnphongdata)
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import duckdb
+import matplotlib.patches as patches
+import matplotlib.pyplot as plt
 
 from hr_analytics.config import BI_DIR, DUCKDB_PATH
 
@@ -20,6 +23,7 @@ PBIP_DIR = BI_DIR / "powerbi_project"
 DATA_CSV_DIR = PBIP_DIR / "data"
 SEMANTIC_MODEL_DIR = PBIP_DIR / "HR_Workforce_Analytics.SemanticModel"
 REPORT_DIR = PBIP_DIR / "HR_Workforce_Analytics.Report"
+RESOURCES_DIR = REPORT_DIR / "StaticResources" / "RegisteredResources"
 
 GOLD_TABLES = [
     "dim_date",
@@ -30,6 +34,8 @@ GOLD_TABLES = [
     "dim_employee",
     "fact_employee_snapshot",
 ]
+
+NAVY_HEX = "#0A2E5C"
 
 
 def export_gold_csvs() -> dict[str, list[tuple[str, str]]]:
@@ -44,6 +50,88 @@ def export_gold_csvs() -> dict[str, list[tuple[str, str]]]:
         schemas[tbl] = cols
     con.close()
     return schemas
+
+
+def generate_bento_icons() -> list[str]:
+    """Render crisp circular Navy PNG icons for Bento KPI cards into RegisteredResources."""
+    RESOURCES_DIR.mkdir(parents=True, exist_ok=True)
+    created: list[str] = []
+
+    def _init_icon():
+        fig, ax = plt.subplots(figsize=(1.28, 1.28), dpi=100)
+        fig.patch.set_alpha(0.0)
+        ax.set_facecolor("none")
+        ax.set_xlim(0, 100)
+        ax.set_ylim(0, 100)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.add_patch(patches.Circle((50, 50), 46, facecolor=NAVY_HEX, edgecolor="none"))
+        return fig, ax
+
+    def _save_icon(fig, filename: str) -> None:
+        out = RESOURCES_DIR / filename
+        fig.savefig(out, transparent=True, bbox_inches="tight", pad_inches=0, dpi=100)
+        plt.close(fig)
+        created.append(filename)
+
+    # 1. icon_users.png (Headcount / People)
+    fig, ax = _init_icon()
+    ax.add_patch(patches.Circle((50, 62), 11, facecolor="white"))
+    ax.add_patch(patches.Wedge((50, 32), 20, 0, 180, facecolor="white"))
+    ax.add_patch(patches.Circle((29, 55), 7.5, facecolor="white", alpha=0.85))
+    ax.add_patch(patches.Wedge((29, 32), 13, 0, 180, facecolor="white", alpha=0.85))
+    ax.add_patch(patches.Circle((71, 55), 7.5, facecolor="white", alpha=0.85))
+    ax.add_patch(patches.Wedge((71, 32), 13, 0, 180, facecolor="white", alpha=0.85))
+    _save_icon(fig, "icon_users.png")
+
+    # 2. icon_bars.png (Analytics / Salary)
+    fig, ax = _init_icon()
+    ax.add_patch(patches.Rectangle((27, 28), 10, 22, facecolor="white"))
+    ax.add_patch(patches.Rectangle((45, 28), 10, 34, facecolor="white"))
+    ax.add_patch(patches.Rectangle((63, 28), 10, 44, facecolor="white"))
+    _save_icon(fig, "icon_bars.png")
+
+    # 3. icon_dollar.png (Payroll / Cost)
+    fig, ax = _init_icon()
+    ax.text(50, 49, "$", color="white", fontsize=44, fontweight="bold", ha="center", va="center")
+    _save_icon(fig, "icon_dollar.png")
+
+    # 4. icon_alert.png (Attrition / Risk)
+    fig, ax = _init_icon()
+    tri = patches.Polygon([[50, 74], [26, 30], [74, 30]], closed=True, facecolor="none", edgecolor="white", linewidth=4.5, joinstyle="round")
+    ax.add_patch(tri)
+    ax.plot([50, 50], [45, 60], color="white", linewidth=4.2, solid_capstyle="round")
+    ax.add_patch(patches.Circle((50, 37), 2.8, facecolor="white"))
+    _save_icon(fig, "icon_alert.png")
+
+    # 5. icon_trend.png (Growth / Retention)
+    fig, ax = _init_icon()
+    ax.plot([26, 42, 54, 72], [35, 50, 42, 64], color="white", linewidth=4.5, solid_capstyle="round", solid_joinstyle="round")
+    ax.add_patch(patches.Polygon([[74, 67], [63, 66], [72, 56]], closed=True, facecolor="white"))
+    ax.plot([24, 74], [29, 29], color="white", linewidth=2.5, alpha=0.8)
+    _save_icon(fig, "icon_trend.png")
+
+    # 6. icon_shield.png (Pay Equity / Check)
+    fig, ax = _init_icon()
+    shield = patches.Polygon([[50, 75], [71, 67], [68, 42], [50, 25], [32, 42], [29, 67]], closed=True, facecolor="none", edgecolor="white", linewidth=4, joinstyle="round")
+    ax.add_patch(shield)
+    ax.plot([40, 48, 61], [50, 42, 58], color="white", linewidth=4.2, solid_capstyle="round", solid_joinstyle="round")
+    _save_icon(fig, "icon_shield.png")
+
+    # 7. icon_clock.png (Attendance / Late)
+    fig, ax = _init_icon()
+    ax.add_patch(patches.Circle((50, 50), 23, facecolor="none", edgecolor="white", linewidth=4.2))
+    ax.plot([50, 50, 62], [64, 50, 44], color="white", linewidth=4.0, solid_capstyle="round", solid_joinstyle="round")
+    _save_icon(fig, "icon_clock.png")
+
+    # 8. icon_target.png (Performance / Engagement)
+    fig, ax = _init_icon()
+    ax.add_patch(patches.Circle((50, 50), 23, facecolor="none", edgecolor="white", linewidth=3.5))
+    ax.add_patch(patches.Circle((50, 50), 13, facecolor="none", edgecolor="white", linewidth=3.5))
+    ax.add_patch(patches.Circle((50, 50), 5, facecolor="white"))
+    _save_icon(fig, "icon_target.png")
+
+    return created
 
 
 def _col_field(entity: str, prop: str) -> dict:
@@ -68,23 +156,26 @@ def _lit(val: str) -> dict:
     return {"expr": {"Literal": {"Value": val}}}
 
 
-def _card_chrome(
+def _bento_chrome(
     title: str,
     subtitle: str | None = None,
-    accent_border: str = "#E2E8F0",
+    border_color: str = "#D6E2F0",
     show_divider: bool = True,
+    pad_left: float = 12.0,
+    title_align: str = "left",
 ) -> dict:
-    """Enforce 30% container structure: crisp white card, 10px radius, subtle shadow & padding."""
+    """Bento Grid Card container: crisp white tile, 12px radius, soft Navy elevation."""
     objs: dict = {
         "title": [
             {
                 "properties": {
                     "show": _lit("true"),
                     "text": _lit(f"'{title}'"),
-                    "fontFamily": _lit("'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"),
-                    "fontColor": {"solid": {"color": _lit("'#0F172A'")}},
-                    "fontSize": _lit("10.5D"),
+                    "fontFamily": _lit("'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"),
+                    "fontColor": {"solid": {"color": _lit("'#0A2E5C'")}},
+                    "fontSize": _lit("10D"),
                     "bold": _lit("true"),
+                    "alignment": _lit(f"'{title_align}'"),
                     "titleWrap": _lit("true"),
                 }
             }
@@ -101,8 +192,8 @@ def _card_chrome(
             {
                 "properties": {
                     "show": _lit("true"),
-                    "color": {"solid": {"color": _lit(f"'{accent_border}'")}},
-                    "radius": _lit("10D"),
+                    "color": {"solid": {"color": _lit(f"'{border_color}'")}},
+                    "radius": _lit("12D"),
                     "width": _lit("1D"),
                 }
             }
@@ -111,7 +202,7 @@ def _card_chrome(
             {
                 "properties": {
                     "show": _lit("true"),
-                    "color": {"solid": {"color": _lit("'#0F172A'")}},
+                    "color": {"solid": {"color": _lit("'#0A2E5C'")}},
                     "transparency": _lit("92D"),
                     "shadowBlur": _lit("8D"),
                     "shadowDistance": _lit("2D"),
@@ -122,10 +213,10 @@ def _card_chrome(
         "padding": [
             {
                 "properties": {
-                    "top": _lit("8D"),
-                    "bottom": _lit("8D"),
-                    "left": _lit("12D"),
-                    "right": _lit("12D"),
+                    "top": _lit("6D"),
+                    "bottom": _lit("6D"),
+                    "left": _lit(f"{int(pad_left)}D"),
+                    "right": _lit("10D"),
                 }
             }
         ],
@@ -135,7 +226,7 @@ def _card_chrome(
             {
                 "properties": {
                     "show": _lit("true"),
-                    "color": {"solid": {"color": _lit("'#F1F5F9'")}},
+                    "color": {"solid": {"color": _lit("'#EEF3F9'")}},
                     "width": _lit("1D"),
                 }
             }
@@ -148,7 +239,8 @@ def _card_chrome(
                     "text": _lit(f"'{subtitle}'"),
                     "fontFamily": _lit("'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"),
                     "fontColor": {"solid": {"color": _lit("'#64748B'")}},
-                    "fontSize": _lit("8.5D"),
+                    "fontSize": _lit("8D"),
+                    "alignment": _lit(f"'{title_align}'"),
                     "titleWrap": _lit("true"),
                 }
             }
@@ -156,7 +248,47 @@ def _card_chrome(
     return objs
 
 
-def _make_ban_card(
+def _make_icon_visual(
+    name: str,
+    x: float,
+    y: float,
+    size: float,
+    z: int,
+    icon_filename: str,
+) -> dict:
+    """Embed a crisp circular Navy icon PNG inside a Bento KPI tile."""
+    return {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+        "name": name,
+        "position": {"x": x, "y": y, "z": z, "width": size, "height": size, "tabOrder": z},
+        "visual": {
+            "visualType": "image",
+            "objects": {
+                "general": [
+                    {
+                        "properties": {
+                            "imageUrl": {
+                                "expr": {
+                                    "ResourcePackageItem": {
+                                        "PackageName": "RegisteredResources",
+                                        "PackageType": 1,
+                                        "ItemName": icon_filename,
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "visualContainerObjects": {
+                "background": [{"properties": {"show": _lit("false")}}],
+                "border": [{"properties": {"show": _lit("false")}}],
+            },
+        },
+    }
+
+
+def _make_bento_kpi(
     name: str,
     x: float,
     y: float,
@@ -168,11 +300,15 @@ def _make_ban_card(
     display_name: str,
     title: str,
     context_subtitle: str,
-    value_color: str = "#0F172A",
-    accent_border: str = "#E2E8F0",
-) -> dict:
-    """BAN (Big Attention-Getting Number) card always paired with Vietnamese context subtitle."""
-    return {
+    icon_filename: str,
+    value_color: str = "#0A2E5C",
+    border_color: str = "#D6E2F0",
+    font_size: int = 21,
+    icon_size: int = 44,
+) -> list[dict]:
+    """Return [card_visual, icon_image_visual] forming one Bento KPI Tile."""
+    pad_l = icon_size + 20
+    card = {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
         "name": name,
         "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z},
@@ -197,7 +333,7 @@ def _make_ban_card(
                     {
                         "properties": {
                             "color": {"solid": {"color": _lit(f"'{value_color}'")}},
-                            "fontSize": _lit("23D"),
+                            "fontSize": _lit(f"{font_size}D"),
                             "bold": _lit("true"),
                             "fontFamily": _lit("'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"),
                         }
@@ -205,11 +341,19 @@ def _make_ban_card(
                 ],
                 "categoryLabels": [{"properties": {"show": _lit("false")}}],
             },
-            "visualContainerObjects": _card_chrome(
-                title, context_subtitle, accent_border, show_divider=False
+            "visualContainerObjects": _bento_chrome(
+                title,
+                context_subtitle,
+                border_color=border_color,
+                show_divider=False,
+                pad_left=pad_l,
+                title_align="left",
             ),
         },
     }
+    icon_y = y + (h - icon_size) / 2.0
+    icon = _make_icon_visual(f"{name}Ico", x + 12, icon_y, icon_size, z + 5, icon_filename)
+    return [card, icon]
 
 
 def _make_slicer(
@@ -249,8 +393,8 @@ def _make_slicer(
                 "data": [{"properties": {"mode": _lit("'Dropdown'")}}],
                 "header": [{"properties": {"show": _lit("false")}}],
             },
-            "visualContainerObjects": _card_chrome(
-                title, accent_border="#CBD5E1", show_divider=False
+            "visualContainerObjects": _bento_chrome(
+                title, border_color="#CBD5E1", show_divider=False, pad_left=8
             ),
         },
     }
@@ -264,7 +408,7 @@ def _make_clear_slicers_btn(
     h: float,
     z: int,
 ) -> dict:
-    """Native Power BI ClearAllSlicers action button in PBIR 2.0.0 schema."""
+    """Native Power BI ClearAllSlicers Bento action pill."""
     return {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
         "name": name,
@@ -284,9 +428,9 @@ def _make_clear_slicers_btn(
                     {
                         "properties": {
                             "show": _lit("true"),
-                            "text": _lit("'Xóa Bộ Lọc'"),
+                            "text": _lit("'Xóa Lọc'"),
                             "fontColor": {"solid": {"color": _lit("'#D55E00'")}},
-                            "fontSize": _lit("10D"),
+                            "fontSize": _lit("9.5D"),
                             "bold": _lit("true"),
                             "fontFamily": _lit("'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"),
                         }
@@ -305,7 +449,7 @@ def _make_clear_slicers_btn(
                         "properties": {
                             "show": _lit("true"),
                             "lineColor": {"solid": {"color": _lit("'#FDBA74'")}},
-                            "roundEdge": _lit("10D"),
+                            "roundEdge": _lit("12D"),
                             "weight": _lit("1D"),
                         }
                     }
@@ -416,7 +560,63 @@ def _make_cartesian(
                 },
             },
             "objects": objects,
-            "visualContainerObjects": _card_chrome(title, subtitle),
+            "visualContainerObjects": _bento_chrome(title, subtitle),
+        },
+    }
+
+
+def _make_donut(
+    name: str,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    z: int,
+    cat_entity: str,
+    cat_col: str,
+    cat_display: str,
+    y_entity: str,
+    y_measure: str,
+    y_display: str,
+    title: str,
+    subtitle: str,
+) -> dict:
+    return {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+        "name": name,
+        "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z},
+        "visual": {
+            "visualType": "donutChart",
+            "query": {
+                "queryState": {
+                    "Category": {
+                        "projections": [
+                            {
+                                "field": _col_field(cat_entity, cat_col),
+                                "queryRef": f"{cat_entity}.{cat_col}",
+                                "nativeQueryRef": cat_col,
+                                "displayName": cat_display,
+                                "active": True,
+                            }
+                        ]
+                    },
+                    "Y": {
+                        "projections": [
+                            {
+                                "field": _msr_field(y_entity, y_measure),
+                                "queryRef": f"{y_entity}.{y_measure}",
+                                "nativeQueryRef": y_measure,
+                                "displayName": y_display,
+                            }
+                        ]
+                    },
+                }
+            },
+            "objects": {
+                "labels": [{"properties": {"show": _lit("true")}}],
+                "legend": [{"properties": {"show": _lit("true"), "position": _lit("'RightCenter'")}}],
+            },
+            "visualContainerObjects": _bento_chrome(title, subtitle),
         },
     }
 
@@ -451,12 +651,12 @@ def _make_table(
             "query": {
                 "queryState": {"Values": {"projections": projections}},
             },
-            "visualContainerObjects": _card_chrome(title, subtitle),
+            "visualContainerObjects": _bento_chrome(title, subtitle),
         },
     }
 
 
-def _make_textbox(
+def _make_header_banner(
     name: str,
     x: float,
     y: float,
@@ -494,8 +694,8 @@ def _make_textbox(
                                         {
                                             "value": subtitle,
                                             "textStyle": {
-                                                "fontSize": "9pt",
-                                                "color": "#CBD5E1",
+                                                "fontSize": "8.5pt",
+                                                "color": "#BFDBFE",
                                             },
                                         }
                                     ]
@@ -510,7 +710,7 @@ def _make_textbox(
                     {
                         "properties": {
                             "show": _lit("true"),
-                            "color": {"solid": {"color": _lit("'#1B365D'")}},
+                            "color": {"solid": {"color": _lit(f"'{NAVY_HEX}'")}},
                         }
                     }
                 ],
@@ -518,8 +718,8 @@ def _make_textbox(
                     {
                         "properties": {
                             "show": _lit("true"),
-                            "color": {"solid": {"color": _lit("'#1B365D'")}},
-                            "radius": _lit("10D"),
+                            "color": {"solid": {"color": _lit(f"'{NAVY_HEX}'")}},
+                            "radius": _lit("14D"),
                         }
                     }
                 ],
@@ -527,10 +727,10 @@ def _make_textbox(
                     {
                         "properties": {
                             "show": _lit("true"),
-                            "color": {"solid": {"color": _lit("'#0F172A'")}},
-                            "transparency": _lit("86D"),
+                            "color": {"solid": {"color": _lit(f"'{NAVY_HEX}'")}},
+                            "transparency": _lit("84D"),
                             "shadowBlur": _lit("10D"),
-                            "shadowDistance": _lit("3D"),
+                            "shadowDistance": _lit("2D"),
                             "angle": _lit("90D"),
                         }
                     }
@@ -538,13 +738,47 @@ def _make_textbox(
                 "padding": [
                     {
                         "properties": {
-                            "top": _lit("8D"),
-                            "bottom": _lit("8D"),
-                            "left": _lit("14D"),
-                            "right": _lit("14D"),
+                            "top": _lit("6D"),
+                            "bottom": _lit("6D"),
+                            "left": _lit("16D"),
+                            "right": _lit("12D"),
                         }
                     }
                 ],
+            },
+        },
+    }
+
+
+def _make_footer_note(name: str, text: str, y: float = 738) -> dict:
+    return {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+        "name": name,
+        "position": {"x": 16, "y": y, "z": 1900, "width": 1248, "height": 20, "tabOrder": 1900},
+        "visual": {
+            "visualType": "textbox",
+            "objects": {
+                "general": [
+                    {
+                        "properties": {
+                            "paragraphs": [
+                                {
+                                    "horizontalTextAlignment": "center",
+                                    "textRuns": [
+                                        {
+                                            "value": text,
+                                            "textStyle": {"fontSize": "8.5pt", "color": "#475569"},
+                                        }
+                                    ],
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "visualContainerObjects": {
+                "background": [{"properties": {"show": _lit("false")}}],
+                "border": [{"properties": {"show": _lit("false")}}],
             },
         },
     }
@@ -556,9 +790,11 @@ def _write_json(path: Path, data: dict) -> None:
 
 
 def build_pbir_report() -> list[Path]:
-    """Generate PBIP entry file, 60-30-10 Executive Theme, and 3 Vietnamese PBIR pages."""
+    """Generate PBIP entry file, Bento icons, Bento Navy Theme, and 3 Vietnamese PBIR pages."""
     PBIP_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(REPORT_DIR / "definition" / "pages", ignore_errors=True)
+    icon_files = generate_bento_icons()
     created_files: list[Path] = []
 
     # 1. Root .pbip file
@@ -597,61 +833,45 @@ def build_pbir_report() -> list[Path]:
     )
     created_files.append(ver_path)
 
-    # 4. 60-30-10 Okabe-Ito Executive Theme JSON
-    theme_path = REPORT_DIR / "StaticResources" / "RegisteredResources" / "ExecutiveTheme.json"
+    # 4. Bento Navy-Ice Theme JSON
+    theme_path = RESOURCES_DIR / "ExecutiveTheme.json"
     _write_json(
         theme_path,
         {
-            "name": "ExecutiveDashboardMastery",
+            "name": "BentoGridExecutiveVN",
             "dataColors": [
-                "#1B365D",
+                "#0A2E5C",
+                "#2E6BB2",
+                "#7EB3E6",
+                "#B8D6F4",
                 "#D55E00",
-                "#0072B2",
                 "#009E73",
                 "#E69F00",
                 "#64748B",
-                "#56B4E9",
-                "#CC79A7",
             ],
-            "background": "#F1F5F9",
+            "background": "#F4F8FC",
             "foreground": "#0F172A",
-            "tableAccent": "#1B365D",
+            "tableAccent": "#0A2E5C",
             "good": "#009E73",
             "neutral": "#E69F00",
             "bad": "#D55E00",
             "textClasses": {
-                "title": {
-                    "fontFace": "Segoe UI",
-                    "fontSize": 11,
-                    "color": "#0F172A",
-                },
-                "header": {
-                    "fontFace": "Segoe UI Semibold",
-                    "fontSize": 10,
-                    "color": "#0F172A",
-                },
-                "label": {
-                    "fontFace": "Segoe UI",
-                    "fontSize": 9,
-                    "color": "#475569",
-                },
-                "callout": {
-                    "fontFace": "Segoe UI Semibold",
-                    "fontSize": 22,
-                    "color": "#0F172A",
-                },
+                "title": {"fontFace": "Segoe UI Semibold", "fontSize": 10, "color": "#0A2E5C"},
+                "header": {"fontFace": "Segoe UI Semibold", "fontSize": 9, "color": "#0A2E5C"},
+                "label": {"fontFace": "Segoe UI", "fontSize": 8, "color": "#475569"},
+                "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 21, "color": "#0A2E5C"},
             },
             "visualStyles": {
                 "*": {
                     "*": {
                         "background": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
-                        "border": [{"show": True, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 10}],
+                        "border": [{"show": True, "color": {"solid": {"color": "#D6E2F0"}}, "radius": 12}],
                     }
                 },
                 "page": {
                     "*": {
-                        "background": [{"color": {"solid": {"color": "#F1F5F9"}}, "transparency": 0}],
-                        "outspace": [{"color": {"solid": {"color": "#E2E8F0"}}, "transparency": 0}],
+                        "background": [{"color": {"solid": {"color": "#F4F8FC"}}, "transparency": 0}],
+                        "outspace": [{"color": {"solid": {"color": "#0A2E5C"}}, "transparency": 0}],
                     }
                 },
             },
@@ -659,35 +879,25 @@ def build_pbir_report() -> list[Path]:
     )
     created_files.append(theme_path)
 
-    # 5. report.json
+    # 5. report.json registering Theme + 8 Bento Icon PNGs
+    resource_items = [
+        {"name": "BentoGridExecutiveVN", "path": "ExecutiveTheme.json", "type": "CustomTheme"}
+    ] + [{"name": fn, "path": fn, "type": "Image"} for fn in icon_files]
+
     rep_path = REPORT_DIR / "definition" / "report.json"
     _write_json(
         rep_path,
         {
             "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/2.0.0/schema.json",
             "themeCollection": {
-                "baseTheme": {
-                    "name": "CY24SU10",
-                    "reportVersionAtImport": "5.59",
-                    "type": "SharedResources",
-                },
-                "customTheme": {
-                    "name": "ExecutiveDashboardMastery",
-                    "reportVersionAtImport": "5.59",
-                    "type": "RegisteredResources",
-                },
+                "baseTheme": {"name": "CY24SU10", "reportVersionAtImport": "5.59", "type": "SharedResources"},
+                "customTheme": {"name": "BentoGridExecutiveVN", "reportVersionAtImport": "5.59", "type": "RegisteredResources"},
             },
             "resourcePackages": [
                 {
                     "name": "RegisteredResources",
                     "type": "RegisteredResources",
-                    "items": [
-                        {
-                            "name": "ExecutiveDashboardMastery",
-                            "path": "ExecutiveTheme.json",
-                            "type": "CustomTheme",
-                        }
-                    ],
+                    "items": resource_items,
                 }
             ],
             "settings": {"useStylableVisualContainerHeader": True},
@@ -695,307 +905,351 @@ def build_pbir_report() -> list[Path]:
     )
     created_files.append(rep_path)
 
-    # 6. Build 3 Vietnamese 8px-Aligned Dashboard Pages (1280x720)
+    # 6. Build 3 Bento Grid Pages (1280x764):
+    # Top y=12 h=56 | Row1 (4 KPIs) y=80 h=92 | Row2 (3 Charts) y=184 h=216
+    # Row3 (3 Charts/Table) y=412 h=224 | Row4 (5 Mini-KPIs) y=648 h=82 | Footer y=738 h=20
     f_tbl = "fact_employee_snapshot"
     pages_spec = [
         (
             "execOverview",
-            "1. Tổng Quan Điều Hành",
+            "1. Tổng Quan Bento",
             [
-                _make_textbox(
-                    "hdr01",
-                    16,
-                    16,
-                    616,
-                    64,
-                    100,
-                    "Khối Sản Xuất & 2 Kênh Tuyển Dụng Chiếm 80% Rủi Ro Nghỉ Việc",
-                    "BLUF: 33.4% nghỉ việc (104/311) = $6.83M quỹ lương | Chốt 28/02/2019 | Bùi Nhất Phong",
+                _make_header_banner(
+                    "hdr01", 16, 12, 608, 56, 100,
+                    "BÁO CÁO PHÂN TÍCH NHÂN SỰ & RỦI RO NGHỈ VIỆC",
+                    "Khối Sản Xuất & 2 Kênh Tuyển Dụng Chiếm 80% Ca Nghỉ  |  Dữ liệu chốt 28/02/2019",
                 ),
-                _make_slicer("slcDept1", 644, 16, 160, 64, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
-                _make_slicer("slcSrc1", 816, 16, 160, 64, 300, "dim_recruitment_source", "recruitment_source", "Kênh Tuyển Dụng", "Kênh Tuyển Dụng"),
-                _make_slicer("slcStat1", 988, 16, 160, 64, 400, "dim_employee", "employment_status", "Trạng Thái", "Trạng Thái"),
-                _make_clear_slicers_btn("btnClear1", 1160, 16, 104, 64, 450),
-                # 5 BAN KPI Cards with Vietnamese context subtitles (y=96, h=104)
-                _make_ban_card(
-                    "kpiTotalHC", 16, 96, 236, 104, 500, f_tbl, "Total Historical Headcount",
-                    "Tổng Nhân Sự", "Tổng Nhân Sự (n)", "207 Đang làm · 104 Đã nghỉ", "#1B365D",
+                _make_slicer("slcDept1", 636, 12, 164, 56, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_slicer("slcSrc1", 812, 12, 164, 56, 300, "dim_recruitment_source", "recruitment_source", "Kênh Tuyển", "Kênh Tuyển"),
+                _make_slicer("slcStat1", 988, 12, 160, 56, 400, "dim_employee", "employment_status", "Trạng Thái", "Trạng Thái"),
+                _make_clear_slicers_btn("btnClear1", 1160, 12, 104, 56, 450),
+                # Row 1: 4 Hero Bento KPI Cards (4 x 303px, 12px gaps)
+                *_make_bento_kpi(
+                    "kpiTotalHC", 16, 80, 303, 92, 500, f_tbl, "Total Historical Headcount",
+                    "Tổng Nhân Sự", "TỔNG NHÂN SỰ (N)", "207 Đang làm · 104 Đã nghỉ", "icon_users.png",
                 ),
-                _make_ban_card(
-                    "kpiAttrRate", 268, 96, 236, 104, 600, f_tbl, "Overall Attrition Rate %",
-                    "Tỷ Lệ Nghỉ Việc", "Tỷ Lệ Nghỉ Việc", "KTC Wilson 95%: [28.4%–38.9%]", "#D55E00", "#FDBA74",
+                *_make_bento_kpi(
+                    "kpiAttrRate", 331, 80, 303, 92, 520, f_tbl, "Overall Attrition Rate %",
+                    "Tỷ Lệ Nghỉ Việc", "TỶ LỆ NGHỈ VIỆC", "KTC Wilson 95%: [28.4%–38.9%]", "icon_alert.png",
+                    value_color="#D55E00", border_color="#FDBA74",
                 ),
-                _make_ban_card(
-                    "kpiAttrDelta", 520, 96, 236, 104, 700, f_tbl, "Attrition vs 25% Benchmark (pp)",
-                    "Lệch Mục Tiêu 25%", "So Với Mục Tiêu 25%", "▲ Vượt ngưỡng (88 Tự nguyện / 16 Sa thải)", "#D55E00", "#FDBA74",
+                *_make_bento_kpi(
+                    "kpiActivePay", 646, 80, 303, 92, 540, f_tbl, "Active Annual Payroll (USD)",
+                    "Quỹ Lương Đang Làm", "QUỸ LƯƠNG ĐANG LÀM", "68.2% trên tổng $21.47M", "icon_dollar.png",
                 ),
-                _make_ban_card(
-                    "kpiActivePay", 772, 96, 240, 104, 800, f_tbl, "Active Annual Payroll (USD)",
-                    "Quỹ Lương Đang Làm", "Quỹ Lương Đang Làm", "68.2% trên tổng $21.47M quỹ lương", "#1B365D",
+                *_make_bento_kpi(
+                    "kpiMedSal", 961, 80, 303, 92, 560, f_tbl, "Median Base Salary (USD)",
+                    "Trung Vị Lương Năm", "TRUNG VỊ LƯƠNG NĂM", "IQR $16.5k · Lệch phải (3.31)", "icon_bars.png",
                 ),
-                _make_ban_card(
-                    "kpiMedSal", 1028, 96, 236, 104, 900, f_tbl, "Median Base Salary (USD)",
-                    "Trung Vị Lương Năm", "Trung Vị Lương Năm", "IQR $16.5k · Lệch phải (Skew 3.31)", "#0072B2",
-                ),
-                # Zone 2: Meso Analytical Charts (6+6 cols, y=216, h=232)
+                # Row 2: 3-Column Bento Charts (Column | Line | Donut, 3 x 408px)
                 _make_cartesian(
-                    "chtDeptAttr",
-                    "clusteredBarChart",
-                    16,
-                    216,
-                    616,
-                    232,
-                    1000,
-                    "dim_department",
-                    "department_name",
-                    "Phòng Ban",
-                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ Việc (%)")],
-                    "Production Chiếm 79.8% Tổng Ca Nghỉ (Tỷ Lệ 39.7%)",
-                    "Chi² p = 0.024 | Lưu ý: Software Eng (n=11), Admin (n=9), Exec (n=1) có cỡ mẫu nhỏ n < 30",
-                    bar_color="#D55E00",
-                ),
-                _make_cartesian(
-                    "chtSrcAttr",
-                    "clusteredBarChart",
-                    648,
-                    216,
-                    616,
-                    232,
-                    1100,
-                    "dim_recruitment_source",
-                    "recruitment_source",
-                    "Kênh Tuyển Dụng",
-                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ Việc (%)")],
-                    "Google Search (61.2%) & Diversity Fair (55.2%) Gấp 3 Lần Referral",
-                    "Chi² p < 0.001, Cramér's V = 0.33 | Giữ chân 5 năm Diversity Fair: 52.5% vs 74.7%",
-                    bar_color="#1B365D",
-                ),
-                # Zone 3: Micro Breakdown & Length Comparison (8+4 cols, y=464, h=240)
-                _make_cartesian(
-                    "chtHireTrend",
-                    "clusteredColumnChart",
-                    16,
-                    464,
-                    752,
-                    240,
-                    1200,
-                    "dim_date",
-                    "year",
-                    "Năm Tuyển Dụng",
+                    "chtHireTrend", "clusteredColumnChart", 16, 184, 408, 216, 700,
+                    "dim_date", "year", "Năm Tuyển",
                     [(f_tbl, "Active Headcount", "Đang Làm"), (f_tbl, "Terminated Headcount", "Đã Nghỉ")],
-                    "Nhóm Tuyển Sớm (2006–2012) Nghỉ 55.3% So Với 13.0% Gần Đây",
-                    "Theo ngày tuyển (hire_date_sk) | Nhóm gần đây phản ánh thời gian quan sát ngắn hơn",
+                    "NHÂN SỰ ĐANG LÀM & ĐÃ NGHỈ THEO NĂM",
+                    "Theo năm tuyển dụng (hire_date_sk)",
                     sort_desc_by_first_y=False,
                 ),
                 _make_cartesian(
-                    "chtStatusMix",
-                    "clusteredBarChart",
-                    784,
-                    464,
-                    480,
-                    240,
-                    1300,
-                    "dim_employee",
-                    "employment_status",
-                    "Trạng Thái",
-                    [(f_tbl, "Total Historical Headcount", "Số Nhân Sự")],
-                    "84.6% Ca Nghỉ Việc Là Tự Nguyện (88 / 104 Nhân Sự)",
-                    "Thanh ngang sắp xếp giúp so sánh độ dài chính xác hơn biểu đồ tròn",
-                    bar_color="#64748B",
+                    "chtAttrLine", "lineChart", 436, 184, 408, 216, 750,
+                    "dim_date", "year", "Năm Tuyển",
+                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ (%)")],
+                    "XU HƯỚNG TỶ LỆ NGHỈ VIỆC THEO NĂM",
+                    "Nhóm tuyển sớm 55.3% vs. gần đây 13.0%",
+                    sort_desc_by_first_y=False, bar_color=NAVY_HEX,
+                ),
+                _make_donut(
+                    "chtStatusMix", 856, 184, 408, 216, 800,
+                    "dim_employee", "employment_status", "Trạng Thái",
+                    f_tbl, "Total Historical Headcount", "Số Nhân Sự",
+                    "CƠ CẤU TRẠNG THÁI NHÂN SỰ",
+                    "84.6% ca nghỉ việc là tự nguyện (88/104)",
+                ),
+                # Row 3: 3-Column Bento Grid (Horizontal Bar | Column | Ranked Table)
+                _make_cartesian(
+                    "chtSrcAttr", "clusteredBarChart", 16, 412, 408, 224, 900,
+                    "dim_recruitment_source", "recruitment_source", "Kênh Tuyển",
+                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ (%)")],
+                    "TỶ LỆ NGHỈ THEO KÊNH TUYỂN DỤNG",
+                    "Google Search (61.2%) & Div. Fair (55.2%) cao nhất",
+                    bar_color=NAVY_HEX,
+                ),
+                _make_cartesian(
+                    "chtDeptAttr", "clusteredColumnChart", 436, 412, 408, 224, 950,
+                    "dim_department", "department_name", "Phòng Ban",
+                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ (%)")],
+                    "TỶ LỆ NGHỈ VIỆC THEO PHÒNG BAN",
+                    "Production chiếm 79.8% tổng ca nghỉ (39.7%)",
+                    bar_color="#2E6BB2",
+                ),
+                _make_table(
+                    "tblTopReasons", 856, 412, 408, 224, 1000,
+                    [
+                        ("dim_employee", "term_reason", False, "Lý Do Nghỉ Việc"),
+                        (f_tbl, "Terminated Headcount", True, "Số Ca"),
+                        (f_tbl, "Terminated Salary Exposure (USD)", True, "Quỹ Lương Rời Đi"),
+                    ],
+                    "TOP LÝ DO NGHỈ VIỆC & CHI PHÍ",
+                    "33 ca tự nguyện ('unhappy', 'more money', 'hours')",
+                ),
+                # Row 4: 5-Pill Bottom Bento Summary Strip (5 x 240px, 12px gaps)
+                *_make_bento_kpi(
+                    "kpiVolExit", 16, 648, 240, 82, 1100, f_tbl, "Voluntary Terminations",
+                    "Nghỉ Tự Nguyện", "NGHỈ TỰ NGUYỆN", "28.3% tổng nhân sự", "icon_users.png",
+                    font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiCauseExit", 268, 648, 240, 82, 1120, f_tbl, "For-Cause Terminations",
+                    "Sa Thải (For Cause)", "SA THẢI (FOR CAUSE)", "5.1% tổng nhân sự", "icon_alert.png",
+                    value_color="#D55E00", font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiRetRate", 520, 648, 240, 82, 1140, f_tbl, "Retention Rate %",
+                    "Tỷ Lệ Giữ Chân", "TỶ LỆ GIỮ CHÂN", "Đang làm / Tổng nhân sự", "icon_shield.png",
+                    value_color="#009E73", font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiAttrBench", 772, 648, 240, 82, 1160, f_tbl, "Attrition vs 25% Benchmark (pp)",
+                    "Lệch Mục Tiêu 25%", "LỆCH MỤC TIÊU 25%", "So với chuẩn ngành", "icon_trend.png",
+                    value_color="#D55E00", font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiReplExposure", 1024, 648, 240, 82, 1180, f_tbl, "Terminated Salary Exposure (USD)",
+                    "Quỹ Lương Rời Đi", "QUỸ LƯƠNG RỜI ĐI", "Chi phí thay thế 50–150%", "icon_dollar.png",
+                    font_size=17, icon_size=36,
+                ),
+                _make_footer_note(
+                    "ftr01",
+                    "Dashboard cung cấp góc nhìn toàn diện về nhân sự, rủi ro nghỉ việc & đòn bẩy giữ chân (Kimball Star Schema · Bùi Nhất Phong).",
                 ),
             ],
         ),
         (
             "compPayEquity",
-            "2. Lương & Công Bằng Thu Nhập",
+            "2. Lương & Công Bằng Bento",
             [
-                _make_textbox(
-                    "hdr02",
-                    16,
-                    16,
-                    616,
-                    64,
-                    100,
-                    "Nhóm Vai Trò Quyết Định Lương — Không Có Chênh Lệch Giới Tính",
-                    "Mincer HC3 (Adj. R² = 0.535, Max VIF = 1.12): Nữ +0.04% (p = 0.99), Chủng tộc +3.6%",
+                _make_header_banner(
+                    "hdr02", 16, 12, 608, 56, 100,
+                    "PHÂN TÍCH LƯƠNG & CÔNG BẰNG THU NHẬP",
+                    "Mincer HC3 OLS (Adj. R² = 0.535, Max VIF = 1.12): Không có chênh lệch giới tính",
                 ),
-                _make_slicer("slcRole2", 644, 16, 160, 64, 200, "dim_position", "role_family", "Nhóm Vai Trò", "Nhóm Vai Trò"),
-                _make_slicer("slcSex2", 816, 16, 160, 64, 300, "dim_employee", "sex", "Giới Tính", "Giới Tính"),
-                _make_slicer("slcDept2", 988, 16, 160, 64, 400, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
-                _make_clear_slicers_btn("btnClear2", 1160, 16, 104, 64, 450),
-                # 4 BAN Cards (4 x 300px, y=96, h=104)
-                _make_ban_card(
-                    "kpiHistPay", 16, 96, 300, 104, 500, f_tbl, "Historical Total Payroll (USD)",
-                    "Tổng Quỹ Lương Lịch Sử", "Tổng Quỹ Lương Lịch Sử", "Hệ số Gini = 0.159 · Top 20% hưởng 30.9%", "#1B365D",
+                _make_slicer("slcRole2", 636, 12, 164, 56, 200, "dim_position", "role_family", "Nhóm Vai Trò", "Nhóm Vai Trò"),
+                _make_slicer("slcSex2", 812, 12, 164, 56, 300, "dim_employee", "sex", "Giới Tính", "Giới Tính"),
+                _make_slicer("slcDept2", 988, 12, 160, 56, 400, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_clear_slicers_btn("btnClear2", 1160, 12, 104, 56, 450),
+                # Row 1: 4 Hero Bento KPI Cards
+                *_make_bento_kpi(
+                    "kpiHistPay", 16, 80, 303, 92, 500, f_tbl, "Historical Total Payroll (USD)",
+                    "Tổng Quỹ Lương", "TỔNG QUỸ LƯƠNG LỊCH SỬ", "Gini = 0.159 · Top 20% = 30.9%", "icon_dollar.png",
                 ),
-                _make_ban_card(
-                    "kpiMedSal2", 332, 96, 300, 104, 600, f_tbl, "Median Base Salary (USD)",
-                    "Trung Vị Lương Năm", "Trung Vị Lương Năm", "Trung bình $69,021 bị kéo cao bởi lãnh đạo", "#0072B2",
+                *_make_bento_kpi(
+                    "kpiMedSal2", 331, 80, 303, 92, 520, f_tbl, "Median Base Salary (USD)",
+                    "Trung Vị Lương Năm", "TRUNG VỊ LƯƠNG NĂM", "Trung bình $69k bị kéo bởi CEO", "icon_bars.png",
                 ),
-                _make_ban_card(
-                    "kpiTermPay", 648, 96, 300, 104, 700, f_tbl, "Terminated Salary Exposure (USD)",
-                    "Quỹ Lương Đã Nghỉ", "Quỹ Lương Nhóm Đã Nghỉ", "Chiếm 31.8% tổng quỹ lương lịch sử", "#D55E00", "#FDBA74",
+                *_make_bento_kpi(
+                    "kpiTermPay", 646, 80, 303, 92, 540, f_tbl, "Terminated Salary Exposure (USD)",
+                    "Quỹ Lương Đã Nghỉ", "QUỸ LƯƠNG NHÓM ĐÃ NGHỈ", "Chiếm 31.8% tổng quỹ lương", "icon_alert.png",
+                    value_color="#D55E00", border_color="#FDBA74",
                 ),
-                _make_ban_card(
-                    "kpiReplCost", 964, 96, 300, 104, 800, f_tbl, "Replacement Cost Mid (100% Salary USD)",
-                    "Chi Phí Thay Thế (100%)", "Chi Phí Thay Thế (100%)", "Biên độ ước tính (50%–150%): $3.42M–$10.25M", "#E69F00", "#FDE68A",
+                *_make_bento_kpi(
+                    "kpiReplCost", 961, 80, 303, 92, 560, f_tbl, "Replacement Cost Mid (100% Salary USD)",
+                    "Chi Phí Thay Thế", "CHI PHÍ THAY THẾ (100%)", "Biên độ 50–150%: $3.42M–$10.25M", "icon_shield.png",
                 ),
-                # Zone 2 (6+6 cols)
+                # Row 2: 3-Column Bento Charts
                 _make_cartesian(
-                    "chtRoleMedSal",
-                    "clusteredBarChart",
-                    16,
-                    216,
-                    616,
-                    232,
-                    900,
-                    "dim_position",
-                    "role_family",
-                    "Nhóm Vai Trò",
+                    "chtDeptSexSal", "clusteredColumnChart", 16, 184, 408, 216, 700,
+                    "dim_department", "department_name", "Phòng Ban",
                     [(f_tbl, "Median Base Salary (USD)", "Trung Vị Lương (USD)")],
-                    "Software Eng (+61.8%) & IT/Data (+58.0%) Dẫn Đầu Khung Lương",
-                    "Dùng Trung vị để tránh nhiễu từ 21 ngoại lai lương cao (MAD)",
-                    bar_color="#1B365D",
-                ),
-                _make_cartesian(
-                    "chtDeptSexSal",
-                    "clusteredColumnChart",
-                    648,
-                    216,
-                    616,
-                    232,
-                    1000,
-                    "dim_department",
-                    "department_name",
-                    "Phòng Ban",
-                    [(f_tbl, "Median Base Salary (USD)", "Trung Vị Lương (USD)")],
-                    "Chênh Lệch Giới Tính Thô (-$1,287, p = 0.20) Mất Hết Trong Từng Vai Trò",
-                    "Okabe-Ito Xanh vs Navy | Nữ n=176 so với Nam n=135",
+                    "TRUNG VỊ LƯƠNG THEO PHÒNG BAN & GIỚI TÍNH",
+                    "Chênh lệch thô -$1,287 (p=0.20) mất hết theo vai trò",
                     series=("dim_employee", "sex", "Giới Tính"),
                 ),
-                # Zone 3 (6+6 cols)
                 _make_cartesian(
-                    "chtExitPay",
-                    "clusteredBarChart",
-                    16,
-                    464,
-                    616,
-                    240,
-                    1100,
-                    "dim_employee",
-                    "term_reason",
-                    "Lý Do Nghỉ Việc",
-                    [(f_tbl, "Terminated Salary Exposure (USD)", "Quỹ Lương Đã Nghỉ (USD)")],
-                    "33 Ca Nghỉ Tự Nguyện Kiểm Soát Được Làm Mất $2.09M Quỹ Lương",
-                    "'unhappy' (14) + 'more money' (11) + 'hours' (8) = 37.5% ca tự nguyện nghỉ",
-                    bar_color="#D55E00",
+                    "chtSalByYear", "lineChart", 436, 184, 408, 216, 750,
+                    "dim_date", "year", "Năm Tuyển",
+                    [(f_tbl, "Median Base Salary (USD)", "Trung Vị Lương (USD)")],
+                    "TRUNG VỊ LƯƠNG THEO NĂM TUYỂN DỤNG",
+                    "Hệ số thâm niên OLS: -0.4%/năm (p = 0.59)",
+                    sort_desc_by_first_y=False, bar_color=NAVY_HEX,
+                ),
+                _make_donut(
+                    "chtPayShare", 856, 184, 408, 216, 800,
+                    "dim_employee", "is_active", "Trạng Thái Active",
+                    f_tbl, "Historical Total Payroll (USD)", "Quỹ Lương (USD)",
+                    "TỶ TRỌNG QUỸ LƯƠNG ACTIVE VS. ĐÃ NGHỈ",
+                    "68.2% Active ($14.63M) vs 31.8% Rời đi ($6.83M)",
+                ),
+                # Row 3: 3-Column Bento Charts & Audit Table
+                _make_cartesian(
+                    "chtRoleMedSal", "clusteredBarChart", 16, 412, 408, 224, 900,
+                    "dim_position", "role_family", "Nhóm Vai Trò",
+                    [(f_tbl, "Median Base Salary (USD)", "Trung Vị Lương (USD)")],
+                    "TRUNG VỊ LƯƠNG THEO NHÓM VAI TRÒ",
+                    "Software Eng (+61.8%) & IT/Data (+58.0%) dẫn đầu",
+                    bar_color=NAVY_HEX,
+                ),
+                _make_cartesian(
+                    "chtExitPay", "clusteredBarChart", 436, 412, 408, 224, 950,
+                    "dim_employee", "term_reason", "Lý Do Nghỉ",
+                    [(f_tbl, "Terminated Salary Exposure (USD)", "Quỹ Lương Rời Đi")],
+                    "QUỸ LƯƠNG MẤT ĐI THEO LÝ DO NGHỈ",
+                    "33 ca tự nguyện kiểm soát được = $2.09M",
+                    bar_color="#2E6BB2",
                 ),
                 _make_table(
-                    "tblPayEquity",
-                    648,
-                    464,
-                    616,
-                    240,
-                    1200,
+                    "tblPayEquity", 856, 412, 408, 224, 1000,
                     [
-                        ("dim_position", "role_family", False, "Nhóm Vai Trò"),
-                        ("dim_employee", "sex", False, "Giới Tính"),
-                        (f_tbl, "Total Historical Headcount", True, "Nhân Sự"),
+                        ("dim_position", "role_family", False, "Vai Trò"),
+                        ("dim_employee", "sex", False, "Giới"),
+                        (f_tbl, "Total Historical Headcount", True, "NS"),
                         (f_tbl, "Median Base Salary (USD)", True, "Trung Vị Lương"),
-                        (f_tbl, "Active Annual Payroll (USD)", True, "Quỹ Lương Đang Làm"),
                     ],
-                    "Bảng Kiểm Toán Lương Theo Nhóm Vai Trò & Giới Tính",
-                    "Đối soát công bằng thu nhập trên nhân sự hiện tại và lịch sử",
+                    "KIỂM TOÁN CÔNG BẰNG LƯƠNG",
+                    "Đối soát Nữ (n=176) vs Nam (n=135) theo vai trò",
+                ),
+                # Row 4: 5-Pill Bottom Bento Summary Strip
+                *_make_bento_kpi(
+                    "kpiActMedSal", 16, 648, 240, 82, 1100, f_tbl, "Active Median Salary (USD)",
+                    "Trung Vị Active", "TRUNG VỊ LƯƠNG ACTIVE", "Nhóm đang làm (n=207)", "icon_bars.png",
+                    font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiActShare", 268, 648, 240, 82, 1120, f_tbl, "Active Payroll Share %",
+                    "Tỷ Trọng Active", "TỶ TRỌNG QUỸ ACTIVE", "Trên tổng quỹ lịch sử", "icon_shield.png",
+                    value_color="#009E73", font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiTermShare", 520, 648, 240, 82, 1140, f_tbl, "Departed Payroll Share %",
+                    "Tỷ Trọng Rời Đi", "TỶ TRỌNG QUỸ RỜI ĐI", "Phơi nhiễm ngân sách", "icon_alert.png",
+                    value_color="#D55E00", font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiReplLow", 772, 648, 240, 82, 1160, f_tbl, "Replacement Cost Low (50% Salary USD)",
+                    "Thay Thế Tối Thiểu", "THAY THẾ TỐI THIỂU (50%)", "Mức bảo thủ thấp nhất", "icon_dollar.png",
+                    font_size=17, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiActPay2", 1024, 648, 240, 82, 1180, f_tbl, "Active Annual Payroll (USD)",
+                    "Quỹ Lương Đang Làm", "QUỸ LƯƠNG ĐANG LÀM", "Chi phí vận hành hiện tại", "icon_trend.png",
+                    font_size=16, icon_size=36,
+                ),
+                _make_footer_note(
+                    "ftr02",
+                    "Kiểm toán công bằng thu nhập bằng Mincer OLS sai số vững HC3 & Bootstrap 95% CI (Bùi Nhất Phong).",
                 ),
             ],
         ),
         (
             "mgrAttendanceRisk",
-            "3. Quản Lý & Rủi Ro Chuyên Cần",
+            "3. Quản Lý & Chuyên Cần Bento",
             [
-                _make_textbox(
-                    "hdr03",
-                    16,
-                    16,
-                    616,
-                    64,
-                    100,
-                    "3 Quản Lý Sản Xuất Vượt Ngưỡng Phễu 95%; Gắn Kết Ẩn Rủi Ro",
-                    "Lưu ý thống kê: Mọi đội nhóm quản lý đều có n < 30 — luôn đối chiếu Cảnh Báo Cỡ Mẫu",
+                _make_header_banner(
+                    "hdr03", 16, 12, 608, 56, 100,
+                    "QUẢN LÝ, GẮN KẾT & RỦI RO CHUYÊN CẦN",
+                    "3 Quản Lý Sản Xuất Vượt Ngưỡng Phễu 95%  |  Mọi đội nhóm n < 30 (luôn check Cảnh Báo)",
                 ),
-                _make_slicer("slcDept3", 644, 16, 160, 64, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
-                _make_slicer("slcSpan3", 816, 16, 160, 64, 300, "dim_manager", "span_tier", "Quy Mô Quản Lý", "Quy Mô Đội"),
-                _make_slicer("slcPerf3", 988, 16, 160, 64, 400, "dim_employee", "performance_score", "Hiệu Suất", "Hiệu Suất"),
-                _make_clear_slicers_btn("btnClear3", 1160, 16, 104, 64, 450),
-                # 4 BAN Cards
-                _make_ban_card(
-                    "kpiMedEng", 16, 96, 300, 104, 500, f_tbl, "Median Engagement Score",
-                    "Trung Vị Gắn Kết", "Trung Vị Gắn Kết (1–5)", "Tự nguyện nghỉ 4.27 vs Sa thải 3.79", "#1B365D",
+                _make_slicer("slcDept3", 636, 12, 164, 56, 200, "dim_department", "department_name", "Phòng Ban", "Phòng Ban"),
+                _make_slicer("slcSpan3", 812, 12, 164, 56, 300, "dim_manager", "span_tier", "Quy Mô Đội", "Quy Mô Đội"),
+                _make_slicer("slcPerf3", 988, 12, 160, 56, 400, "dim_employee", "performance_score", "Hiệu Suất", "Hiệu Suất"),
+                _make_clear_slicers_btn("btnClear3", 1160, 12, 104, 56, 450),
+                # Row 1: 4 Hero Bento KPI Cards
+                *_make_bento_kpi(
+                    "kpiMedEng", 16, 80, 303, 92, 500, f_tbl, "Median Engagement Score",
+                    "Trung Vị Gắn Kết", "TRUNG VỊ GẮN KẾT (1–5)", "Tự nguyện 4.27 vs Sa thải 3.79", "icon_target.png",
                 ),
-                _make_ban_card(
-                    "kpiMedSat", 332, 96, 300, 104, 600, f_tbl, "Median Satisfaction Score",
-                    "Trung Vị Hài Lòng", "Trung Vị Hài Lòng (1–5)", "Nhóm Active và Đã nghỉ bằng nhau (4.00)", "#0072B2",
+                *_make_bento_kpi(
+                    "kpiMedSat", 331, 80, 303, 92, 520, f_tbl, "Median Satisfaction Score",
+                    "Trung Vị Hài Lòng", "TRUNG VỊ HÀI LÒNG (1–5)", "Active & Đã nghỉ tie 4.00 (q=0.89)", "icon_shield.png",
                 ),
-                _make_ban_card(
-                    "kpiMedAbs", 648, 96, 300, 104, 700, f_tbl, "Median Absences",
-                    "Trung Vị Ngày Vắng", "Trung Vị Ngày Vắng Mặt", "IQR 10 ngày (Nhóm nghỉ 11 vs Active 10)", "#E69F00", "#FDE68A",
+                *_make_bento_kpi(
+                    "kpiMedAbs", 646, 80, 303, 92, 540, f_tbl, "Median Absences",
+                    "Trung Vị Vắng Mặt", "TRUNG VỊ NGÀY VẮNG MẶT", "IQR 10 ngày (Nghỉ 11 vs Active 10)", "icon_clock.png",
                 ),
-                _make_ban_card(
-                    "kpiTardy", 964, 96, 300, 104, 800, f_tbl, "Tardiness Rate %",
-                    "Tỷ Lệ Đi Muộn 30N", "Tỷ Lệ Đi Muộn 30 Ngày (%)", "Nhân sự có days_late_last_30 > 0", "#D55E00", "#FDBA74",
+                *_make_bento_kpi(
+                    "kpiTardy", 961, 80, 303, 92, 560, f_tbl, "Tardiness Rate %",
+                    "Tỷ Lệ Đi Muộn 30N", "TỶ LỆ ĐI MUỘN 30 NGÀY", "Nhân sự có days_late_last_30 > 0", "icon_alert.png",
+                    value_color="#D55E00", border_color="#FDBA74",
                 ),
-                # Zone 2 (6+6 cols)
+                # Row 2: 3-Column Bento Charts
                 _make_cartesian(
-                    "chtMgrAttr",
-                    "clusteredBarChart",
-                    16,
-                    216,
-                    616,
-                    232,
-                    900,
-                    "dim_manager",
-                    "manager_name",
-                    "Quản Lý",
-                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ Việc (%)")],
-                    "Amy Dunn, Webster Butler (61.9%) & Kissy Sullivan (54.5%) Cao Nhất",
-                    "Cả 3 quản lý đều vượt biên trên phễu nhị thức 95% (vẫn cần lưu ý n < 30)",
-                    bar_color="#D55E00",
-                ),
-                _make_cartesian(
-                    "chtPerfAttr",
-                    "clusteredColumnChart",
-                    648,
-                    216,
-                    616,
-                    232,
-                    1000,
-                    "dim_employee",
-                    "performance_score",
-                    "Điểm Hiệu Suất",
+                    "chtPerfAttr", "clusteredColumnChart", 16, 184, 408, 216, 700,
+                    "dim_employee", "performance_score", "Hiệu Suất",
                     [(f_tbl, "Active Headcount", "Đang Làm"), (f_tbl, "Terminated Headcount", "Đã Nghỉ")],
-                    "81/104 Ca Nghỉ Việc Thuộc Nhóm Đạt Chuẩn ('Fully Meets')",
-                    "Chỉ 15 ca nghỉ nằm ở nhóm PIP / Cần cải thiện (Log-Rank p = 0.114)",
+                    "81/104 CA NGHỈ THUỘC NHÓM ĐẠT CHUẨN",
+                    "Chỉ 15 ca nghỉ thuộc PIP / Cần cải thiện",
                 ),
-                # Zone 3: Full-width Scorecard (12 cols)
+                _make_cartesian(
+                    "chtEngYear", "lineChart", 436, 184, 408, 216, 750,
+                    "dim_date", "year", "Năm Tuyển",
+                    [(f_tbl, "Median Engagement Score", "Trung Vị Gắn Kết")],
+                    "XU HƯỚNG GẮN KẾT THEO NĂM TUYỂN",
+                    "Điểm trung vị ổn định quanh mức 4.1–4.5",
+                    sort_desc_by_first_y=False, bar_color=NAVY_HEX,
+                ),
+                _make_donut(
+                    "chtSpanMix", 856, 184, 408, 216, 800,
+                    "dim_manager", "span_tier", "Quy Mô Đội",
+                    f_tbl, "Total Historical Headcount", "Tổng Nhân Sự",
+                    "CƠ CẤU QUY MÔ ĐỘI NHÓM QUẢN LÝ",
+                    "Phân tầng theo tổng số nhân sự báo cáo",
+                ),
+                # Row 3: 3-Column Bento Grid
+                _make_cartesian(
+                    "chtMgrAttr", "clusteredBarChart", 16, 412, 408, 224, 900,
+                    "dim_manager", "manager_name", "Quản Lý",
+                    [(f_tbl, "Overall Attrition Rate %", "Tỷ Lệ Nghỉ (%)")],
+                    "TỶ LỆ NGHỈ VIỆC THEO QUẢN LÝ",
+                    "Amy Dunn, Webster Butler (61.9%) & Kissy (54.5%)",
+                    bar_color=NAVY_HEX,
+                ),
+                _make_cartesian(
+                    "chtDeptAbs", "clusteredColumnChart", 436, 412, 408, 224, 950,
+                    "dim_department", "department_name", "Phòng Ban",
+                    [(f_tbl, "Median Absences", "Trung Vị Vắng Mặt")],
+                    "TRUNG VỊ NGÀY VẮNG THEO PHÒNG BAN",
+                    "Production & Sales dẫn đầu (11 ngày)",
+                    bar_color="#2E6BB2",
+                ),
                 _make_table(
-                    "tblMgrScorecard",
-                    16,
-                    464,
-                    1248,
-                    240,
-                    1100,
+                    "tblMgrScorecard", 856, 412, 408, 224, 1000,
                     [
                         ("dim_manager", "manager_name", False, "Quản Lý"),
-                        ("dim_manager", "span_tier", False, "Quy Mô Đội"),
-                        (f_tbl, "Total Historical Headcount", True, "Tổng Nhân Sự"),
-                        (f_tbl, "Terminated Headcount", True, "Đã Nghỉ"),
-                        (f_tbl, "Overall Attrition Rate %", True, "Tỷ Lệ Nghỉ Việc"),
-                        (f_tbl, "Median Engagement Score", True, "Trung Vị Gắn Kết"),
-                        (f_tbl, "Median Absences", True, "Trung Vị Vắng Mặt"),
-                        (f_tbl, "Small Sample Warning", True, "Cảnh Báo Cỡ Mẫu"),
+                        (f_tbl, "Total Historical Headcount", True, "NS"),
+                        (f_tbl, "Overall Attrition Rate %", True, "Nghỉ %"),
+                        (f_tbl, "Small Sample Warning", True, "Cảnh Báo n"),
                     ],
-                    "Bảng Điểm Giữ Chân & Chuyên Cần Theo Quản Lý (Sẵn Sàng Phân Quyền RLS)",
-                    "Ưu tiên phỏng vấn giữ chân (Stay-Interview) tại Production theo thiết kế 15% Holdout / Stepped-Wedge",
+                    "SCORECARD QUẢN LÝ (SẴN SÀNG RLS)",
+                    "Ưu tiên Stay-Interview 15% Holdout tại Production",
+                ),
+                # Row 4: 5-Pill Bottom Bento Summary Strip
+                *_make_bento_kpi(
+                    "kpiLateCnt", 16, 648, 240, 82, 1100, f_tbl, "Late-30d Employee Count",
+                    "Số Người Đi Muộn", "SỐ NGƯỜI ĐI MUỘN (30N)", "days_late_last_30 > 0", "icon_clock.png",
+                    font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiPipCnt", 268, 648, 240, 82, 1120, f_tbl, "PIP / Needs Improvement Count",
+                    "Nhóm Hiệu Suất Thấp", "NHÓM PIP / CẦN CẢI THIỆN", "perf_score_num <= 2", "icon_alert.png",
+                    value_color="#D55E00", font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiLowPerfShare", 520, 648, 240, 82, 1140, f_tbl, "Low Performance Share %",
+                    "Tỷ Trọng PIP (%)", "TỶ TRỌNG HIỆU SUẤT THẤP", "Trên tổng nhân sự", "icon_bars.png",
+                    font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiActHC3", 772, 648, 240, 82, 1160, f_tbl, "Active Headcount",
+                    "Nhân Sự Đang Làm", "NHÂN SỰ ĐANG LÀM", "Đối tượng thí điểm Stay-Interview", "icon_users.png",
+                    value_color="#009E73", font_size=18, icon_size=36,
+                ),
+                *_make_bento_kpi(
+                    "kpiAttrRate3", 1024, 648, 240, 82, 1180, f_tbl, "Overall Attrition Rate %",
+                    "Tỷ Lệ Nghỉ Chung", "TỶ LỆ NGHỈ VIỆC CHUNG", "Mục tiêu giảm về <= 25%", "icon_trend.png",
+                    value_color="#D55E00", font_size=18, icon_size=36,
+                ),
+                _make_footer_note(
+                    "ftr03",
+                    "Bảng điểm quản lý kèm ngưỡng cảnh báo cỡ mẫu n < 30 & phân quyền Row-Level Security (Bùi Nhất Phong).",
                 ),
             ],
         ),
@@ -1014,12 +1268,12 @@ def build_pbir_report() -> list[Path]:
                 "displayName": display_name,
                 "displayOption": "FitToPage",
                 "width": 1280,
-                "height": 720,
+                "height": 764,
                 "objects": {
                     "background": [
                         {
                             "properties": {
-                                "color": {"solid": {"color": _lit("'#F1F5F9'")}},
+                                "color": {"solid": {"color": _lit("'#F4F8FC'")}},
                                 "transparency": _lit("0D"),
                             }
                         }
@@ -1027,7 +1281,7 @@ def build_pbir_report() -> list[Path]:
                     "outspace": [
                         {
                             "properties": {
-                                "color": {"solid": {"color": _lit("'#E2E8F0'")}},
+                                "color": {"solid": {"color": _lit(f"'{NAVY_HEX}'")}},
                                 "transparency": _lit("0D"),
                             }
                         }

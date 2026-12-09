@@ -19,3 +19,5 @@ ref table dim_recruitment_source
 ref table dim_employee
 ref table fact_employee_snapshot
 
+ref cultureInfo en-US
+

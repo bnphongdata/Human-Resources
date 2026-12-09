@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "chtSrcAttr",
   "position": {
-    "x": 648,
-    "y": 216,
-    "z": 1100,
-    "width": 616,
-    "height": 232,
-    "tabOrder": 1100
+    "x": 16,
+    "y": 412,
+    "z": 900,
+    "width": 408,
+    "height": 224,
+    "tabOrder": 900
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -28,7 +28,7 @@
               },
               "queryRef": "dim_recruitment_source.recruitment_source",
               "nativeQueryRef": "recruitment_source",
-              "displayName": "Kênh Tuyển Dụng",
+              "displayName": "Kênh Tuyển",
               "active": true
             }
           ]
@@ -48,7 +48,7 @@
               },
               "queryRef": "fact_employee_snapshot.Overall Attrition Rate %",
               "nativeQueryRef": "Overall Attrition Rate %",
-              "displayName": "Tỷ Lệ Nghỉ Việc (%)"
+              "displayName": "Tỷ Lệ Nghỉ (%)"
             }
           ]
         }
@@ -126,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -150,14 +150,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Google Search (61.2%) & Diversity Fair (55.2%) Gấp 3 Lần Referral'"
+                  "Value": "'TỶ LỆ NGHỈ THEO KÊNH TUYỂN DỤNG'"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
+                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -166,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -175,7 +175,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -183,6 +183,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },
@@ -235,7 +242,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#D6E2F0'"
                     }
                   }
                 }
@@ -244,7 +251,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -273,7 +280,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -316,14 +323,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
@@ -337,7 +344,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -359,7 +366,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#EEF3F9'"
                     }
                   }
                 }
@@ -388,7 +395,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi² p < 0.001, Cramér's V = 0.33 | Giữ chân 5 năm Diversity Fair: 52.5% vs 74.7%'"
+                  "Value": "'Google Search (61.2%) & Div. Fair (55.2%) cao nhất'"
                 }
               }
             },
@@ -413,7 +420,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },

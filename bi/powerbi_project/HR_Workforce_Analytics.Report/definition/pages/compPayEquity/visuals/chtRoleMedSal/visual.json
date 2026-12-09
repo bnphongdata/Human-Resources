@@ -3,10 +3,10 @@
   "name": "chtRoleMedSal",
   "position": {
     "x": 16,
-    "y": 216,
+    "y": 412,
     "z": 900,
-    "width": 616,
-    "height": 232,
+    "width": 408,
+    "height": 224,
     "tabOrder": 900
   },
   "visual": {
@@ -126,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -150,14 +150,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Software Eng (+61.8%) & IT/Data (+58.0%) Dẫn Đầu Khung Lương'"
+                  "Value": "'TRUNG VỊ LƯƠNG THEO NHÓM VAI TRÒ'"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
+                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -166,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -175,7 +175,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -183,6 +183,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },
@@ -235,7 +242,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#D6E2F0'"
                     }
                   }
                 }
@@ -244,7 +251,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -273,7 +280,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -316,14 +323,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
@@ -337,7 +344,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -359,7 +366,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#EEF3F9'"
                     }
                   }
                 }
@@ -388,7 +395,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dùng Trung vị để tránh nhiễu từ 21 ngoại lai lương cao (MAD)'"
+                  "Value": "'Software Eng (+61.8%) & IT/Data (+58.0%) dẫn đầu'"
                 }
               }
             },
@@ -413,7 +420,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },

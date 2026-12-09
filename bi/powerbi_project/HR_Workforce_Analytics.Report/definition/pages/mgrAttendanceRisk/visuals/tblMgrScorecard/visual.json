@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "tblMgrScorecard",
   "position": {
-    "x": 16,
-    "y": 464,
-    "z": 1100,
-    "width": 1248,
-    "height": 240,
-    "tabOrder": 1100
+    "x": 856,
+    "y": 412,
+    "z": 1000,
+    "width": 408,
+    "height": 224,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "tableEx",
@@ -32,21 +32,6 @@
             },
             {
               "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_manager"
-                    }
-                  },
-                  "Property": "span_tier"
-                }
-              },
-              "queryRef": "dim_manager.span_tier",
-              "nativeQueryRef": "span_tier",
-              "displayName": "Quy Mô Đội"
-            },
-            {
-              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
@@ -58,22 +43,7 @@
               },
               "queryRef": "fact_employee_snapshot.Total Historical Headcount",
               "nativeQueryRef": "Total Historical Headcount",
-              "displayName": "Tổng Nhân Sự"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_employee_snapshot"
-                    }
-                  },
-                  "Property": "Terminated Headcount"
-                }
-              },
-              "queryRef": "fact_employee_snapshot.Terminated Headcount",
-              "nativeQueryRef": "Terminated Headcount",
-              "displayName": "Đã Nghỉ"
+              "displayName": "NS"
             },
             {
               "field": {
@@ -88,37 +58,7 @@
               },
               "queryRef": "fact_employee_snapshot.Overall Attrition Rate %",
               "nativeQueryRef": "Overall Attrition Rate %",
-              "displayName": "Tỷ Lệ Nghỉ Việc"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_employee_snapshot"
-                    }
-                  },
-                  "Property": "Median Engagement Score"
-                }
-              },
-              "queryRef": "fact_employee_snapshot.Median Engagement Score",
-              "nativeQueryRef": "Median Engagement Score",
-              "displayName": "Trung Vị Gắn Kết"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_employee_snapshot"
-                    }
-                  },
-                  "Property": "Median Absences"
-                }
-              },
-              "queryRef": "fact_employee_snapshot.Median Absences",
-              "nativeQueryRef": "Median Absences",
-              "displayName": "Trung Vị Vắng Mặt"
+              "displayName": "Nghỉ %"
             },
             {
               "field": {
@@ -133,7 +73,7 @@
               },
               "queryRef": "fact_employee_snapshot.Small Sample Warning",
               "nativeQueryRef": "Small Sample Warning",
-              "displayName": "Cảnh Báo Cỡ Mẫu"
+              "displayName": "Cảnh Báo n"
             }
           ]
         }
@@ -153,14 +93,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bảng Điểm Giữ Chân & Chuyên Cần Theo Quản Lý (Sẵn Sàng Phân Quyền RLS)'"
+                  "Value": "'SCORECARD QUẢN LÝ (SẴN SÀNG RLS)'"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
+                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -169,7 +109,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -178,7 +118,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -186,6 +126,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },
@@ -238,7 +185,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#D6E2F0'"
                     }
                   }
                 }
@@ -247,7 +194,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -276,7 +223,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -319,14 +266,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
@@ -340,7 +287,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -362,7 +309,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#EEF3F9'"
                     }
                   }
                 }
@@ -391,7 +338,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ưu tiên phỏng vấn giữ chân (Stay-Interview) tại Production theo thiết kế 15% Holdout / Stepped-Wedge'"
+                  "Value": "'Ưu tiên Stay-Interview 15% Holdout tại Production'"
                 }
               }
             },
@@ -416,7 +363,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },

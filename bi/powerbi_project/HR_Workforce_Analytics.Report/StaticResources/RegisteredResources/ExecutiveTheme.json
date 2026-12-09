@@ -1,41 +1,41 @@
 {
-  "name": "ExecutiveDashboardMastery",
+  "name": "BentoGridExecutiveVN",
   "dataColors": [
-    "#1B365D",
+    "#0A2E5C",
+    "#2E6BB2",
+    "#7EB3E6",
+    "#B8D6F4",
     "#D55E00",
-    "#0072B2",
     "#009E73",
     "#E69F00",
-    "#64748B",
-    "#56B4E9",
-    "#CC79A7"
+    "#64748B"
   ],
-  "background": "#F1F5F9",
+  "background": "#F4F8FC",
   "foreground": "#0F172A",
-  "tableAccent": "#1B365D",
+  "tableAccent": "#0A2E5C",
   "good": "#009E73",
   "neutral": "#E69F00",
   "bad": "#D55E00",
   "textClasses": {
     "title": {
-      "fontFace": "Segoe UI",
-      "fontSize": 11,
-      "color": "#0F172A"
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#0A2E5C"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 10,
-      "color": "#0F172A"
+      "fontSize": 9,
+      "color": "#0A2E5C"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 9,
+      "fontSize": 8,
       "color": "#475569"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 22,
-      "color": "#0F172A"
+      "fontSize": 21,
+      "color": "#0A2E5C"
     }
   },
   "visualStyles": {
@@ -56,10 +56,10 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#E2E8F0"
+                "color": "#D6E2F0"
               }
             },
-            "radius": 10
+            "radius": 12
           }
         ]
       }
@@ -70,7 +70,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F1F5F9"
+                "color": "#F4F8FC"
               }
             },
             "transparency": 0
@@ -80,7 +80,7 @@
           {
             "color": {
               "solid": {
-                "color": "#E2E8F0"
+                "color": "#0A2E5C"
               }
             },
             "transparency": 0

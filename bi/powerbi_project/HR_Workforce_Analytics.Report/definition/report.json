@@ -7,7 +7,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "ExecutiveDashboardMastery",
+      "name": "BentoGridExecutiveVN",
       "reportVersionAtImport": "5.59",
       "type": "RegisteredResources"
     }
@@ -18,9 +18,49 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "ExecutiveDashboardMastery",
+          "name": "BentoGridExecutiveVN",
           "path": "ExecutiveTheme.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "icon_users.png",
+          "path": "icon_users.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_bars.png",
+          "path": "icon_bars.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_dollar.png",
+          "path": "icon_dollar.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_alert.png",
+          "path": "icon_alert.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_trend.png",
+          "path": "icon_trend.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_shield.png",
+          "path": "icon_shield.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_clock.png",
+          "path": "icon_clock.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_target.png",
+          "path": "icon_target.png",
+          "type": "Image"
         }
       ]
     }

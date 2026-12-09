@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "chtPerfAttr",
   "position": {
-    "x": 648,
-    "y": 216,
-    "z": 1000,
-    "width": 616,
-    "height": 232,
-    "tabOrder": 1000
+    "x": 16,
+    "y": 184,
+    "z": 700,
+    "width": 408,
+    "height": 216,
+    "tabOrder": 700
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -28,7 +28,7 @@
               },
               "queryRef": "dim_employee.performance_score",
               "nativeQueryRef": "performance_score",
-              "displayName": "Điểm Hiệu Suất",
+              "displayName": "Hiệu Suất",
               "active": true
             }
           ]
@@ -148,14 +148,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'81/104 Ca Nghỉ Việc Thuộc Nhóm Đạt Chuẩn ('Fully Meets')'"
+                  "Value": "'81/104 CA NGHỈ THUỘC NHÓM ĐẠT CHUẨN'"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
+                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -164,7 +164,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -181,6 +181,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },
@@ -233,7 +240,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#D6E2F0'"
                     }
                   }
                 }
@@ -242,7 +249,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -271,7 +278,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -314,14 +321,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
@@ -335,7 +342,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -357,7 +364,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#EEF3F9'"
                     }
                   }
                 }
@@ -386,7 +393,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chỉ 15 ca nghỉ nằm ở nhóm PIP / Cần cải thiện (Log-Rank p = 0.114)'"
+                  "Value": "'Chỉ 15 ca nghỉ thuộc PIP / Cần cải thiện'"
                 }
               }
             },
@@ -411,7 +418,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },

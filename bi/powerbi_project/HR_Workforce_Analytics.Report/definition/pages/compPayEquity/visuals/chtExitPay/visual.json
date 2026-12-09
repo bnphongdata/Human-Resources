@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "chtExitPay",
   "position": {
-    "x": 16,
-    "y": 464,
-    "z": 1100,
-    "width": 616,
-    "height": 240,
-    "tabOrder": 1100
+    "x": 436,
+    "y": 412,
+    "z": 950,
+    "width": 408,
+    "height": 224,
+    "tabOrder": 950
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -28,7 +28,7 @@
               },
               "queryRef": "dim_employee.term_reason",
               "nativeQueryRef": "term_reason",
-              "displayName": "Lý Do Nghỉ Việc",
+              "displayName": "Lý Do Nghỉ",
               "active": true
             }
           ]
@@ -48,7 +48,7 @@
               },
               "queryRef": "fact_employee_snapshot.Terminated Salary Exposure (USD)",
               "nativeQueryRef": "Terminated Salary Exposure (USD)",
-              "displayName": "Quỹ Lương Đã Nghỉ (USD)"
+              "displayName": "Quỹ Lương Rời Đi"
             }
           ]
         }
@@ -126,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D55E00'"
+                      "Value": "'#2E6BB2'"
                     }
                   }
                 }
@@ -150,14 +150,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'33 Ca Nghỉ Tự Nguyện Kiểm Soát Được Làm Mất $2.09M Quỹ Lương'"
+                  "Value": "'QUỸ LƯƠNG MẤT ĐI THEO LÝ DO NGHỈ'"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
+                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -166,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -175,7 +175,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -183,6 +183,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },
@@ -235,7 +242,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#D6E2F0'"
                     }
                   }
                 }
@@ -244,7 +251,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -273,7 +280,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#0A2E5C'"
                     }
                   }
                 }
@@ -316,14 +323,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
@@ -337,7 +344,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -359,7 +366,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#EEF3F9'"
                     }
                   }
                 }
@@ -388,7 +395,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "''unhappy' (14) + 'more money' (11) + 'hours' (8) = 37.5% ca tự nguyện nghỉ'"
+                  "Value": "'33 ca tự nguyện kiểm soát được = $2.09M'"
                 }
               }
             },
@@ -413,7 +420,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             },

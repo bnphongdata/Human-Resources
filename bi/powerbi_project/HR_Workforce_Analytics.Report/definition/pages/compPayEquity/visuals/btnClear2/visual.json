@@ -3,10 +3,10 @@
   "name": "btnClear2",
   "position": {
     "x": 1160,
-    "y": 16,
+    "y": 12,
     "z": 450,
     "width": 104,
-    "height": 64,
+    "height": 56,
     "tabOrder": 450
   },
   "visual": {
@@ -49,7 +49,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Xóa Bộ Lọc'"
+                  "Value": "'Xóa Lọc'"
                 }
               }
             },
@@ -67,7 +67,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -136,7 +136,7 @@
             "roundEdge": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
