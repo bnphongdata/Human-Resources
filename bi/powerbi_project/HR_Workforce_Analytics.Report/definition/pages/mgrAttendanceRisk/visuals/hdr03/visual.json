@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "QUẢN LÝ, GẮN KẾT & RỦI RO CHUYÊN CẦN",
+                    "value": "QUẢN LÝ, GẮN KẾT & CHUYÊN CẦN",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "14pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "3 Quản Lý Sản Xuất Vượt Ngưỡng Phễu 95%  |  Mọi đội nhóm n < 30 (luôn check Cảnh Báo)",
+                    "value": "Theo dõi hiệu suất, gắn kết và chuyên cần theo đội nhóm",
                     "textStyle": {
                       "fontSize": "8.5pt",
                       "color": "#BFDBFE"

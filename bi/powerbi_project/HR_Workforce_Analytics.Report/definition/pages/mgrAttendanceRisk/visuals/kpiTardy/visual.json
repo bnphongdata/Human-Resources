@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TỶ LỆ ĐI MUỘN 30 NGÀY'"
+                  "Value": "'TỶ LỆ ĐI MUỘN'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nhân sự có days_late_last_30 > 0'"
+                  "Value": "'Trong 30 ngày gần nhất'"
                 }
               }
             },

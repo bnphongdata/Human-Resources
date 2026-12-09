@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TRUNG VỊ LƯƠNG ACTIVE'"
+                  "Value": "'LƯƠNG TRUNG VỊ ACTIVE'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nhóm đang làm (n=207)'"
+                  "Value": "'Nhóm đang làm việc'"
                 }
               }
             },

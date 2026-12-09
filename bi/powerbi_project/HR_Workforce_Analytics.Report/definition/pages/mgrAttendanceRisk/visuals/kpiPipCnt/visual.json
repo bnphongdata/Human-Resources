@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'NHÓM PIP / CẦN CẢI THIỆN'"
+                  "Value": "'NHÓM CẦN CẢI THIỆN'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'perf_score_num <= 2'"
+                  "Value": "'Nhóm đánh giá thấp'"
                 }
               }
             },

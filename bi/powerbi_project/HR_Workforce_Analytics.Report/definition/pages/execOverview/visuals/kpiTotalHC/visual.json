@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TỔNG NHÂN SỰ (N)'"
+                  "Value": "'TỔNG NHÂN SỰ'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'207 Đang làm · 104 Đã nghỉ'"
+                  "Value": "'207 đang làm · 104 đã nghỉ'"
                 }
               }
             },

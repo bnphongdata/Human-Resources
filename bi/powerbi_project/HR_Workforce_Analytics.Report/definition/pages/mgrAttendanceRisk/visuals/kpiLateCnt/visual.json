@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'SỐ NGƯỜI ĐI MUỘN (30N)'"
+                  "Value": "'SỐ NGƯỜI ĐI MUỘN'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'days_late_last_30 > 0'"
+                  "Value": "'Trong 30 ngày gần nhất'"
                 }
               }
             },

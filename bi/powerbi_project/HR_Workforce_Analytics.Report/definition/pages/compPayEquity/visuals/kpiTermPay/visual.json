@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'QUỸ LƯƠNG NHÓM ĐÃ NGHỈ'"
+                  "Value": "'QUỸ LƯƠNG ĐÃ NGHỈ'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chiếm 31.8% tổng quỹ lương'"
+                  "Value": "'31.8% tổng quỹ lương'"
                 }
               }
             },

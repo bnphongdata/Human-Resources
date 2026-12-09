@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TRUNG VỊ HÀI LÒNG (1–5)'"
+                  "Value": "'ĐIỂM HÀI LÒNG TRUNG VỊ'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Active & Đã nghỉ tie 4.00 (q=0.89)'"
+                  "Value": "'Thang điểm 1 – 5'"
                 }
               }
             },

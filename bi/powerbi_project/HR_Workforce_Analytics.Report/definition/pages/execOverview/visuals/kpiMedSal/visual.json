@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'IQR $16.5k · Lệch phải (3.31)'"
+                  "Value": "'Mức lương phổ biến'"
                 }
               }
             },

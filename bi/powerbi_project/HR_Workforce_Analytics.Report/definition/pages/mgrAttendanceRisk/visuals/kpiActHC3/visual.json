@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Đối tượng thí điểm Stay-Interview'"
+                  "Value": "'Nhóm đang công tác'"
                 }
               }
             },

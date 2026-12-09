@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TRUNG VỊ NGÀY VẮNG MẶT'"
+                  "Value": "'NGÀY VẮNG MẶT TRUNG VỊ'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'IQR 10 ngày (Nghỉ 11 vs Active 10)'"
+                  "Value": "'Số ngày nghỉ tích lũy'"
                 }
               }
             },

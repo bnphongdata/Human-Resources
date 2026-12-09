@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TỶ LỆ NGHỈ VIỆC CHUNG'"
+                  "Value": "'TỶ LỆ NGHỈ CHUNG'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mục tiêu giảm về <= 25%'"
+                  "Value": "'Mục tiêu <= 25%'"
                 }
               }
             },

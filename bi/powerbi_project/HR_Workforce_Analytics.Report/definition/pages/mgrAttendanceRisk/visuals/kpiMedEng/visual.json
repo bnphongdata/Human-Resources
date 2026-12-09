@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TRUNG VỊ GẮN KẾT (1–5)'"
+                  "Value": "'ĐIỂM GẮN KẾT TRUNG VỊ'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tự nguyện 4.27 vs Sa thải 3.79'"
+                  "Value": "'Thang điểm 1 – 5'"
                 }
               }
             },

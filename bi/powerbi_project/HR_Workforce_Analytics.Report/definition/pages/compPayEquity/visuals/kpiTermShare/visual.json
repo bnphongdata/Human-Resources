@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TỶ TRỌNG QUỸ RỜI ĐI'"
+                  "Value": "'TỶ TRỌNG QUỸ ĐÃ NGHỈ'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phơi nhiễm ngân sách'"
+                  "Value": "'Trên tổng quỹ lương'"
                 }
               }
             },

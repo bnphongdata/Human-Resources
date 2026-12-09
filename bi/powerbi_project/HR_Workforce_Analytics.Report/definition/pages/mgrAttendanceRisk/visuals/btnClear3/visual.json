@@ -184,7 +184,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Xóa tất cả bộ lọc Slicer trên trang hiện tại'"
+                  "Value": "'Xóa toàn bộ bộ lọc'"
                 }
               }
             }

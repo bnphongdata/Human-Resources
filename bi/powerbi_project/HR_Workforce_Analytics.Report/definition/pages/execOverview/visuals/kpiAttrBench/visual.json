@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'LỆCH MỤC TIÊU 25%'"
+                  "Value": "'CHÊNH LỆCH MỤC TIÊU'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'So với chuẩn ngành'"
+                  "Value": "'So với ngưỡng 25%'"
                 }
               }
             },

@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'QUỸ LƯƠNG ĐANG LÀM'"
+                  "Value": "'QUỸ LƯƠNG HIỆN HÀNH'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi phí vận hành hiện tại'"
+                  "Value": "'207 nhân sự đang làm'"
                 }
               }
             },

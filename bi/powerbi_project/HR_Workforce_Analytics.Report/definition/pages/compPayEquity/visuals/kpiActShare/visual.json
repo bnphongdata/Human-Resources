@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Trên tổng quỹ lịch sử'"
+                  "Value": "'Trên tổng quỹ lương'"
                 }
               }
             },

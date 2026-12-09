@@ -68,12 +68,12 @@
                       "Entity": "fact_employee_snapshot"
                     }
                   },
-                  "Property": "Small Sample Warning"
+                  "Property": "Terminated Headcount"
                 }
               },
-              "queryRef": "fact_employee_snapshot.Small Sample Warning",
-              "nativeQueryRef": "Small Sample Warning",
-              "displayName": "Cảnh Báo n"
+              "queryRef": "fact_employee_snapshot.Terminated Headcount",
+              "nativeQueryRef": "Terminated Headcount",
+              "displayName": "Đã Nghỉ"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'SCORECARD QUẢN LÝ (SẴN SÀNG RLS)'"
+                  "Value": "'BẢNG ĐIỂM QUẢN LÝ'"
                 }
               }
             },
@@ -312,58 +312,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Ưu tiên Stay-Interview 15% Holdout tại Production'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#64748B'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

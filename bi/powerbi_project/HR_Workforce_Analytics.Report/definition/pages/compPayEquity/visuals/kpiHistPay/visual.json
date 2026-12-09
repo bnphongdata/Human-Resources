@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TỔNG QUỸ LƯƠNG LỊCH SỬ'"
+                  "Value": "'TỔNG QUỸ LƯƠNG'"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gini = 0.159 · Top 20% = 30.9%'"
+                  "Value": "'Toàn bộ 311 nhân sự'"
                 }
               }
             },
