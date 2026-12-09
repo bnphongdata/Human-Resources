@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "slcDept2",
   "position": {
     "x": 988,
     "y": 12,
     "z": 400,
-    "width": 160,
     "height": 56,
+    "width": 160,
     "tabOrder": 400
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_department.department_name",
               "nativeQueryRef": "department_name",
-              "displayName": "Phòng Ban",
-              "active": true
+              "active": true,
+              "displayName": "Phòng Ban"
             }
           ]
         }
@@ -78,13 +78,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Phòng Ban'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

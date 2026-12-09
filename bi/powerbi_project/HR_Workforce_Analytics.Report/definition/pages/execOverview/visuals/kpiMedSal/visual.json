@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiMedSal",
   "position": {
     "x": 961,
     "y": 80,
     "z": 560,
-    "width": 303,
     "height": 92,
+    "width": 303,
     "tabOrder": 560
   },
   "visual": {
@@ -62,13 +62,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -102,13 +95,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'TRUNG VỊ LƯƠNG NĂM'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -316,13 +302,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'IQR $16.5k · Lệch phải (3.31)'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

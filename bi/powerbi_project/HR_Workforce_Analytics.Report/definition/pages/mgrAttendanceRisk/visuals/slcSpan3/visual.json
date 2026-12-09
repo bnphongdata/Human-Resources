@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "slcSpan3",
   "position": {
     "x": 812,
     "y": 12,
     "z": 300,
-    "width": 164,
     "height": 56,
+    "width": 164,
     "tabOrder": 300
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_manager.span_tier",
               "nativeQueryRef": "span_tier",
-              "displayName": "Quy Mô Đội",
-              "active": true
+              "active": true,
+              "displayName": "Quy Mô Đội"
             }
           ]
         }
@@ -78,13 +78,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Quy Mô Đội'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

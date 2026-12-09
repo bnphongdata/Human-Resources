@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "chtStatusMix",
   "position": {
     "x": 856,
     "y": 184,
     "z": 800,
-    "width": 408,
     "height": 216,
+    "width": 408,
     "tabOrder": 800
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_employee.employment_status",
               "nativeQueryRef": "employment_status",
-              "displayName": "Trạng Thái",
-              "active": true
+              "active": true,
+              "displayName": "Trạng Thái"
             }
           ]
         },
@@ -104,13 +104,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'CƠ CẤU TRẠNG THÁI NHÂN SỰ'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -349,13 +342,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'84.6% ca nghỉ việc là tự nguyện (88/104)'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

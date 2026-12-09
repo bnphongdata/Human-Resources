@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "chtSpanMix",
   "position": {
     "x": 856,
     "y": 184,
     "z": 800,
-    "width": 408,
     "height": 216,
+    "width": 408,
     "tabOrder": 800
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_manager.span_tier",
               "nativeQueryRef": "span_tier",
-              "displayName": "Quy Mô Đội",
-              "active": true
+              "active": true,
+              "displayName": "Quy Mô Đội"
             }
           ]
         },
@@ -104,13 +104,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'CƠ CẤU QUY MÔ ĐỘI NHÓM QUẢN LÝ'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -349,13 +342,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Phân tầng theo tổng số nhân sự báo cáo'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

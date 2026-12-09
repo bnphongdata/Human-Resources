@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "btnClear1",
   "position": {
     "x": 1160,
     "y": 12,
     "z": 450,
-    "width": 104,
     "height": 56,
+    "width": 104,
     "tabOrder": 450
   },
   "visual": {
@@ -77,13 +77,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -130,13 +123,6 @@
                       "Value": "'#FDBA74'"
                     }
                   }
-                }
-              }
-            },
-            "roundEdge": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             },

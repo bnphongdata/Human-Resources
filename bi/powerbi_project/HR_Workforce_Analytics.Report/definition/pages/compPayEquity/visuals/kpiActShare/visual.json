@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiActShare",
   "position": {
     "x": 268,
     "y": 648,
     "z": 1120,
-    "width": 240,
     "height": 82,
+    "width": 240,
     "tabOrder": 1120
   },
   "visual": {
@@ -62,13 +62,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -102,13 +95,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'TỶ TRỌNG QUỸ ACTIVE'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -316,13 +302,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Trên tổng quỹ lịch sử'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

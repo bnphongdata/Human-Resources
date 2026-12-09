@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiMedAbs",
   "position": {
     "x": 646,
     "y": 80,
     "z": 540,
-    "width": 303,
     "height": 92,
+    "width": 303,
     "tabOrder": 540
   },
   "visual": {
@@ -62,13 +62,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -102,13 +95,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'TRUNG VỊ NGÀY VẮNG MẶT'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -316,13 +302,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'IQR 10 ngày (Nghỉ 11 vs Active 10)'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

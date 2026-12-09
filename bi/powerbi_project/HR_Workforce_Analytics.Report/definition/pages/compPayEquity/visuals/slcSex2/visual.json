@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "slcSex2",
   "position": {
     "x": 812,
     "y": 12,
     "z": 300,
-    "width": 164,
     "height": 56,
+    "width": 164,
     "tabOrder": 300
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_employee.sex",
               "nativeQueryRef": "sex",
-              "displayName": "Giới Tính",
-              "active": true
+              "active": true,
+              "displayName": "Giới Tính"
             }
           ]
         }
@@ -78,13 +78,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Giới Tính'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

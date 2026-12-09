@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "chtPerfAttr",
   "position": {
     "x": 16,
     "y": 184,
     "z": 700,
-    "width": 408,
     "height": 216,
+    "width": 408,
     "tabOrder": 700
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_employee.performance_score",
               "nativeQueryRef": "performance_score",
-              "displayName": "Hiệu Suất",
-              "active": true
+              "active": true,
+              "displayName": "Hiệu Suất"
             }
           ]
         },
@@ -149,13 +149,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'81/104 CA NGHỈ THUỘC NHÓM ĐẠT CHUẨN'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -394,13 +387,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Chỉ 15 ca nghỉ thuộc PIP / Cần cải thiện'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

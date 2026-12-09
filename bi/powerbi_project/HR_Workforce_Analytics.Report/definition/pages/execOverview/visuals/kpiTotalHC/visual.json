@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiTotalHC",
   "position": {
     "x": 16,
     "y": 80,
     "z": 500,
-    "width": 303,
     "height": 92,
+    "width": 303,
     "tabOrder": 500
   },
   "visual": {
@@ -62,13 +62,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -102,13 +95,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'TỔNG NHÂN SỰ (N)'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -316,13 +302,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'207 Đang làm · 104 Đã nghỉ'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

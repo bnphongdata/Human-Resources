@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "chtDeptAbs",
   "position": {
     "x": 436,
     "y": 412,
     "z": 950,
-    "width": 408,
     "height": 224,
+    "width": 408,
     "tabOrder": 950
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_department.department_name",
               "nativeQueryRef": "department_name",
-              "displayName": "Phòng Ban",
-              "active": true
+              "active": true,
+              "displayName": "Phòng Ban"
             }
           ]
         },
@@ -151,13 +151,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'TRUNG VỊ NGÀY VẮNG THEO PHÒNG BAN'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -396,13 +389,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Production & Sales dẫn đầu (11 ngày)'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

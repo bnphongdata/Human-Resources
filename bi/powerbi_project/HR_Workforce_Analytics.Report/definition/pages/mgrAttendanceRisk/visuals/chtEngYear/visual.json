@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "chtEngYear",
   "position": {
     "x": 436,
     "y": 184,
     "z": 750,
-    "width": 408,
     "height": 216,
+    "width": 408,
     "tabOrder": 750
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_date.year",
               "nativeQueryRef": "year",
-              "displayName": "Năm Tuyển",
-              "active": true
+              "active": true,
+              "displayName": "Năm Tuyển"
             }
           ]
         },
@@ -151,13 +151,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'XU HƯỚNG GẮN KẾT THEO NĂM TUYỂN'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -396,13 +389,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Điểm trung vị ổn định quanh mức 4.1–4.5'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

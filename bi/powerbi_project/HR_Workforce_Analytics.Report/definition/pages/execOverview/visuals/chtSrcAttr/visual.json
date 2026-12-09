@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "chtSrcAttr",
   "position": {
     "x": 16,
     "y": 412,
     "z": 900,
-    "width": 408,
     "height": 224,
+    "width": 408,
     "tabOrder": 900
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_recruitment_source.recruitment_source",
               "nativeQueryRef": "recruitment_source",
-              "displayName": "Kênh Tuyển",
-              "active": true
+              "active": true,
+              "displayName": "Kênh Tuyển"
             }
           ]
         },
@@ -151,13 +151,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'TỶ LỆ NGHỈ THEO KÊNH TUYỂN DỤNG'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -396,13 +389,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Google Search (61.2%) & Div. Fair (55.2%) cao nhất'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

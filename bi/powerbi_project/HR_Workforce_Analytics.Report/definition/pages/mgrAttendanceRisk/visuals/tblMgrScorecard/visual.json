@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "tblMgrScorecard",
   "position": {
     "x": 856,
     "y": 412,
     "z": 1000,
-    "width": 408,
     "height": 224,
+    "width": 408,
     "tabOrder": 1000
   },
   "visual": {
@@ -94,13 +94,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'SCORECARD QUẢN LÝ (SẴN SÀNG RLS)'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -339,13 +332,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Ưu tiên Stay-Interview 15% Holdout tại Production'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

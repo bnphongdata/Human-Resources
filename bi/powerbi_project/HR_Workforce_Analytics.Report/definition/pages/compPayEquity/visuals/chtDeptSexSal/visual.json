@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "chtDeptSexSal",
   "position": {
     "x": 16,
     "y": 184,
     "z": 700,
-    "width": 408,
     "height": 216,
+    "width": 408,
     "tabOrder": 700
   },
   "visual": {
@@ -28,8 +28,28 @@
               },
               "queryRef": "dim_department.department_name",
               "nativeQueryRef": "department_name",
-              "displayName": "Phòng Ban",
-              "active": true
+              "active": true,
+              "displayName": "Phòng Ban"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_employee"
+                    }
+                  },
+                  "Property": "sex"
+                }
+              },
+              "queryRef": "dim_employee.sex",
+              "nativeQueryRef": "sex",
+              "active": true,
+              "displayName": "Giới Tính"
             }
           ]
         },
@@ -49,26 +69,6 @@
               "queryRef": "fact_employee_snapshot.Median Base Salary (USD)",
               "nativeQueryRef": "Median Base Salary (USD)",
               "displayName": "Trung Vị Lương (USD)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_employee"
-                    }
-                  },
-                  "Property": "sex"
-                }
-              },
-              "queryRef": "dim_employee.sex",
-              "nativeQueryRef": "sex",
-              "displayName": "Giới Tính",
-              "active": true
             }
           ]
         }
@@ -154,13 +154,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'TRUNG VỊ LƯƠNG THEO PHÒNG BAN & GIỚI TÍNH'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -399,13 +392,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Chênh lệch thô -$1,287 (p=0.20) mất hết theo vai trò'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },

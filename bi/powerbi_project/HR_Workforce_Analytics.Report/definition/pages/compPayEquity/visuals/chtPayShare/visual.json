@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "chtPayShare",
   "position": {
     "x": 856,
     "y": 184,
     "z": 800,
-    "width": 408,
     "height": 216,
+    "width": 408,
     "tabOrder": 800
   },
   "visual": {
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_employee.is_active",
               "nativeQueryRef": "is_active",
-              "displayName": "Trạng Thái Active",
-              "active": true
+              "active": true,
+              "displayName": "Trạng Thái Active"
             }
           ]
         },
@@ -104,13 +104,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'TỶ TRỌNG QUỸ LƯƠNG ACTIVE VS. ĐÃ NGHỈ'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -349,13 +342,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'68.2% Active ($14.63M) vs 31.8% Rời đi ($6.83M)'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI', wf_standard-font, helvetica, arial, sans-serif"
                 }
               }
             },
